@@ -515,6 +515,35 @@
      "summary": "All ten steps of the run finished on 5 October 2026 after about 93 hours of machine time. This entry lists what each step returned, the three changes made after the plans were written down, and when each batch was posted to the public repository. It also lists what the experiments leave open."
     }
    }
+  },
+  "model-inventory": {
+   "title": "Which AI models the experiments used, and how to get them back",
+   "description": "A record, made on 8 November 2026, of every local model the experiments used: where each came from, its exact version, which experiments name it, and how to download or rebuild it. Seven models were then removed to free disk space.",
+   "outcome": "measured",
+   "size": "18 models listed, 7 removed",
+   "why": "The experiments ran on models stored on one computer, and the disk was nearly full. Removing a model should not make an experiment impossible to repeat. So before removing any, we recorded each model's exact version, the place it came from, and the steps to get it back.",
+   "expectations": [],
+   "found": "Eighteen models were installed in October and November 2026. Seven were removed: four on 19 October and three on 8 November. All seven can be downloaded again. For each one downloaded from Hugging Face, we checked that the published file is still there and is identical to the copy the experiments used. One of them needs the project's own chat template added after download, and the steps are written down. Four models are the project's own early fine-tunes. Their source files are gone, so the computer holds the only copy, and they were kept.",
+   "means": "Any experiment can be repeated with the same model versions, as long as the downloads stay published. Experiments from Cell 62 on also record which version each run used.",
+   "later": null,
+   "entries": {
+    "entry-13180": {
+     "label": "Note",
+     "title": "Every model listed, with how to get it back",
+     "summary": "A table of the 18 models, with each one's exact version, its source, the experiments that name it, and the commands to download or rebuild it. Written before three more models were removed."
+    }
+   },
+   "related": [
+    "3",
+    "5",
+    "8B",
+    "15",
+    "16",
+    "33",
+    "42",
+    "43-R",
+    "55"
+   ]
   }
  }
 }

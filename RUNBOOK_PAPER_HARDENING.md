@@ -13176,3 +13176,97 @@ allows up to 8): about four times the questions would be needed to see
 intermediate texts, or one that removes one step at a time. Whether any
 of this holds for another model or for open questions with a checkable
 answer.
+
+## MODEL INVENTORY (2026-11-08) — every local model the cells used: where it came from, its exact version, which cells name it, and how to get it back; three more removed with the author's approval
+
+Written before three models were removed from the machine, at the
+author's request on 2026-11-08: Llama3-Med42-8B and Saul-Instruct-v1
+(both GGUF files from Hugging Face) and `qwen-finance-r:coe`. Four
+others had been removed on 2026-10-19 for the same reason, to free disk
+space: BioMistral-7B, OpenBioLLM-Llama3-8B, Meditron3-Qwen2.5-7B and
+`deepseek-r1:7b`. Nothing in this entry changes any result.
+
+**Where the details are.** `docs/models/installed_2026-11-08.json` lists
+every model installed before the removal, with its full weights SHA-256,
+size, quantization, parameter count and context length.
+`docs/models/removed_2026-10-19.json` does the same for the four removed
+earlier. `docs/models/modelfiles/` holds each installed model's
+Modelfile as Ollama reported it (template, stop tokens, parameters), and
+`docs/models/manifests/` each model's manifest with every layer digest.
+
+**Which version a run used.** Run records from Cell 62 on carry the
+model's Ollama ID (the `digest` field, 12 hexadecimal characters). Run
+records before Cell 62 carry no version. A model is the same as the one
+the runs used when its Ollama ID matches, or at least when its weights
+SHA-256 matches.
+
+**The models.** "Cells" lists the cells whose notebook entries name the
+model; a mention is not always a run.
+
+| model (Ollama name) | Ollama ID | weights SHA-256 (start) | source | cells that name it | status |
+|---|---|---|---|---|---|
+| `gpt-oss:20b` | 17052f91a42e | e7b273f96360 | Ollama library | most cells from 6 to 68; the editor and the model in every role from Cell 30 on | installed |
+| `qwen3-vl:30b-a3b-instruct` | c871fc73fabc | 8088c24b807c | Ollama library | 33, 43, 43-R, 44, 48, 61 to 66 | installed |
+| `phi4:14b` | ac896e5b8b34 | fd7b6731c33c | Ollama library | 6, 6b, 6c, 8B, 13, 22, 25, 30 to 32, 36, 39, 43-R, 46, 55, 62 to 65; the original council's lead | installed |
+| `qwen2.5:7b-instruct` | 845dbda0ea48 | 2bada8a74506 | Ollama library | 6b, 6c, 7b, 8B, 11, 12, 15, 16, 23, 25, 30, 32, 35, 36, 42, 43, 43-R, 51, 55, 62, 64, 65 | installed |
+| `llama3:8b-instruct-q4_K_M` | 9b8f3f3385bf | 8d2bf4416eb1 | Ollama library | 42, 55, 62, 64, 65 | installed |
+| `mistral:7b-instruct-v0.3-q4_K_M` | 6577803aa9a0 | f5074b1221da | Ollama library | 8B, 15, 25, 36, 55, 62, 64, 65 | installed |
+| `nomic-embed-text:latest` | 0a109f422b47 | 970aa74c0a90 | Ollama library | 53, 54, 60, 66 | installed |
+| `qwen-lead-repro:coe` | 7c4fb321f2ea | f9577397f372 | the project's own fine-tune | 6b | installed; **cannot be rebuilt** |
+| `qwen-finance-repro:coe` | 7a9a002a1f49 | d61c89790299 | the project's own fine-tune | 3 | installed; **cannot be rebuilt** |
+| `med42-repro:coe` | 4b01b57acbcd | 65199020d038 | the project's own fine-tune | 3, 8B | installed; **cannot be rebuilt** |
+| `saul-repro:coe` | 7c99a2132b63 | 0ebbbaa3450f | the project's own fine-tune | 3 | installed; **cannot be rebuilt** |
+| `huggingface.co/mradermacher/Llama3-Med42-8B-GGUF:Q4_K_M` | fd9af25fd11f | 08858c3ad67e | Hugging Face `mradermacher/Llama3-Med42-8B-GGUF`, file `Llama3-Med42-8B.Q4_K_M.gguf` | 3, 8B, 15, 33, 55; the original council's healthcare seat | removed 2026-11-08 |
+| `huggingface.co/MaziyarPanahi/Saul-Instruct-v1-GGUF:Q4_K_M` | b7aa80544c1d | 3119ee88ad78 | Hugging Face `MaziyarPanahi/Saul-Instruct-v1-GGUF`, file `Saul-Instruct-v1.Q4_K_M.gguf` | 5, 33, 55; the original council's legal seat | removed 2026-11-08 |
+| `qwen-finance-r:coe` | 3c30df8f8ff9 | 1bf46a97f6e7 | Hugging Face `pate2464/Qwen-Open-Finance-R-8B-FP8-Q8_0-GGUF`, file `qwen-open-finance-r-8b-fp8-q8_0.gguf`, wrapped by `train/qwen-finance.Modelfile` | 3, 16, 33; the original council's finance seat | removed 2026-11-08 |
+| `hf.co/MaziyarPanahi/BioMistral-7B-GGUF:Q4_K_M` | 61e57dc40f0c | 3a73107045df | Hugging Face `MaziyarPanahi/BioMistral-7B-GGUF`, file `BioMistral-7B.Q4_K_M.gguf` | 8B, 15, 42, 55 | removed 2026-10-19 |
+| `hf.co/mradermacher/OpenBioLLM-Llama3-8B-GGUF:Q4_K_M` | a8e3e18aa5a1 | e5b33d9482e2 | Hugging Face `mradermacher/OpenBioLLM-Llama3-8B-GGUF`, file `OpenBioLLM-Llama3-8B.Q4_K_M.gguf` | 8B, 16, 42, 55 | removed 2026-10-19 |
+| `huggingface.co/mradermacher/Meditron3-Qwen2.5-7B-GGUF:Q4_K_M` | 56fe1afd89dc | 7a1036a90d9c | Hugging Face `mradermacher/Meditron3-Qwen2.5-7B-GGUF`, file `Meditron3-Qwen2.5-7B.Q4_K_M.gguf` | 42, 55 | removed 2026-10-19 |
+| `deepseek-r1:7b` | 755ced02ce7b | 96c415656d37 | Ollama library | 43-R, 55 | removed 2026-10-19 |
+
+**Checked before the removal.** On 2026-11-08 each of the six
+Hugging Face files above was still published, and its SHA-256 on Hugging
+Face equals the weights SHA-256 Ollama held (full values in the two JSON
+files). A fresh download therefore gives the same weights the cells
+used. The installed `qwen-finance-r:coe` matches `train/qwen-finance.Modelfile`
+in template and stop tokens; the two differ only in quoting.
+
+**How to get a model back.**
+
+- Hugging Face GGUF models: pull under the exact name the code uses, then
+  check the weights against the table.
+
+  ```bash
+  ollama pull huggingface.co/mradermacher/Llama3-Med42-8B-GGUF:Q4_K_M
+  ollama pull huggingface.co/MaziyarPanahi/Saul-Instruct-v1-GGUF:Q4_K_M
+  ```
+
+  The two models removed in October were pulled under `hf.co/...` and
+  `huggingface.co/...` names as listed in the table.
+- `qwen-finance-r:coe`: pull the upstream file, then wrap it with the
+  project's chat template. The Modelfile's own comment gives a stale path
+  (`modelfiles/`); the file is in `train/`.
+
+  ```bash
+  ollama pull huggingface.co/pate2464/Qwen-Open-Finance-R-8B-FP8-Q8_0-GGUF
+  ollama create qwen-finance-r:coe -f train/qwen-finance.Modelfile
+  ```
+
+  Without the template the upstream file discards system prompts (recorded
+  in the Modelfile, 2026-05-05). The pulled upstream name and the new one
+  share the same weights file, so the upstream name can be removed after.
+- Ollama library models: `ollama pull <name>`. Library tags can be
+  updated, so compare the Ollama ID with the table; a different ID means
+  the weights or settings may differ from the runs.
+- To verify any model: the weights SHA-256 is the `sha256-...` blob named
+  on the `FROM` line of `ollama show --modelfile <name>`.
+
+**The four `-repro:coe` fine-tunes cannot be rebuilt.** Their Modelfiles
+(`train/*-repro.Modelfile`) point to GGUF files under `train/gguf/` that
+are no longer on disk, so Ollama holds the only copy. They were kept. To
+free their 19 GB later, export each first, for example by copying the
+blob named on its `FROM` line together with `docs/models/modelfiles/`.
+The original council app (`council/cabinet.py`) also names models that
+are not installed now (`saul-dpo:coe`, `saul-sft:coe`, `med42-orpo:coe`
+and others); this inventory covers what was installed in October and
+November 2026.

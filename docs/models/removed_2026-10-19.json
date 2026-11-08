@@ -1,0 +1,32 @@
+[
+ {
+  "tag": "hf.co/MaziyarPanahi/BioMistral-7B-GGUF:Q4_K_M",
+  "id": "61e57dc40f0c",
+  "removed": "2026-10-19",
+  "hf_repo": "MaziyarPanahi/BioMistral-7B-GGUF",
+  "hf_file": "BioMistral-7B.Q4_K_M.gguf",
+  "hf_lfs_sha256": "3a73107045dfe7e3f113b392b0a67e3e6ca9fa9dae2abe301424ce5abd1721a6"
+ },
+ {
+  "tag": "hf.co/mradermacher/OpenBioLLM-Llama3-8B-GGUF:Q4_K_M",
+  "id": "a8e3e18aa5a1",
+  "removed": "2026-10-19",
+  "hf_repo": "mradermacher/OpenBioLLM-Llama3-8B-GGUF",
+  "hf_file": "OpenBioLLM-Llama3-8B.Q4_K_M.gguf",
+  "hf_lfs_sha256": "e5b33d9482e269003a639419268881cef516097aa83bb95d478490cf62317dd6"
+ },
+ {
+  "tag": "huggingface.co/mradermacher/Meditron3-Qwen2.5-7B-GGUF:Q4_K_M",
+  "id": "56fe1afd89dc",
+  "removed": "2026-10-19",
+  "hf_repo": "mradermacher/Meditron3-Qwen2.5-7B-GGUF",
+  "hf_file": "Meditron3-Qwen2.5-7B.Q4_K_M.gguf",
+  "hf_lfs_sha256": "7a1036a90d9c61aea0a6fe8476ce5c2c14c05c8f3d369584c3370fbb1e88b4b7"
+ },
+ {
+  "tag": "deepseek-r1:7b",
+  "id": "755ced02ce7b",
+  "removed": "2026-10-19",
+  "source": "Ollama library (ollama pull deepseek-r1:7b); weights SHA-256 began 96c415656d37 when installed"
+ }
+]

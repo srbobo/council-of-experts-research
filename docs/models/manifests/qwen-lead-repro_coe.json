@@ -1,0 +1,26 @@
+{
+ "schemaVersion": 2,
+ "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+ "config": {
+  "mediaType": "application/vnd.docker.container.image.v1+json",
+  "digest": "sha256:697f78324de74db8f62516f905e0d78a80424dbcdae06d54b0c44227763148af",
+  "size": 413
+ },
+ "layers": [
+  {
+   "mediaType": "application/vnd.ollama.image.model",
+   "digest": "sha256:f9577397f3721902220a0e6a91960357aef6e8aa1af956ace10127fcdbc098d9",
+   "size": 4683074048
+  },
+  {
+   "mediaType": "application/vnd.ollama.image.template",
+   "digest": "sha256:64631f1262e4e87d47511bb7b405540321afd297f723f88bf72faae19992ddba",
+   "size": 181
+  },
+  {
+   "mediaType": "application/vnd.ollama.image.params",
+   "digest": "sha256:f02dd72bb2423204352eabc5637b44d79d17f109fdb510a7c51455892aa2d216",
+   "size": 59
+  }
+ ]
+}

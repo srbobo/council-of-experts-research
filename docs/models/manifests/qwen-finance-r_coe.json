@@ -1,0 +1,27 @@
+{
+ "schemaVersion": 2,
+ "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+ "config": {
+  "mediaType": "application/vnd.docker.container.image.v1+json",
+  "digest": "sha256:a30c316e323d7df8d6f990bd7844910a2237808d2ba3352d038938fddc4b6775",
+  "size": 411
+ },
+ "layers": [
+  {
+   "mediaType": "application/vnd.ollama.image.model",
+   "digest": "sha256:1bf46a97f6e7703269c117a3674a9a67f0af44168c4f5613929f9acb17eb0da7",
+   "size": 8709514656,
+   "from": "huggingface.co/pate2464/Qwen-Open-Finance-R-8B-FP8-Q8_0-GGUF:latest"
+  },
+  {
+   "mediaType": "application/vnd.ollama.image.template",
+   "digest": "sha256:64631f1262e4e87d47511bb7b405540321afd297f723f88bf72faae19992ddba",
+   "size": 181
+  },
+  {
+   "mediaType": "application/vnd.ollama.image.params",
+   "digest": "sha256:bb149822bdbdacdac3441cb0ca916a74abf385f6061e6b41a7f9f690ed8b5bdf",
+   "size": 59
+  }
+ ]
+}

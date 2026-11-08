@@ -2743,6 +2743,19 @@
        "parts": []
       }
      ]
+    },
+    {
+     "id": "model-inventory",
+     "kind": "data",
+     "entries": [
+      {
+       "id": "entry-13180",
+       "line": 13180,
+       "end": 13273,
+       "heading": "MODEL INVENTORY (2026-11-08) — every local model the cells used: where it came from, its exact version, which cells name it, and how to get it back; three more removed with the author's approval",
+       "parts": []
+      }
+     ]
     }
    ],
    "output": "docs/ledger_explorer/plain/batch_M.json"

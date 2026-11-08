@@ -1,0 +1,27 @@
+{
+ "schemaVersion": 2,
+ "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+ "config": {
+  "mediaType": "application/vnd.docker.container.image.v1+json",
+  "digest": "sha256:e863d0154738a5916d54513e6975ef42f11d93c419564a615805570c49bdd9b9",
+  "size": 413
+ },
+ "layers": [
+  {
+   "mediaType": "application/vnd.ollama.image.model",
+   "digest": "sha256:0ebbbaa3450f245f4f0177b9f4f07aae85ee54cc221c639ea3cee69c49c18d5c",
+   "size": 4368440032,
+   "from": "/Users/sambobo/.ollama/models/blobs/sha256-0ebbbaa3450f245f4f0177b9f4f07aae85ee54cc221c639ea3cee69c49c18d5c"
+  },
+  {
+   "mediaType": "application/vnd.ollama.image.template",
+   "digest": "sha256:c43332387573e98fdfad4a606171279955b53d891ba2500552c2984a6560ffb4",
+   "size": 67
+  },
+  {
+   "mediaType": "application/vnd.ollama.image.params",
+   "digest": "sha256:ed11eda7790d05b49395598a42b155812b17e263214292f7b87d15e14003d337",
+   "size": 30
+  }
+ ]
+}
