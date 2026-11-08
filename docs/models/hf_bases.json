@@ -1,0 +1,245 @@
+{
+ "train/models/Qwen-Open-Finance-R-8B": {
+  "hf_repo": "OVHaiLLM/Qwen-Open-Finance-R-8B",
+  "revision": "b9456a55baccabff3e09ba5f1cd6b39f916bc26c",
+  "files": [
+   {
+    "file": "added_tokens.json",
+    "bytes": 707,
+    "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "config.json",
+    "bytes": 1538,
+    "sha256": "fc5e3c5c9788b3432ab31ec737100ffea952bfae4659223a2b42fedf32ca97de",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "generation_config.json",
+    "bytes": 188,
+    "sha256": "fed1d129ad8fcdc380ef0275351d187f18dd61277a816c248569cabf02cbfc30",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "merges.txt",
+    "bytes": 1671853,
+    "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "model-00001-of-00007.safetensors",
+    "bytes": 4972454376,
+    "sha256": "45ab0c6f15a18b5e40fb655eb6fb712f12889a27ec420669764b0e3f4bbbac72",
+    "hf_lfs_sha256": "****************************************************************",
+    "match": false,
+    "download_record_revision": "b9456a55baccabff3e09ba5f1cd6b39f916bc26c",
+    "download_record_sha256": "45ab0c6f15a18b5e40fb655eb6fb712f12889a27ec420669764b0e3f4bbbac72",
+    "match_download_record": true
+   },
+   {
+    "file": "model-00002-of-00007.safetensors",
+    "bytes": 4832048608,
+    "sha256": "638a81ec692912a0c167063ca2f48346530d9fffd82648b465221d7c76f2425f",
+    "hf_lfs_sha256": "****************************************************************",
+    "match": false,
+    "download_record_revision": "b9456a55baccabff3e09ba5f1cd6b39f916bc26c",
+    "download_record_sha256": "638a81ec692912a0c167063ca2f48346530d9fffd82648b465221d7c76f2425f",
+    "match_download_record": true
+   },
+   {
+    "file": "model-00003-of-00007.safetensors",
+    "bytes": 4832048656,
+    "sha256": "e4c29a68b48590b0a852d7dc559d1c1105e9f735a25e0a8fbadb403bd0ebfcd3",
+    "hf_lfs_sha256": "****************************************************************",
+    "match": false,
+    "download_record_revision": "b9456a55baccabff3e09ba5f1cd6b39f916bc26c",
+    "download_record_sha256": "e4c29a68b48590b0a852d7dc559d1c1105e9f735a25e0a8fbadb403bd0ebfcd3",
+    "match_download_record": true
+   },
+   {
+    "file": "model-00004-of-00007.safetensors",
+    "bytes": 4999855528,
+    "sha256": "11704180fc781e4583e1b1e5f90a497c0b090be9825c0c5884b9f267013097cf",
+    "hf_lfs_sha256": "****************************************************************",
+    "match": false,
+    "download_record_revision": "b9456a55baccabff3e09ba5f1cd6b39f916bc26c",
+    "download_record_sha256": "11704180fc781e4583e1b1e5f90a497c0b090be9825c0c5884b9f267013097cf",
+    "match_download_record": true
+   },
+   {
+    "file": "model-00005-of-00007.safetensors",
+    "bytes": 4832048672,
+    "sha256": "271c729fcaf379e1374ed43229ed8a16d7bf4de1e5e96a88d373ebf902ea83d5",
+    "hf_lfs_sha256": "****************************************************************",
+    "match": false,
+    "download_record_revision": "b9456a55baccabff3e09ba5f1cd6b39f916bc26c",
+    "download_record_sha256": "271c729fcaf379e1374ed43229ed8a16d7bf4de1e5e96a88d373ebf902ea83d5",
+    "match_download_record": true
+   },
+   {
+    "file": "model-00006-of-00007.safetensors",
+    "bytes": 4832048672,
+    "sha256": "bf8d1fc83b39fa47bca1925d9c84de2769ce6c9325a39245ee571881d205889b",
+    "hf_lfs_sha256": "****************************************************************",
+    "match": false,
+    "download_record_revision": "b9456a55baccabff3e09ba5f1cd6b39f916bc26c",
+    "download_record_sha256": "bf8d1fc83b39fa47bca1925d9c84de2769ce6c9325a39245ee571881d205889b",
+    "match_download_record": true
+   },
+   {
+    "file": "model-00007-of-00007.safetensors",
+    "bytes": 3462482728,
+    "sha256": "a61eae5c4dd11b704a7d4dbd53f8bf7079b5e8c0422b877e19fbfd6e05012410",
+    "hf_lfs_sha256": "****************************************************************",
+    "match": false,
+    "download_record_revision": "b9456a55baccabff3e09ba5f1cd6b39f916bc26c",
+    "download_record_sha256": "a61eae5c4dd11b704a7d4dbd53f8bf7079b5e8c0422b877e19fbfd6e05012410",
+    "match_download_record": true
+   },
+   {
+    "file": "model.safetensors.index.json",
+    "bytes": 32914,
+    "sha256": "222640211d1b3b55d5b5afede67c601ac70b25f8c1b65505619d66623d920877",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "special_tokens_map.json",
+    "bytes": 613,
+    "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "tokenizer.json",
+    "bytes": 11422654,
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "tokenizer_config.json",
+    "bytes": 5649,
+    "sha256": "1a59a9993830e2354fed5fbbb46732ea955e6c87ffe7b8477a70bfda495bb130",
+    "hf_lfs_sha256": null,
+    "match": false
+   },
+   {
+    "file": "vocab.json",
+    "bytes": 2776833,
+    "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "hf_lfs_sha256": null,
+    "match": true
+   }
+  ]
+ },
+ "train/models/Qwen2.5-7B-Instruct": {
+  "hf_repo": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "files": [
+   {
+    "file": ".gitattributes",
+    "bytes": 1519,
+    "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "LICENSE",
+    "bytes": 11343,
+    "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "README.md",
+    "bytes": 6240,
+    "sha256": "f366f33bbf6bcadbb7d87f0a21a7b65584a56b8d58b0743c77c88bee625b93a6",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "config.json",
+    "bytes": 663,
+    "sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "generation_config.json",
+    "bytes": 243,
+    "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "merges.txt",
+    "bytes": 1671839,
+    "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "model-00001-of-00004.safetensors",
+    "bytes": 3945441440,
+    "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+    "hf_lfs_sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+    "match": true
+   },
+   {
+    "file": "model-00002-of-00004.safetensors",
+    "bytes": 3864726352,
+    "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+    "hf_lfs_sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+    "match": true
+   },
+   {
+    "file": "model-00003-of-00004.safetensors",
+    "bytes": 3864726424,
+    "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+    "hf_lfs_sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+    "match": true
+   },
+   {
+    "file": "model-00004-of-00004.safetensors",
+    "bytes": 3556377672,
+    "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+    "hf_lfs_sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+    "match": true
+   },
+   {
+    "file": "model.safetensors.index.json",
+    "bytes": 27752,
+    "sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "tokenizer.json",
+    "bytes": 7031645,
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "tokenizer_config.json",
+    "bytes": 7305,
+    "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "hf_lfs_sha256": null,
+    "match": true
+   },
+   {
+    "file": "vocab.json",
+    "bytes": 2776833,
+    "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "hf_lfs_sha256": null,
+    "match": true
+   }
+  ]
+ }
+}

@@ -518,19 +518,24 @@
   },
   "model-inventory": {
    "title": "Which AI models the experiments used, and how to get them back",
-   "description": "A record, made on 8 November 2026, of every local model the experiments used: where each came from, its exact version, which experiments name it, and how to download or rebuild it. Seven models were then removed to free disk space.",
+   "description": "A record, made on 8 November 2026, of every local model the experiments used: where each came from, its exact version, which experiments name it, and how to download or rebuild it. Models and copies no longer needed were then removed to free disk space.",
    "outcome": "measured",
-   "size": "18 models listed, 7 removed",
+   "size": "18 models listed, 7 removed, all rebuildable",
    "why": "The experiments ran on models stored on one computer, and the disk was nearly full. Removing a model should not make an experiment impossible to repeat. So before removing any, we recorded each model's exact version, the place it came from, and the steps to get it back.",
    "expectations": [],
-   "found": "Eighteen models were installed in October and November 2026. Seven were removed: four on 19 October and three on 8 November. All seven can be downloaded again. For each one downloaded from Hugging Face, we checked that the published file is still there and is identical to the copy the experiments used. One of them needs the project's own chat template added after download, and the steps are written down. Four models are the project's own early fine-tunes. Their source files are gone, so the computer holds the only copy, and they were kept.",
-   "means": "Any experiment can be repeated with the same model versions, as long as the downloads stay published. Experiments from Cell 62 on also record which version each run used.",
+   "found": "Eighteen models were installed in October and November 2026. Seven were removed: four on 19 October and three on 8 November. All seven can be downloaded again. For each one downloaded from Hugging Face, we checked that the published file is still there and is identical to the copy the experiments used. One of them needs the project's own chat template added after download, and the steps are written down.\n\nThe first version of this record said that four models were the project's own fine-tunes and could not be rebuilt. That was wrong. They are published base models converted on this computer, with no training, and the record now says how to rebuild each one. Two folders of base-model files, 48 GB, were then removed after checking that they match the published versions. Three identical 4 GB copies of one file were reduced to one. The trained adapters from the early preference-training experiments are stored in the project's repository, so they do not depend on this computer.",
+   "means": "Any experiment can be repeated with the same model versions, as long as the downloads stay published. Experiments from Cell 62 on also record which version each run used. A rebuilt conversion may differ slightly in its file if the conversion tool has changed, and the record says how to check.",
    "later": null,
    "entries": {
     "entry-13180": {
      "label": "Note",
      "title": "Every model listed, with how to get it back",
      "summary": "A table of the 18 models, with each one's exact version, its source, the experiments that name it, and the commands to download or rebuild it. Written before three more models were removed."
+    },
+    "entry-13274": {
+     "label": "Correction",
+     "title": "Four models can be rebuilt after all",
+     "summary": "The first record wrongly called four models the project's own fine-tunes that could not be rebuilt. They are published base models converted on this computer. Two base-model folders and two duplicate copies were then removed after checking, freeing about 56 GB."
     }
    },
    "related": [

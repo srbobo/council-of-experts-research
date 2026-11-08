@@ -13270,3 +13270,72 @@ The original council app (`council/cabinet.py`) also names models that
 are not installed now (`saul-dpo:coe`, `saul-sft:coe`, `med42-orpo:coe`
 and others); this inventory covers what was installed in October and
 November 2026.
+
+## MODEL INVENTORY CORRECTION (2026-11-08) — the four "-repro:coe" models are conversions of published base models, not fine-tunes, and can be rebuilt; two base-model folders and two duplicate files removed after checking
+
+**What was wrong.** The MODEL INVENTORY entry above, written earlier the
+same day, calls `qwen-lead-repro:coe`, `qwen-finance-repro:coe`,
+`med42-repro:coe` and `saul-repro:coe` "the project's own fine-tune" and
+says they "cannot be rebuilt". Both statements are wrong. The build
+scripts show that each is the unmodified published base model put
+through the project's own conversion: the "A′ conversion control" of the
+July 2026 preference-training experiments, built so that a trained model
+would differ from it only in its weights. The base models are still
+published, so all four can be rebuilt. The table above should read
+"conversion of a published base model" and "installed; rebuildable"
+for these four. Nothing else in that entry changes.
+
+| model | base model on Hugging Face | revision | built by |
+|---|---|---|---|
+| `qwen-finance-repro:coe` | `OVHaiLLM/Qwen-Open-Finance-R-8B` (download needs a login and accepting its terms) | b9456a55baccabff3e09ba5f1cd6b39f916bc26c | `train/run_cell3_finance.sh` |
+| `qwen-lead-repro:coe` | `Qwen/Qwen2.5-7B-Instruct` | a09a35458c702b33eeacc393d103063234e8bc28 | `train/run_cell6b_lead.sh` |
+| `med42-repro:coe` | `m42-health/Llama3-Med42-8B` | ceab7e7ee4b9dbde7ba82867f34274db51487d83 (unchanged since 2024-08-20) | `train/run_cell3_health.sh` |
+| `saul-repro:coe` | `Equall/Saul-7B-Instruct-v1` | 2133ba7923533934e78f73848045299dd74f08d2 (unchanged since 2024-03-10) | Phase 0 of `archive/dpo_2026-07/RUNBOOK_DPO_PROMPT_TRANSFER.md` (through MLX and a no-op fuse, then the same conversion) |
+
+Each was converted with `convert_hf_to_gguf.py` from a clone of
+llama.cpp (`https://github.com/ggml-org/llama.cpp`, commit
+f36e5c348bc8795c34f9a038e58876e7a8423d4d, at `train/llama.cpp/`, not in
+git) to f16, then quantized to Q4_K_M with Homebrew's `llama-quantize`,
+whose version was not recorded. Each Modelfile is in `train/` and in git.
+A rebuild gives the same base weights. The GGUF file may still differ
+byte for byte if the quantizer has changed, so compare the rebuilt
+file's SHA-256 with the weights SHA-256 in the inventory table.
+
+**Base-model folders removed (about 48 GB).** At the author's request,
+`train/models/Qwen2.5-7B-Instruct` (15.2 GB) and
+`train/models/Qwen-Open-Finance-R-8B` (32.8 GB) were removed after these
+checks, whose per-file results are in `docs/models/hf_bases.json`:
+
+- Qwen2.5-7B-Instruct: all four weight files are byte-identical to the
+  published revision a09a3545 (SHA-256 against Hugging Face's).
+- Qwen-Open-Finance-R-8B: Hugging Face does not show its checksums
+  without a login. The records the download tool kept beside the files
+  (revision and SHA-256 of each file at download, 2026-07-24) match all
+  seven weight files, so they are revision b9456a55 as published. One
+  file was changed after download: `tokenizer_config.json` (5,430 bytes
+  published, 5,649 local). The local version is saved at
+  `docs/models/hf_bases/Qwen-Open-Finance-R-8B/tokenizer_config.local-edit.json`;
+  restore it after a fresh download to reproduce the folder as it was.
+
+To get either folder back, run the download the build script runs, with
+the revision pinned, for example:
+
+```bash
+.venv-train/bin/python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-7B-Instruct', revision='a09a35458c702b33eeacc393d103063234e8bc28', local_dir='train/models/Qwen2.5-7B-Instruct')"
+```
+
+**Duplicate files replaced (about 8.1 GB).** The folders
+`train/adapters/qwen-lead-cal`, `qwen-lead-orpo` and `qwen-lead-prov`
+each held the same 4-bit copy of the Qwen2.5 base model as
+`model.safetensors` (SHA-256 a98ff6e7cabb3247bf8ddd30715e6e4850f2632af43c6004c1edac8db10e4a7f).
+The copies in the first two were replaced by hard links to the third, so
+all three folders still load. These files are excluded from git. The
+trained adapters in those folders and in the other adapter folders
+(`adapters.safetensors`, 44 to 57 MB each) are tracked in git and on
+GitHub, so the results of the preference-training cells do not depend
+on this machine.
+
+**Kept.** The Josiefied-Qwen2.5-7B model in the Hugging Face cache (not
+used by this project), the DeBERTa NLI model (an instrument of Cells 19
+to 21), `train/gguf/qwen-lead-prov-Q4_K_M.gguf`, and the four
+`-repro:coe` models in Ollama.

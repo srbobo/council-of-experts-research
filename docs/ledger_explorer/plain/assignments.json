@@ -2754,6 +2754,13 @@
        "end": 13273,
        "heading": "MODEL INVENTORY (2026-11-08) — every local model the cells used: where it came from, its exact version, which cells name it, and how to get it back; three more removed with the author's approval",
        "parts": []
+      },
+      {
+       "id": "entry-13274",
+       "line": 13274,
+       "end": 13342,
+       "heading": "MODEL INVENTORY CORRECTION (2026-11-08) — the four \"-repro:coe\" models are conversions of published base models, not fine-tunes, and can be rebuilt; two base-model folders and two duplicate files removed after checking",
+       "parts": []
       }
      ]
     }
