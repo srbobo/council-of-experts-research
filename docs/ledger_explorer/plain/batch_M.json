@@ -417,7 +417,7 @@
      "note": "Did not hold up. The rebuilt system was 11 points less accurate than the plain pipeline, plausibly 4 to 18."
     }
    ],
-   "found": "On 136 public questions where the model alone was right about half the time, the specialist pipeline was right in 56.6% of answers and one direct answer in 49.6%. That gap of 7 points held up by the rule set in advance. But asking the model four times and taking a vote did as well, at 56.1%. The same editor given three plain drafts reached 54.4%, and the pipeline's 2-point lead over it was too small to call. The full rebuilt system did worst, at 45.6%. It fell 11 points below the plain pipeline, which failed the expectation that it would be no more than 5 points behind, and it was no better than one answer.",
+   "found": "On 136 public questions where the model alone was right about half the time, the specialist pipeline was right in 56.6% of answers and one direct answer in 49.6%. That gap of 7 points held up by the rule set in advance. Asking the model four times and taking a vote gained about as much, at 56.1%, and the test cannot tell the vote and the pipeline apart. The same editor given three plain drafts reached 54.4%, and the pipeline's 2-point lead over it was too small to call. The full rebuilt system did worst, at 45.6%. It fell 11 points below the plain pipeline, which failed the expectation that it would be no more than 5 points behind, and it was no better than one answer.",
    "means": "Four calls beat one, but four calls of any kind did about equally well, so the specialist roles have not been shown to add accuracy. The fuller rebuilt system lost accuracy on these questions, and the test cannot say which of its added parts is to blame. This holds for one model and ten-option questions.",
    "later": null,
    "entries": {
@@ -448,7 +448,7 @@
     },
     "12925": {
      "label": "Note",
-     "title": "Four calls beat one, and a vote of four did as well",
+     "title": "Four calls beat one, whether a vote or the pipeline",
      "summary": "The pipeline beat one direct answer by 7 points, but a vote of four plain answers gained as much. The specialist drafts were no more accurate than plain ones. The editor mostly followed the majority of its drafts, and it did not favour the first one listed."
     },
     "13036": {

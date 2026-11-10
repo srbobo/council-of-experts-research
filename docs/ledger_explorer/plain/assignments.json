@@ -2980,7 +2980,7 @@
     "cols": [
      "The pipeline answer is preferred to a single answer by two local AI judges — **all-pairs figures since 2026-10-01**",
      "Cell 43 (gpt-oss): 36 wins / 8 losses / 82 split pairs, all-pairs score **0.611**, scenario-level +0.111 [+0.065, +0.157], p = 0.0005, 18 scenarios. Cell 43-R (qwen3-vl): 26/7/93, **0.575**, +0.075 [+0.023, +0.128], p = 0.012. The earlier 0.818 and 0.788 were shares of the 35% and 26% of pairs each judge decided the same way in both orders",
-     "Direction holds for both judges; survives length-matching. SCOPE: four calls of one model against one call, with no comparison of equal cost, so the roles are not shown to add anything beyond sampling the model several times; judges are 20B and 30B local models that pick the first-listed answer in 80% to 89% of single judgments; no person judged a pair. Cell 65 (2026-10-04) tried four judges from other families: three (7B to 8B) chose the first-listed answer in 98% to 100% of judgments and do not count; phi4 (14B) alone leans the same way, +0.060 [+0.005, +0.114], 70 pairs decided, agreeing with the stored judges on 47 of 56 pairs both decided. The registered test is NOT EVALUABLE; this row keeps its two judges. Cell 68 (2026-10-16) measured accuracy at equal cost: the pipeline beat one answer, and a vote of four plain answers did as well (row below), so the role structure is still not shown to add anything over sampling"
+     "Direction holds for both judges; survives length-matching. SCOPE: four calls of one model against one call, with no comparison of equal cost, so the roles are not shown to add anything beyond sampling the model several times; judges are 20B and 30B local models that pick the first-listed answer in 80% to 89% of single judgments; no person judged a pair. Cell 65 (2026-10-04) tried four judges from other families: three (7B to 8B) chose the first-listed answer in 98% to 100% of judgments and do not count; phi4 (14B) alone leans the same way, +0.060 [+0.005, +0.114], 70 pairs decided, agreeing with the stored judges on 47 of 56 pairs both decided. The registered test is NOT EVALUABLE; this row keeps its two judges. Cell 68 (2026-10-16) measured accuracy at equal cost: the pipeline beat one answer, and a vote of four plain answers gained about as much, the two not separable (row below), so the role structure is still not shown to add anything over sampling"
     ]
    },
    {
@@ -3360,9 +3360,9 @@
      "why it survives"
     ],
     "cols": [
-     "**With room to improve and equal cost, the pipeline beats one answer, and a vote of four plain answers does as well; the roles are not shown to add accuracy** — added 2026-10-16",
-     "Cell 68, 136 public MMLU-Pro questions (law 50, health 50, business 36) on which the single model was right in 2 to 4 of 6 screen draws; gpt-oss:20b in every part; three replicates; question-level differences. Accuracy: one answer 0.496, vote of four 0.561, three plain drafts + editor 0.544, three role drafts + the same editor (pipeline) 0.566. P68.1 pipeline minus one answer **+0.070 [+0.018, +0.123]**, p = 0.009, SUPPORTED. P68.2 (primary, one factor: the drafts' system prompt) pipeline minus plain drafts + editor **+0.022 [-0.034, +0.078]**, p = 0.49, NOT SHOWN. Vote minus one answer +0.066 [+0.031, +0.100]; pipeline minus vote +0.005 [-0.061, +0.071]. Role drafts are no more accurate than direct draws (-0.008 [-0.041, +0.025])",
-     "Same model, same questions, same session, three four-call setups within 7% in tokens; scored by exact match against the public key; the check without five questions kept on unreadable replies changes nothing. SCOPE: one model; ten-option questions the model gets right about half the time; differences under about 6 points cannot be seen, so this is NOT evidence that the roles add nothing (an advantage up to 8 points is inside the interval). MMLU-Pro is public and may be in the model's training data"
+     "**With room to improve and equal cost, four calls beat one, whether a plain vote or the pipeline; the two cannot be ranked and the roles are not shown to add accuracy** — added 2026-10-16, wording corrected 2026-11-08",
+     "Cell 68, 136 public MMLU-Pro questions (law 50, health 50, business 36) on which the single model was right in 2 to 4 of 6 screen draws; gpt-oss:20b in every part; three replicates; question-level differences. Accuracy: one answer 0.496, vote of four 0.561, three plain drafts + editor 0.544, three role drafts + the same editor (pipeline) 0.566. P68.1 pipeline minus one answer **+0.070 [+0.018, +0.123]**, p = 0.009, SUPPORTED. P68.2 (primary, one factor: the drafts' system prompt) pipeline minus plain drafts + editor **+0.022 [-0.034, +0.078]**, p = 0.49, NOT SHOWN. Vote minus one answer +0.066 [+0.031, +0.100]; pipeline minus vote +0.005 [-0.061, +0.071] (post hoc; the 90% interval [-0.051, +0.061] fails an equivalence test even at a 0.05 margin, so 'the vote did as well' is not supported, second review 2026-11-08). Role drafts are no more accurate than direct draws (-0.008 [-0.041, +0.025])",
+     "Same model, same questions, same session, three four-call setups within 7% in tokens; scored by exact match against the public key; the check without five questions kept on unreadable replies changes nothing. SCOPE: one model; ten-option questions the model gets right about half the time; differences under about 6 points cannot be seen, so this is NOT evidence that the roles add nothing (an advantage up to 8 points is inside the interval; P68.2 had about 0.3 power for a 5-point gain). The gains hold for questions screened to be uncertain for the model and would be smaller on unscreened ones. MMLU-Pro is public and may be in the model's training data"
     ]
    },
    {
@@ -4472,7 +4472,7 @@
     ],
     "header": null,
     "cols": [
-     "**Is the role-prompted pipeline better than the same model sampled four times?** NOT SHOWN 2026-10-16 (Cell 68): the pipeline beat one answer (+0.070) and a vote of four plain answers did as well (+0.066); against plain drafts with the same editor the roles gain +0.022 [-0.034, +0.078]. OPEN for differences under about 6 points; a test that could see 3 points needs about four times the questions."
+     "**Is the role-prompted pipeline better than the same model sampled four times?** NOT SHOWN 2026-10-16 (Cell 68): the pipeline beat one answer (+0.070) and a vote of four plain answers gained about as much (+0.066); the two cannot be ranked; against plain drafts with the same editor the roles gain +0.022 [-0.034, +0.078]. OPEN for differences under about 6 points; a test that could see 5 points with 80% power needs about 2.5 times the questions and one for 3 points about 7 times (more replicates of the same questions do not substitute)."
     ]
    },
    {
@@ -4715,7 +4715,7 @@
     ],
     "header": null,
     "cols": [
-     "**Wording for the accuracy result** (2026-10-16): write \"the pipeline beat one answer, and a vote of four plain answers did as well\"; never \"the roles explain the gain\" or \"the roles add nothing\". Quote the assembled chain's accuracy result as a system comparison on multiple-choice questions, without naming a part as the cause."
+     "**Wording for the accuracy result** (2026-10-16; corrected 2026-11-08 after the second review): write \"four calls beat one: the pipeline gained +0.070 over one answer and a plain vote of four about as much (+0.066); the data cannot rank the two\". Never \"did as well\", \"as accurate as\" or \"no more accurate than a vote\" (an equivalence the data do not support); never \"the roles explain the gain\" or \"the roles add nothing\". Quote the assembled chain's accuracy result as a system comparison on multiple-choice questions, without naming a part as the cause."
     ]
    }
   ]

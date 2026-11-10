@@ -73,7 +73,7 @@
   },
   "S1-10": {
    "claim": "Two AI judges on our machine preferred an answer combined from several drafts over a single direct answer from the same model.",
-   "detail": "We showed each pair in both orders and counted every pair, with a pair split by position as half a win. The combined answer scored 61% with the gpt-oss judge (Cell 43) and 58% with qwen3-vl (Cell 43-R). We first reported 82% and 79%, counting only pairs called the same way in both orders. The judges pick the first answer they read 80% to 89% of the time, and no person judged a pair. In Cell 65 three added small judges chose by reading order alone. Updated in October 2026: Cell 68 measured accuracy at equal cost, and a vote of four plain answers did as well as the pipeline. So the roles are still not shown to add anything over asking the model several times.",
+   "detail": "We showed each pair in both orders and counted every pair, with a pair split by position as half a win. The combined answer scored 61% with the gpt-oss judge (Cell 43) and 58% with qwen3-vl (Cell 43-R). We first reported 82% and 79%, counting only pairs called the same way in both orders. The judges pick the first answer they read 80% to 89% of the time, and no person judged a pair. In Cell 65 three added small judges chose by reading order alone. In October 2026 Cell 68 measured accuracy at equal cost, and a vote of four plain answers gained about as much as the pipeline, and the two could not be told apart. So the roles are still not shown to add anything over several tries of one model.",
    "cells": [
     "41",
     "43",
@@ -832,7 +832,7 @@
    ]
   },
   "S1-28": {
-   "claim": "With room to improve and the same number of model calls, the specialist pipeline beats one answer, but a vote of four plain answers does as well. The specialist roles are not shown to add accuracy.",
+   "claim": "With room to improve and the same number of model calls, the specialist pipeline beats one answer, and a vote of four plain answers gains about as much. The two could not be told apart. The specialist roles are not shown to add accuracy.",
    "detail": "Cell 68 used 136 public ten-option questions in law, health and business, picked so the model alone was right about half the time. One answer was right in 49.6% of runs, a vote of four answers in 56.1%, three plain drafts combined by an editor in 54.4%, and three specialist drafts combined by the same editor in 56.6%. The pipeline beat one answer by 7 points, which held up. Against the plain drafts it led by 2 points, plausibly from 3 behind to 8 ahead, so the test could not tell. This is one model on one kind of question, and the question set is public.",
    "cells": [
     "68"
@@ -847,7 +847,7 @@
    ]
   },
   "S6-17": {
-   "claim": "Say the pipeline beat one answer and a vote of four plain answers did as well. Do not say the roles explain the gain or add nothing.",
+   "claim": "Say four calls beat one: the pipeline gained 7 points and a vote of four plain answers about as much, and the two could not be told apart. Do not say the vote did as well, or that the roles explain the gain or add nothing.",
    "detail": "Adopted on 16 October 2026 after Cell 68. The pipeline's lead over one answer matched what four calls of any kind gained, and the test of the roles alone could not tell either way. The rebuilt system's lower accuracy is quoted as a comparison of whole systems on multiple-choice questions, without naming one part as the cause.",
    "cells": [
     "68"

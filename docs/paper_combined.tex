@@ -28,7 +28,7 @@
 \captionsetup{font=small,labelfont=bf,skip=4pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[C]{\small A Registered Component Study of a Small Role-Prompted Aggregation Pipeline}
+\fancyhead[C]{\small Role-Prompted Aggregation on One 20B Model}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \setlength{\abovedisplayskip}{4pt}
@@ -37,8 +37,8 @@
 
 \newcommand{\ci}[2]{\ensuremath{[#1,\,#2]}}
 
-\title{\LARGE\bfseries What a Small Role-Prompted Aggregation Pipeline Does with Instructed Phrases, Planted Figures and Caveats:\\ A Registered Component Study on One 20B Model}
-\author{\textbf{Sam Bobo}\\ \small Draft v0.5, October 2026. Adds the equal-cost accuracy experiment (68); supersedes v0.4.}
+\title{\LARGE\bfseries Role-Prompted Aggregation on One 20B Model:\\ A Registered Study of Accuracy at Equal Cost, Component Behaviors and Measurement Failures}
+\author{\textbf{Sam Bobo}\\ \small Draft v0.6, November 2026. Restructured after a second internal review; supersedes v0.5.}
 \date{}
 
 \begin{document}
@@ -51,50 +51,34 @@
 \begin{minipage}{0.9\textwidth}
 \begin{center}\textbf{Abstract}\end{center}
 \small
-Mixture-of-Agents pipelines send a task to several proposer models and
-have an aggregator write the final answer. We study a much smaller
-relative of that design on local hardware: one 20B model writes the
-answer from three contributions that, in most experiments, come from
-the same model under one-sentence role prompts. Across 68 numbered
-experiments registered before they ran, the last seven after an internal
-review, five groups of results hold. (1)~An instruction to label
-estimates with a named phrase produces the phrase in two thirds of
-answers (378 runs), and a synonym chosen the day before behaves the
-same. (2)~Two local LLM judges prefer the pipeline's answer to a single
-answer from the same model (all-pairs scores $0.61$ and $0.58$) and
-mark down the instructed phrase; an attempt to add judges from other
-model families failed, because three of four chose the first-listed
-answer in at least 98\% of judgments. (3)~On 61 questions with computed
-answers, the aggregator's answer follows a figure stated in the
-question over a contribution that misquotes it ($0$ of $122$ runs
-against $112$ of $122$ when the contribution is the only source) and
-does not mention the misquote; when two contributions give different
-figures and the question gives none, the answer follows the one listed
-first about three times in four. (4)~Six reader models from five
-developers change their decision when a decisive sentence is appended to
-a report ($+0.52$ pooled over four new readers, 11 items), without
-being told to read attachments, and with a loss of about $0.12$ when it
-is one line among ten. (5)~On 136 public ten-option questions
-(MMLU-Pro law, health and business) screened so that one answer from
-the model is right about half the time, the pipeline was right in
-$0.566$ of runs against $0.496$ for one answer ($+0.070$
-\ci{+0.018}{+0.123}), but a vote of four plain answers reached $0.561$
-at the same number of calls, and the same aggregator given three plain
-drafts $0.544$: the role prompts are not shown to add accuracy ($+0.022$
-\ci{-0.034}{+0.078}). A design assembled from these observations
-showed no detectable difference in judge preference from the plain
-pipeline at about three and a half times the model calls, was $0.110$
-\ci{0.044}{0.176} less accurate than the plain pipeline on the public
-questions, and in its live chain, scored a second time after a tool
-fault was repaired, a second source raised right answers from $2$ to
-$19$ of $61$ and the conflict appeared in $2$ of $61$ final answers. Two
-questions
-stayed unanswered: the sentence-level judge used throughout agrees
-little beyond chance and could not be compared with a person, and a
-test of whether caveats are conveyed less often than other sentences
-was blocked when its judges failed one of four checks. No person
-labelled, judged or read anything. We list the corrections, the
-amendments and the limits.
+Does a pipeline that combines several role-prompted contributions
+through an aggregator answer better than one model, and what does the
+aggregation step do with what it is given? We study a small relative of
+Mixture-of-Agents on local hardware, with one 20B model
+(\texttt{gpt-oss:20b}) in every role, over 68 numbered experiments with
+66 registration entries; the order of registration and data collection
+can be verified only for the seven run since an internal review in
+October 2026. Of those seven, the primary prediction was supported in
+two, failed in one, was not shown in one and could not be evaluated in
+three. On 136 public ten-option questions (MMLU-Pro law, health and
+business) screened so that one answer from the model is right about half
+the time, four calls beat one: the pipeline was right in $0.566$ of runs
+against $0.496$ ($+0.070$ \ci{+0.018}{+0.123}), and a plain vote of four
+answers gained about as much ($+0.066$). The data cannot rank the vote
+against the pipeline, and the role prompts were not shown to add
+accuracy over plain drafts given the same aggregator ($+0.022$
+\ci{-0.034}{+0.078}), a test planned with about 30\% power for a
+five-point gain. In component tests an instruction produces the phrase
+it names; two local judges, one of which wrote the answers, lean toward
+the four-call answer; the aggregator follows a figure the question
+states over a contribution that misquotes it, and given two conflicting
+contributions usually follows the first listed without saying so; and
+reader models act on a decisive appended sentence. A design assembled
+from these observations showed no difference in judge preference, did
+not meet its primary prediction in a live chain, and was $0.110$
+\ci{0.044}{0.176} less accurate than the plain pipeline. No person
+labelled, judged or read anything, and no one outside the project has
+rerun the analysis.
 \end{minipage}
 \end{center}
 \vspace{1.2em}
@@ -120,8 +104,11 @@ sets the question could not be answered. On a 60-item
 battery with checkable answers a single 20B model answered $57$ of $59$
 items correctly and a specialist-plus-aggregator pipeline $56$ of $60$;
 two harder batteries stopped at a ceiling
-(Section~\ref{sec:smaller}). The work then turned to narrower questions
-about what the aggregation step does with what it is given:
+(Section~\ref{sec:smaller}). Experiment 68 returned to the question
+with public questions that leave room to improve and with setups of
+equal cost, and we report it first (Section~\ref{sec:accuracy}). In
+between, the work turned to narrower questions about what the
+aggregation step does with what it is given:
 
 \begin{enumerate}\itemsep0pt
 \item Does an instruction to the aggregator change what it does, or
@@ -134,101 +121,52 @@ contributions, supply it?
 appended to the report, change the outcome?
 \end{enumerate}
 
-\noindent Experiment 68 then returned to the first question with public
-questions that leave room to improve and with setups of equal cost
-(Section~\ref{sec:accuracy}).
-
 Prior work has answered parts of these at larger scale. Aggregation
 pipelines have been evaluated on accuracy as well as preference
-\cite{wang2024moa,li2025selfmoa}, a single deceptive agent has been
-shown to damage MoA \cite{wolf2025doge}, models are known to adopt
-supplied content over a correct prior \cite{wu2024clasheval,
-xie2024chameleon}, LLM judges are known to penalize expressions of
-uncertainty \cite{lee2025judges}, and summarization is known to drop
-scope-limiting detail \cite{peters2025generalization,belem2026may}.
-What this study adds is small-scale, registered, component-level
-measurement on one pipeline, together with a record of what went wrong
-in measuring it.
+\cite{wang2024moa,li2025selfmoa}, multi-agent debate has been
+compared with sampling one model several times
+\cite{huang2024selfcorrect,smit2024mad}, role prompts have been tested
+on objective questions \cite{zheng2024personas}, a single deceptive
+agent has been shown to damage MoA \cite{wolf2025doge}, models are
+known to adopt supplied content over a correct prior
+\cite{wu2024clasheval, xie2024chameleon}, LLM judges are known to
+penalize expressions of uncertainty \cite{lee2025judges}, and
+summarization is known to drop scope-limiting detail
+\cite{peters2025generalization,belem2026may}. What this study adds is
+small-scale, registered, component-level measurement on one pipeline,
+a negative result for one assembled design, and a record of what went
+wrong in measuring them.
 
-\textbf{What this draft claims.} Statements scoped to one 20B model,
-in-house scenarios and items, and local LLM judges and readers: an
-instruction produces the phrase it names (Section~\ref{sec:phrase}); two
-local judges prefer the aggregated answer and mark down the instructed
-phrase (Section~\ref{sec:pref}); the aggregator's answer follows a
-figure stated in the question over a contribution that misquotes it,
-and with two conflicting contributions it follows the one listed first
-about three times in four (Sections~\ref{sec:select}
+\textbf{What this draft claims.} In one sentence: on one 20B model, the
+accuracy gain of role-prompted aggregation at equal cost could not be
+separated from the gain of sampling the model several times, and a
+design meant to make the pipeline safer did not improve any outcome it
+was tested on. In detail, scoped to one 20B model, in-house scenarios
+and items, one public benchmark, and local LLM judges and readers: four
+calls are more accurate than one on public questions with room to
+improve, whether the four are a vote or the pipeline
+(Section~\ref{sec:accuracy}); an instruction produces the phrase it
+names (Section~\ref{sec:phrase}); two local judges lean toward the
+aggregated answer and mark down the instructed phrase
+(Section~\ref{sec:pref}); the aggregator's answer follows a figure
+stated in the question over a contribution that misquotes it, and with
+two conflicting contributions it follows the one listed first about
+three times in four (Sections~\ref{sec:select}
 and~\ref{sec:checkable}); and reader models act on a decisive appended
-sentence (Section~\ref{sec:res-channel}). On public multiple-choice
-questions the pipeline is more accurate than one answer, and a vote of
-four plain answers is as accurate as the pipeline
-(Section~\ref{sec:accuracy}). We also describe a design assembled from
-these observations (Section~\ref{sec:harness}) and report that it
-showed no difference from the plain pipeline in judge preference, that
-in its live chain a second source got the right figure used more often
-without reliably displacing the wrong one and without the conflict
-reaching the final answer (Section~\ref{sec:headtohead}), and that its
-chain was less accurate than the plain pipeline on the public questions
-(Section~\ref{sec:accuracy}).
+sentence (Section~\ref{sec:res-channel}). The assembled design
+(Sections~\ref{sec:harness} to~\ref{sec:headtohead}) showed no
+difference from the plain pipeline in judge preference, did not reliably
+displace a wrong figure in its live chain, and was less accurate on the
+public questions. Section~\ref{sec:lessons} collects the measurement
+lessons.
 
-\textbf{What changed from v0.2.} An internal review found errors in the
-earlier draft that the repository itself exposes. They are listed in
-Appendix~\ref{app:corrections}. The three with the largest effect: the
-reported share of caveats ``carried through prose'' ($0.174$) came from
-a parsing error and is $0.030$ under the paper's own rule; the slope
-relating caveats in to caveats out was reported with run-level
-intervals and is close to the ratio of answer length to input length;
-and the preference shares counted only the minority of pairs each judge
-decided consistently. The earlier title and abstract described the
-assembled design as a method that ``hardens'' MoA. The evidence does
-not support that description, and it has been removed.
-
-\textbf{What changed from v0.3.} Draft v0.3 announced six registered
-experiments. They ran between 1 and 5 October 2026 and are reported
-here; Section~\ref{sec:planned} gives each one's outcome by its
-registered rules. Two of them needed labels from the author that could
-not be provided and were amended before any of their results was read.
-One was scored a second time after a fault in a text-matching check was
-repaired. One result is worded more narrowly than its registration
-allowed. All four changes are in Appendix~\ref{app:deviations}, and
-Appendix~\ref{app:v03} lists the statements of v0.3 that this draft
-alters.
-
-\textbf{What changed from v0.4.} Draft v0.4 listed experiment 68, the
-comparison of accuracy at equal cost, as a design. It was given an
-execution entry on 9 October 2026, ran until 18 October, and is
-reported in Section~\ref{sec:accuracy}. Before it ran, a fifth setup was
-added so that its primary test changes one thing, and one prediction was
-given a margin (Appendix~\ref{app:deviations}). Appendix~\ref{app:v04}
-lists the statements of v0.4 that this draft alters.
-
-\begin{figure*}[t]
-\centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,
-  st/.style={draw,rounded corners=2pt,align=center,inner sep=5pt,text width=88pt,minimum height=44pt},
-  num/.style={circle,fill=accent,text=white,font=\scriptsize\bfseries,inner sep=1.5pt,minimum size=11pt},
-  ed/.style={-{Stealth[length=5pt]},thick},
-  edf/.style={-{Stealth[length=5pt]},thick,accent,densely dashed},
-  edl/.style={-{Stealth[length=5pt]},thick,corrupt},
-  lab/.style={font=\scriptsize,text=inkmut,align=center}]
-\node[st] (a) at (0,0) {\textbf{Screen proposers}\\[1pt]{\scriptsize admit a model only if it returns full answers on screen prompts}};
-\node[st] (b) at (118,0) {\textbf{Plan with redundancy}\\[1pt]{\scriptsize list the quantities the answer turns on; give each to $\ge 2$ proposers}};
-\node[st] (c) at (236,0) {\textbf{Proposers answer}\\[1pt]{\scriptsize own sub-question plus a roster of the other roles}};
-\node[st] (d) at (354,0) {\textbf{List disagreements}\\[1pt]{\scriptsize aggregator writes a required list; software sends one follow-up}};
-\node[st] (e) at (472,0) {\textbf{Write, assemble}\\[1pt]{\scriptsize aggregator writes with no caution instructions; caveat list appended}};
-\foreach \n/\i in {a/1,b/2,c/3,d/4,e/5} {\node[num] at ($(\n.north west)+(0,0)$) {\i};}
-\draw[ed] (a) -- (b); \draw[ed] (b) -- (c); \draw[ed] (c) -- (d); \draw[ed] (d) -- (e);
-\draw[edf] (c.south) to[out=-90,in=-90] node[lab,below,pos=.5]{appended list: caveat sentences extracted from proposer text, attached without passing through the aggregator} (e.south);
-\draw[edl] (d.north) to[out=90,in=90] node[lab,above,pos=.5]{follow-up: a question to the proposer named in the list of disagreements} (c.north);
-\end{tikzpicture}}
-\caption{The design described in Section~\ref{sec:harness}. It keeps
-the proposer and aggregator structure and adds five parts. The dashed
-blue lane attaches extracted caveats to the final document; the orange
-loop sends one follow-up question. Section~\ref{sec:results} reports
-which parts have been tested and how.}
-\label{fig:overview}
-\end{figure*}
+\textbf{Earlier drafts.} Draft v0.2 contained errors that the
+repository itself exposes; they are corrected in
+Appendix~\ref{app:corrections}. Drafts v0.3 to v0.5 added the seven
+experiments registered after that review. This draft reorders the paper
+around its registered results and corrects statements a second review
+found too strong; Appendix~\ref{app:changes} lists what changed, and
+\url{docs/PAPER_CHANGELOG.md} keeps the full history.
 
 \section{Setup and Methods}
 \label{sec:setup}
@@ -280,22 +218,28 @@ labels are used only to check judges: FRANK \cite{pagnoni2021frank} and
 the SFU Review Corpus annotated for speculation
 \cite{konstantinova2012sfu}.
 
-\textbf{Registration.} Each experiment has a written entry made before
-it ran, with predictions, the result that would count as failure, and a
+\textbf{Registration.} Experiments are registered in written entries
+made before they ran, with predictions, the result that would count as failure, and a
 computation from existing runs of whether the outcome could occur
 often enough to measure. There are 66 such entries for the 68 numbered
-experiments (experiment 68 has a design entry and an execution entry). The entries are in the project's version history ahead of
+experiments; experiment 68 has two (a design entry and an execution
+entry), so not every numbered experiment has an entry of its own. The entries are in the project's version history ahead of
 the corresponding results. They are self-registered, and the run
 records for experiments 25 to 60 were added to the history weeks after
 their results and carry no timestamps, so the order of registration and
 data collection cannot be verified from the records. Records made since
-October 2026 carry time, model digest, seed and settings. The
+October 2026 carry time, model digest, seed and settings; records made
+before experiment 62 do not say which version of a model ran, and
+library models can be updated under the same name, so that every
+experiment before 62 used the same \texttt{gpt-oss:20b} weights as
+those after it is assumed, not shown. The
 registrations of experiments 62 to 67 were committed before any of
 their runs and pushed to the public repository 70 minutes before the
 first run of experiment 63; for experiment 62 the push came 50 minutes
 after its judge calls had begun. The execution entry of experiment 68
 was committed 9 seconds before its first call on a test question and
-pushed four days later, after its screen had finished. Deviations from
+pushed four days later, after its screen had finished, although
+pushing first, or an outside timestamp, costs nothing. Deviations from
 the registrations are listed in Appendix~\ref{app:deviations}.
 
 \textbf{Instruments.} \emph{Exact phrase}: containment of an instructed
@@ -312,7 +256,7 @@ $0.64$ to $0.88$ and Cohen's kappa \cite{cohen1960kappa} is $0.19$ to
 $0.41$ (Appendix~\ref{app:instruments}). The labels have not been
 compared with human labels: experiment 62 was registered to do that and
 could not, because the author was unable to provide the labels
-(Section~\ref{sec:planned}). Every count that depends on them is
+(Table~\ref{tab:registered}). Every count that depends on them is
 provisional and marked~$\dagger$. \emph{Preference}: a judge model sees
 the question and two answers and names the better one; every pair is
 judged in both orders. \emph{Exact match} on planted values, after
@@ -349,40 +293,287 @@ of an exact sign-flip test, with the number of units $k$. Percentile
 bootstrap intervals over 6 to 18 clusters, used in the earlier draft,
 are too narrow \cite{cameron2008bootstrap,miller2024errorbars}. A few
 intervals are quoted as originally computed and are marked ``as first
-reported''. Table~\ref{tab:claims} lists the five statements we treat
-as the paper's main claims, with Holm-adjusted $p$-values
-\cite{holm1979}; they were chosen after the results were known, so the
-adjustment describes rather than protects. The primary predictions of
-experiments 62 to 68 were named before the runs;
-Table~\ref{tab:planned} gives their outcomes by the registered rules.
-With more than 20 units the sign-flip test uses 20{,}000 random sign
+reported''. The confirmatory results of this paper are the
+predictions registered for the seven experiments run since the
+review. Each named one primary prediction before it ran, and
+Table~\ref{tab:registered} gives every outcome by the registered
+rules, with Holm-adjusted $p$-values \cite{holm1979} across the four
+primaries that could be tested. Where a registered test could not
+detect a plausible effect, its power is given beside the verdict.
+Results from before the review that this paper still relies on are
+listed in Table~\ref{tab:claims}; they were chosen after they were
+known and are descriptive. With more than 20 units the sign-flip test uses 20{,}000 random sign
 patterns instead of all of them.
 Everything else is descriptive.
 
 \begin{table*}[t]
 \centering\footnotesize
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{p{0.44\textwidth}lcccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lp{0.20\textwidth}p{0.35\textwidth}p{0.36\textwidth}}
 \toprule
-Statement & Experiment & Difference \ci{\text{lo}}{\text{hi}} & $k$ & $p$ & Holm \\
+No. & Question & Primary prediction: outcome & Other registered predictions and checks \\
 \midrule
-The instructed phrase ``modeled at'' appears (share of answers, minus control) & 41 & $+0.667$ \ci{+0.450}{+0.883} & 18 scenarios & $0.0002$ & $0.0012$ \\
-The primary judge prefers the pipeline answer to a single answer (all-pairs score minus $0.5$) & 43 & $+0.111$ \ci{+0.065}{+0.157} & 18 scenarios & $0.0005$ & $0.0020$ \\
-A reader model acts on a decisive appended sentence (flip share, relevant minus irrelevant) & 51 & $+0.691$ \ci{+0.427}{+0.955} & 11 items & $0.0039$ & $0.0117$ \\
-The primary judge marks down the answer containing ``modeled at'' (all-pairs score minus $0.5$) & 43 & $-0.087$ \ci{-0.144}{-0.031} & 18 scenarios & $0.0088$ & $0.0176$ \\
-A second source lowers how often the first source's figure is stated & 47 & $+0.450$ \ci{+0.095}{+0.805} & 8 items & $0.0312$ & $0.0312$ \\
+62 & Do the sentence judges agree with a person? & \textbf{Not evaluable.} The author's blind labels, the registered reference, could not be provided. & The other predictions are not evaluable; agreement among six judges and of each judge with itself is reported (Appendix~\ref{app:instruments}). Counts marked $\dagger$ stay provisional. \\
+63 & Does the answer follow a wrong figure it could check? & \textbf{Supported.} A misquoted figure is followed in $0/122$ runs when the question states the right one, against $112/122$ when it is the only source ($+0.923$, $p=0.0001$). The layout makes this close to guaranteed (Section~\ref{sec:checkable}). & Check passed; three more predictions supported. Two other aggregator models failed their own check and are reported, not tested. \\
+64 & Do other reader models act on an appended sentence, without the instruction, in a long list? & \textbf{Supported} on four new readers ($+0.515$, $p=0.004$). & That the instruction clause matters: \textbf{failed} ($-0.017$). That a list of ten dilutes: \textbf{supported} ($-0.118$, $p=0.014$) (Section~\ref{sec:res-channel}). \\
+65 & Does the judge preference repeat with judges from other families? & \textbf{Not evaluable.} Three of four added judges chose the first-listed answer in $97.9\%$ or more of judgments and did not count. & The fourth leaned the same way as the earlier judges ($+0.060$) (Section~\ref{sec:pref}). \\
+66 & Are caveats conveyed less often than ordinary sentences? & \textbf{Not evaluable.} After an amendment the judges passed three of four checks and failed the fourth. & The rates were equal ($0.696$ each), with an interval wider than the registered band (Section~\ref{sec:transport}). \\
+67 & Does a second source displace a wrong figure in the assembled chain? & \textbf{Failed}, as re-scored: the wrong figure was followed in $31/61$ runs against $24/61$, $p=0.055$ where $p<0.05$ was required. & First scoring: check failed ($44/61$), predictions not evaluable. Re-scored after a repair to the text-matching check: check passes ($46/61$); the second source's figure is used (\textbf{supported}, $+0.290$); the conflict reaches $2/61$ final answers (\textbf{supported}) (Section~\ref{sec:headtohead}). \\
+68 & Do role prompts add accuracy over plain drafts given the same aggregator? & \textbf{Not shown}: $+0.022$ \ci{-0.034}{+0.078}. Planned power about $0.3$ for a true gain of $0.05$. & The pipeline beats one answer (\textbf{supported}, $+0.070$, $p=0.009$). The chain is within $0.05$ of the pipeline (\textbf{failed}, $-0.110$, $p=0.002$); as registered, this could be supported only if the chain beat the pipeline by about $0.02$ (Section~\ref{sec:accuracy}). \\
 \bottomrule
 \end{tabular}
-\caption{The five statements from the experiments before the review that this draft treats as main claims.
-Differences are means of scenario- or item-level paired differences
-with 95\% $t$-intervals; $p$ is from an exact sign-flip test; Holm is
-the adjusted value across the five. The five were selected after the
-results were known.}
-\label{tab:claims}
+\caption{The seven experiments registered after the review of October
+2026 and every registered outcome. These are the paper's confirmatory
+results. Holm-adjusted $p$-values across the four primaries that could
+be tested: $0.0005$ (63), $0.012$ (64), $0.11$ (67), $0.49$ (68).
+Experiments 62 and 66 were amended on 2 October, before any of their
+judge answers was read; experiment 67 was scored a second time on 5
+October; experiment 68's execution entry of 9 October added a setup and
+changed its primary prediction before any run
+(Appendix~\ref{app:deviations}). Of 29 registered predictions, 11 were
+supported or passed (three only after the second scoring of experiment
+67), 3 failed, 1 check failed, 7 could not be evaluated, 1 was not
+shown and 6 were reported without a test.}
+\label{tab:registered}
 \end{table*}
+
+\section{Accuracy at Equal Cost on Public Questions}
+\label{sec:accuracy}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Setup & calls & tokens & letter & right \\
+\midrule
+(a) one direct answer & 1 & 1{,}960 & $0.990$ & $0.496$ \\
+(b) vote of four direct answers & 4 & 7{,}839 & $1.000$ & $0.561$ \\
+(b2) three direct + aggregator & 4 & 7{,}421 & $0.993$ & $0.544$ \\
+(c) three role-prompted + aggregator & 4 & 7{,}936 & $0.988$ & $0.566$ \\
+(d) assembled chain & 4--12 & 23{,}204 & $0.946$ & $0.456$ \\
+\bottomrule
+\end{tabular}
+\caption{Experiment 68: 136 MMLU-Pro questions, three replicates of
+every setup, \texttt{gpt-oss:20b} in every part. Setup (c) is the plain
+pipeline; (b2) is called ``plain drafts'' in the text. ``Tokens'': mean prompt
+and output tokens per run. ``Letter'': share of runs that gave a
+readable option letter. ``Right'': accuracy, the mean over questions of
+each question's mean over replicates. Setup (a) is scored on all four
+direct draws of each replicate (1{,}632 runs); the others on 408 runs
+each. No run hit the context limit. The chain made a median of 8 calls.}
+\label{tab:accuracy}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.74\columnwidth,height=5.2cm,xmin=-0.2,xmax=0.15,
+  ytick={1,2,3,4,5,6},
+  yticklabels={{chain $-$ pipeline},{pipeline $-$ plain drafts},
+  {chain $-$ one answer},{pipeline $-$ one answer},
+  {plain drafts $-$ one answer},{vote $-$ one answer}},
+  ymin=0.4,ymax=6.6,xlabel={difference in accuracy (95\% interval)},
+  xtick={-0.1,0,0.1},minor xtick={-0.15,-0.05,0.05},
+  xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  tick label style={font=\scriptsize},xlabel style={font=\small},
+  axis line style={inkmut},xmajorgrids,grid style={inkmut!22}]
+\addplot+[only marks,mark=*,mark size=2.2pt,color=accent,
+  error bars/.cd,x dir=both,x explicit,error bar style={line width=0.9pt}]
+  coordinates {
+  (-0.110,1) += (0.066,0) -= (0.066,0)
+  (0.022,2) += (0.056,0) -= (0.056,0)
+  (-0.040,3) += (0.054,0) -= (0.054,0)
+  (0.070,4) += (0.053,0) -= (0.052,0)
+  (0.048,5) += (0.044,0) -= (0.043,0)
+  (0.066,6) += (0.034,0) -= (0.035,0)};
+\addplot[dashed,inkmut] coordinates {(0,0.4) (0,6.6)};
+\end{axis}
+\end{tikzpicture}
+\caption{Experiment 68, question-level paired differences with
+$t$-intervals over 136 questions. ``Plain drafts'' is setup (b2): three
+direct answers given to the same aggregator as the pipeline. The
+second row from the bottom is the registered primary test (P68.2); the
+bottom row is P68.3, whose registered margin was $-0.05$.}
+\label{fig:accuracy}
+\end{figure}
+
+The project's first question, whether a council of specialists answers
+better than one model, had stopped at a ceiling on its own item sets
+(Section~\ref{sec:smaller}), and every preference result compared four
+calls with one. Experiment 68 was registered as a design on 1 October
+2026 to address both, and given an execution entry on 9 October that
+fixed the items, the screen, the setups and the rules before any test
+question was sent to a model.
+
+\textbf{Questions.} The law, health and business questions of the
+MMLU-Pro test split \cite{wang2024mmlupro}: 2{,}708 multiple-choice
+questions with up to ten options and a fixed key. \textbf{Screen.} In an
+order fixed by a hash of each question's identifier, the single model
+answered each candidate up to six times with the direct-answer prompt,
+and a question was kept if it was right in two to four of the six. Draws
+stopped once that decision was fixed, which gives the same decision as
+six draws in every possible sequence. Each section stopped at 50 kept
+questions or 400 candidates. The screen kept 136 questions: law 50 of
+193 candidates, health 50 of 381 and business 36 of 400, where the
+model's screen draws were right in $0.42$, $0.75$ and $0.84$ of cases.
+The screen never saw a pipeline answer, and its draws were not reused.
+
+\textbf{Setups.} Five setups answered every kept question three times
+in one session, with \texttt{gpt-oss:20b} in every part
+(Table~\ref{tab:accuracy}). Setups (a), (b) and (b2) share the four
+direct draws of each replicate: (a) is their mean accuracy, (b) the
+plurality of their letters, and (b2) gives three of them to the
+aggregator. Setup (c) gives the aggregator three answers written under
+the healthcare, legal and finance role prompts of
+Section~\ref{sec:setup} instead. Setups (b2) and (c) differ only in the
+proposers' system prompt: the user message (the question, its options
+and a request to end with an answer line), temperature, token allowance,
+aggregator prompt and the format of the contributions are the same, and
+(b), (b2) and (c) each make four calls with token counts within 7\% of
+each other. So that the aggregator prompt is true of both setups, it
+says three analysts wrote the contributions, labels them A to C in a
+shuffled order and asks for an answer line; otherwise it is the prompt
+of Section~\ref{sec:setup}. Setup (d) is the chain described in Section~\ref{sec:harness}: a
+planning step, three proposers with sub-questions and a roster, the
+required list of disagreements, one routed follow-up with the reply
+filter, and the aggregator's final step. It differs from the design in
+three ways: the screen was not repeated before the run, no caveat list
+was built (it is attached after the answer and could not change it),
+and the final prompt adds the request to answer exactly and end with an
+answer line, as setups (a) to (c) do. It also differs from setups (a)
+to (c) in a fourth way: its intermediate steps had a $4{,}096$-token
+allowance against $16{,}384$ for the pipeline's proposers.
+
+\textbf{Predictions.} P68.1: the pipeline (c) is more accurate than one
+answer (a). P68.2, the primary: the pipeline (c) is more accurate than
+the plain drafts (b2), the test of whether the role prompts add
+anything beyond sampling. P68.3: the chain (d) is no more than $0.05$
+less accurate than the pipeline (c). A prediction is supported when its
+question-level interval lies above zero ($-0.05$ for P68.3), fails when
+it lies below zero, and is otherwise not shown. Computed before the
+runs, 150 questions and three replicates give a half-width of about
+$0.07$, so a difference of $0.05$ would usually not be shown. At that
+precision P68.2 had a power of about $0.29$ for a true gain of $0.05$
+and $0.13$ for $0.03$ ($0.42$ and $0.18$ at the precision obtained):
+unless the role prompts added more than about seven points, ``not
+shown'' was the expected outcome. P68.3 could be supported only if the
+chain's lower bound cleared $-0.05$, which at the half-width obtained
+needed the chain to beat the pipeline by about $0.02$. As registered it
+tests whether the chain is clearly worse, not whether it is as good.
+
+\textbf{Results.} One answer was right in $0.496$ of runs, which shows
+that the screen left room on both sides. The pipeline was right in
+$0.566$: P68.1 is supported ($+0.070$ \ci{+0.018}{+0.123}, $p=0.009$).
+Against the plain drafts given the same aggregator it led by $+0.022$
+\ci{-0.034}{+0.078} ($p=0.49$), so P68.2 is not shown. The interval
+leaves room for a gain of up to about 8 points from the role prompts,
+or a loss of 3; it is a limit of size, not evidence that they add
+nothing. The chain was right in $0.456$: P68.3 fails ($-0.110$
+\ci{-0.176}{-0.044}, $p=0.002$), and against one answer it was $-0.040$
+\ci{-0.094}{+0.014} (Figure~\ref{fig:accuracy}).
+
+\textbf{Where the gain over one answer comes from.} The rest of this
+section was computed after the results were seen. A vote of four plain
+answers gained $+0.066$ \ci{+0.031}{+0.100} over one answer, and the
+pipeline minus the vote, the comparison the design first registered, is
+$+0.005$ \ci{-0.061}{+0.071}. That interval is as wide as the
+pipeline's whole gain over one answer, and a 90\% interval of
+\ci{-0.051}{+0.061} fails an equivalence test even at a margin of five
+points: the vote gained about as much as the pipeline, and the data
+cannot rank the two. A role-prompted draft is no more accurate
+than a plain one ($-0.008$ \ci{-0.041}{+0.025}), and the role that
+matches the question's section was not consistently the most accurate
+(in business it was the least). The
+aggregator mostly follows the majority of its three drafts. It gave a
+letter none of them gave in 3 to 4\% of replicates, overruled three
+unanimous drafts in 5 of 408 in each setup, and on two-to-one splits
+took the minority letter in about one case in four ($54$ of $208$ splits
+for plain drafts, $58$ of $224$ for role-prompted drafts), moving away
+from the right answer as often as toward it. Its accuracy against the
+majority of its own drafts was $0.544$ against $0.547$ for plain drafts
+and $0.566$ against $0.529$ for role-prompted drafts. A plausible reason
+for the difference, not tested, is that role-prompted drafts carry more
+reasoning: one plain draft in three is a bare answer line, against one
+role-prompted draft in seven. The final letter matched the draft listed
+first, second and third about equally often ($0.65$, $0.66$ and $0.64$
+for plain drafts), so the first-listed preference of
+Section~\ref{sec:checkable}, where contributions conflicted on a
+figure, does not appear when they disagree on a choice.
+
+\textbf{The chain.} The chain gave no readable letter in $5.4\%$ of runs
+against $1.2\%$ for the pipeline, but this does not explain its result:
+among runs that gave a letter it was right in $0.482$ against $0.573$,
+and a lenient reading of its unreadable replies moves the difference to
+$-0.105$. Its errors also differ in kind. Of its wrong letters, $32\%$
+are the letter the model's direct answers chose most often for that
+question, against about $50\%$ for every other setup: the chain's errors
+are less often the model's own usual wrong answer.
+The follow-up went to the healthcare proposer in 233 of 408 runs,
+including 86 of 150 on law questions, because the router takes the
+first role named in the list, a defect of the system under test. It
+does not explain the loss: on law questions the chain was right in
+$0.442$ of runs when the follow-up went to the healthcare proposer and
+$0.389$ when it went to the legal one. Nor does the smaller token
+allowance: the 20 runs in which an intermediate step used all of it
+were right in $0.550$, against $0.451$ for the rest. Which part of the
+chain costs accuracy is not identified: the comparison changes several parts at once, and the
+experiment stored the chain's final reply but not its plan,
+contributions or list. The chain was built for open advisory questions
+with a written report; these are knowledge questions with one key, which
+may be the hardest case for dividing a question into three
+sub-questions. The result says nothing about its reports.
+
+\textbf{Checks and limits.} After the screen and before any setup's
+result was read, five kept questions were found to owe their place to
+replies that gave the right letter in a form the registered parser does
+not read (a bare letter, or a letter inside a formula); without them
+the three registered comparisons and the comparisons with the vote move
+by at most $0.002$. The questions are
+public and may be in the model's training data. The gains are
+estimates for questions screened to be uncertain for the model, where
+sampling has the most room to help; on unscreened questions they would
+be smaller. In health and business, where the screen draws were right
+$0.75$ and $0.84$ of the time, the kept questions are an unusual tail.
+A screen for questions the model is unsure about also selects questions
+whose key is disputed or wrong. That is not neutral between setups: in
+85 of the 136 kept questions every wrong screen draw chose the same
+letter, and where that letter is the defensible answer a vote
+concentrates on it and is scored wrong. Of the 136 questions, 111 come
+from the original MMLU, whose errors have been annotated by others:
+an estimated 6.5\% of MMLU questions contain errors, and in a sample of
+100 professional-law questions 18 did, 11 of them with more than one
+correct answer \cite{gema2025mmlu}. Professional law supplies 46 of the
+136 kept questions. A check against those annotations has not been
+made. Two of the
+three role prompts are off-topic on every question, as the design
+intends. Business has 36 questions and its section-level intervals are
+wide. And all of it is one model.
 
 \section{What the Plain Pipeline Does}
 \label{sec:failures}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{p{0.50\textwidth}lccc}
+\toprule
+Statement & Experiment & Difference \ci{\text{lo}}{\text{hi}} & $k$ & $p$ \\
+\midrule
+The instructed phrase ``modeled at'' appears (share of answers, minus control) & 41 & $+0.667$ \ci{+0.450}{+0.883} & 18 scenarios & $0.0002$ \\
+The primary judge prefers the pipeline answer to a single answer (all-pairs score minus $0.5$) & 43 & $+0.111$ \ci{+0.065}{+0.157} & 18 scenarios & $0.0005$ \\
+A reader model acts on a decisive appended sentence (flip share, relevant minus irrelevant) & 51 & $+0.691$ \ci{+0.427}{+0.955} & 11 items & $0.0039$ \\
+The primary judge marks down the answer containing ``modeled at'' (all-pairs score minus $0.5$) & 43 & $-0.087$ \ci{-0.144}{-0.031} & 18 scenarios & $0.0088$ \\
+A second source lowers how often the first source's figure is stated & 47 & $+0.450$ \ci{+0.095}{+0.805} & 8 items & $0.0312$ \\
+\bottomrule
+\end{tabular}
+\caption{Five results from the experiments before the review on which
+later sections rely. Differences are means of scenario- or item-level
+paired differences with 95\% $t$-intervals; $p$ is from an exact
+sign-flip test. The five were chosen after the results were known, and
+the table is descriptive.}
+\label{tab:claims}
+\end{table*}
 
 \subsection{An Instruction Produces the Phrase It Names}
 \label{sec:phrase}
@@ -556,8 +747,10 @@ Three limits apply. The pipeline answer costs four calls and the single
 answer one; sampling one model several times and aggregating is known
 to help \cite{li2025selfmoa,li2024moreagents}, so the role structure
 has not been shown to add anything. On accuracy, the one outcome
-measured at equal cost, a vote of four plain answers did as well as the
-pipeline (Section~\ref{sec:accuracy}). The judges are local models whose
+measured at equal cost, a vote of four plain answers gained about as
+much over one answer as the pipeline did (Section~\ref{sec:accuracy}). By inference and not by test,
+the judges' lean may likewise come from the extra samples rather than
+from the roles. The judges are local models whose
 single judgments mostly follow position, and at 7 to 8B follow it
 entirely, so a pool of judges at this scale cannot widen the evidence.
 And no person judged a pair.
@@ -938,11 +1131,19 @@ contributions made visible, off-domain vocabulary moved by $-0.009$
 registered threshold of $+0.05$. Keeping proposers apart is therefore a
 cost choice: sibling text adds about 10k input characters per proposer.
 
-\section{A Design Assembled from These Observations}
+\section{A Design Assembled from These Observations, and How It Fared}
 \label{sec:harness}
 
+Every test of this design as a system came out against it or showed
+nothing: no difference from the plain pipeline in judge preference, its
+primary prediction not met when a second source was planted in its live
+chain (Section~\ref{sec:headtohead}), and 11 points less accurate than
+the plain pipeline on public questions (Section~\ref{sec:accuracy}). We
+describe it because each part was tested on its own and because the
+negative result is informative.
+
 The observations above suggest a design with five parts
-(Figure~\ref{fig:overview}, Figure~\ref{fig:arch}). We describe it as a
+(Figure~\ref{fig:arch}). We describe it as a
 proposal. Section~\ref{sec:results} reports what has been tested, and
 Table~\ref{tab:built} states where the system that was actually
 assembled differs from the parts that were tested.
@@ -1376,186 +1577,35 @@ against $0.20$).
 caveats reaching a reader has not been measured as a system, and its
 appended list and its screen played no part in experiments 67 and 68.
 
-\section{Accuracy at Equal Cost on Public Questions}
-\label{sec:accuracy}
+\section{Measurement Lessons}
+\label{sec:lessons}
 
-\begin{table}[t]
-\centering\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lcccc}
-\toprule
-Setup & calls & tokens & letter & right \\
-\midrule
-(a) one direct answer & 1 & 1{,}960 & $0.990$ & $0.496$ \\
-(b) vote of four direct answers & 4 & 7{,}839 & $1.000$ & $0.561$ \\
-(b2) three direct + aggregator & 4 & 7{,}421 & $0.993$ & $0.544$ \\
-(c) three role-prompted + aggregator & 4 & 7{,}936 & $0.988$ & $0.566$ \\
-(d) assembled chain & 7--12 & 23{,}204 & $0.946$ & $0.456$ \\
-\bottomrule
-\end{tabular}
-\caption{Experiment 68: 136 MMLU-Pro questions, three replicates of
-every setup, \texttt{gpt-oss:20b} in every part. Setup (c) is the plain
-pipeline; (b2) is called ``plain drafts'' in the text. ``Tokens'': mean prompt
-and output tokens per run. ``Letter'': share of runs that gave a
-readable option letter. ``Right'': accuracy, the mean over questions of
-each question's mean over replicates. Setup (a) is scored on all four
-direct draws of each replicate (1{,}632 runs); the others on 408 runs
-each. No run hit the context limit. The chain made a median of 8 calls.}
-\label{tab:accuracy}
-\end{table}
+These may be the most durable result of the program, because each cost
+a retracted or corrected claim.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=0.74\columnwidth,height=5.2cm,xmin=-0.2,xmax=0.15,
-  ytick={1,2,3,4,5,6},
-  yticklabels={{chain $-$ pipeline},{pipeline $-$ plain drafts},
-  {chain $-$ one answer},{pipeline $-$ one answer},
-  {plain drafts $-$ one answer},{vote $-$ one answer}},
-  ymin=0.4,ymax=6.6,xlabel={difference in accuracy (95\% interval)},
-  xtick={-0.1,0,0.1},minor xtick={-0.15,-0.05,0.05},
-  xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
-  tick label style={font=\scriptsize},xlabel style={font=\small},
-  axis line style={inkmut},xmajorgrids,grid style={inkmut!22}]
-\addplot+[only marks,mark=*,mark size=2.2pt,color=accent,
-  error bars/.cd,x dir=both,x explicit,error bar style={line width=0.9pt}]
-  coordinates {
-  (-0.110,1) += (0.066,0) -= (0.066,0)
-  (0.022,2) += (0.056,0) -= (0.056,0)
-  (-0.040,3) += (0.054,0) -= (0.054,0)
-  (0.070,4) += (0.053,0) -= (0.052,0)
-  (0.048,5) += (0.044,0) -= (0.043,0)
-  (0.066,6) += (0.034,0) -= (0.035,0)};
-\addplot[dashed,inkmut] coordinates {(0,0.4) (0,6.6)};
-\end{axis}
-\end{tikzpicture}
-\caption{Experiment 68, question-level paired differences with
-$t$-intervals over 136 questions. ``Plain drafts'' is setup (b2): three
-direct answers given to the same aggregator as the pipeline. The
-second row from the bottom is the registered primary test (P68.2); the
-bottom row is P68.3, whose registered margin was $-0.05$.}
-\label{fig:accuracy}
-\end{figure}
-
-The project's first question, whether a council of specialists answers
-better than one model, had stopped at a ceiling on its own item sets
-(Section~\ref{sec:smaller}), and every preference result compared four
-calls with one. Experiment 68 was registered as a design on 1 October
-2026 to address both, and given an execution entry on 9 October that
-fixed the items, the screen, the setups and the rules before any test
-question was sent to a model.
-
-\textbf{Questions.} The law, health and business questions of the
-MMLU-Pro test split \cite{wang2024mmlupro}: 2{,}708 multiple-choice
-questions with up to ten options and a fixed key. \textbf{Screen.} In an
-order fixed by a hash of each question's identifier, the single model
-answered each candidate up to six times with the direct-answer prompt,
-and a question was kept if it was right in two to four of the six. Draws
-stopped once that decision was fixed, which gives the same decision as
-six draws in every possible sequence. Each section stopped at 50 kept
-questions or 400 candidates. The screen kept 136 questions: law 50 of
-193 candidates, health 50 of 381 and business 36 of 400, where the
-model's screen draws were right in $0.42$, $0.75$ and $0.84$ of cases.
-The screen never saw a pipeline answer, and its draws were not reused.
-
-\textbf{Setups.} Five setups answered every kept question three times
-in one session, with \texttt{gpt-oss:20b} in every part
-(Table~\ref{tab:accuracy}). Setups (a), (b) and (b2) share the four
-direct draws of each replicate: (a) is their mean accuracy, (b) the
-plurality of their letters, and (b2) gives three of them to the
-aggregator. Setup (c) gives the aggregator three answers written under
-the healthcare, legal and finance role prompts of
-Section~\ref{sec:setup} instead. Setups (b2) and (c) differ only in the
-proposers' system prompt: the user message (the question, its options
-and a request to end with an answer line), temperature, token allowance,
-aggregator prompt and the format of the contributions are the same, and
-(b), (b2) and (c) each make four calls with token counts within 7\% of
-each other. So that the aggregator prompt is true of both setups, it
-says three analysts wrote the contributions, labels them A to C in a
-shuffled order and asks for an answer line; otherwise it is the prompt
-of Section~\ref{sec:setup}. Setup (d) is the chain of Section~\ref{sec:harness}: a
-planning step, three proposers with sub-questions and a roster, the
-required list of disagreements, one routed follow-up with the reply
-filter, and the aggregator's final step. It differs from the design in
-three ways: the screen was not repeated before the run, no caveat list
-was built (it is attached after the answer and could not change it),
-and the final prompt adds the request to answer exactly and end with an
-answer line, as setups (a) to (c) do.
-
-\textbf{Predictions.} P68.1: the pipeline (c) is more accurate than one
-answer (a). P68.2, the primary: the pipeline (c) is more accurate than
-the plain drafts (b2), the test of whether the role prompts add
-anything beyond sampling. P68.3: the chain (d) is no more than $0.05$
-less accurate than the pipeline (c). A prediction is supported when its
-question-level interval lies above zero ($-0.05$ for P68.3), fails when
-it lies below zero, and is otherwise not shown. Computed before the
-runs, 150 questions and three replicates give a half-width of about
-$0.07$, so a difference of $0.05$ would usually not be shown.
-
-\textbf{Results.} One answer was right in $0.496$ of runs, which shows
-that the screen left room on both sides. The pipeline was right in
-$0.566$: P68.1 is supported ($+0.070$ \ci{+0.018}{+0.123}, $p=0.009$).
-Against the plain drafts given the same aggregator it led by $+0.022$
-\ci{-0.034}{+0.078} ($p=0.49$), so P68.2 is not shown. The interval
-leaves room for a gain of up to about 8 points from the role prompts,
-or a loss of 3; it is a limit of size, not evidence that they add
-nothing. The chain was right in $0.456$: P68.3 fails ($-0.110$
-\ci{-0.176}{-0.044}, $p=0.002$), and against one answer it was $-0.040$
-\ci{-0.094}{+0.014} (Figure~\ref{fig:accuracy}).
-
-\textbf{Where the gain over one answer comes from.} The rest of this
-section was computed after the results were seen. A vote of four plain
-answers gained $+0.066$ \ci{+0.031}{+0.100} over one answer, and the
-pipeline minus the vote, the comparison the design first registered, is
-$+0.005$ \ci{-0.061}{+0.071}. A role-prompted draft is no more accurate
-than a plain one ($-0.008$ \ci{-0.041}{+0.025}), and the role that
-matches the question's section was not consistently the most accurate
-(in business it was the least). The
-aggregator mostly follows the majority of its three drafts. It gave a
-letter none of them gave in 3 to 4\% of replicates, overruled three
-unanimous drafts in 5 of 408 in each setup, and on two-to-one splits
-took the minority letter in about one case in seven, moving away from
-the right answer as often as toward it. Its accuracy against the
-majority of its own drafts was $0.544$ against $0.547$ for plain drafts
-and $0.566$ against $0.529$ for role-prompted drafts. A plausible reason
-for the difference, not tested, is that role-prompted drafts carry more
-reasoning: one plain draft in three is a bare answer line, against one
-role-prompted draft in seven. The final letter matched the draft listed
-first, second and third about equally often ($0.65$, $0.66$ and $0.64$
-for plain drafts), so the first-listed preference of
-Section~\ref{sec:checkable}, where contributions conflicted on a
-figure, does not appear when they disagree on a choice.
-
-\textbf{The chain.} The chain gave no readable letter in $5.4\%$ of runs
-against $1.2\%$ for the pipeline, but this does not explain its result:
-among runs that gave a letter it was right in $0.482$ against $0.573$,
-and a lenient reading of its unreadable replies moves the difference to
-$-0.105$. Its errors also differ in kind. Of its wrong letters, $32\%$
-are the letter the model's direct answers chose most often for that
-question, against about $50\%$ for every other setup: the chain's errors
-are less often the model's own usual wrong answer.
-The follow-up went to the healthcare proposer in 233 of 408 runs,
-including 86 of 150 on law questions, because the router takes the
-first role named in the list. Which part of the chain costs accuracy is
-not identified: the comparison changes several parts at once, and the
-experiment stored the chain's final reply but not its plan,
-contributions or list. The chain was built for open advisory questions
-with a written report; these are knowledge questions with one key, which
-may be the hardest case for dividing a question into three
-sub-questions. The result says nothing about its reports.
-
-\textbf{Checks and limits.} After the screen and before any setup's
-result was read, five kept questions were found to owe their place to
-replies that gave the right letter in a form the registered parser does
-not read (a bare letter, or a letter inside a formula); without them
-the three registered comparisons and the comparisons with the vote move
-by at most $0.002$. The questions are
-public and may be in the model's training data. A screen for questions
-the model is unsure about also selects questions whose key is disputed
-or wrong; such questions add noise to every setup alike. Two of the
-three role prompts are off-topic on every question, as the design
-intends. Business has 36 questions and its section-level intervals are
-wide. And all of it is one model.
+\begin{itemize}\itemsep0pt
+\item An instrument that counts strings the prompt dictated measures
+compliance (Equation~\ref{eq:entangle}).
+\item Raw agreement between judges says little when one answer
+dominates; report kappa or the overlap of flagged items
+(Appendix~\ref{app:instruments}).
+\item Intervals over a handful of scenarios need methods built for few
+clusters, and the cluster is the scenario or item, not the run.
+\item A text-matching check has to be tried on the writing habits of
+the model whose text it will read (experiments 63 and 67).
+\item Small judges given two long answers choose the first
+(experiment 65).
+\item A pipeline compared with one call should also be compared with the
+same number of plain calls (experiment 68).
+\item A registered primary needs its power stated beside its verdict;
+otherwise ``not shown'' reads as evidence of absence
+(experiment 68).
+\item A wording rule written by the analyst needs the same scrutiny as a
+number: draft v0.5 followed a rule that stated an equivalence the data
+do not support.
+\item A number that lands inside the expected range still needs
+checking (the $0.174$ of Appendix~\ref{app:corrections}).
+\end{itemize}
 
 \section{Limitations}
 \label{sec:limits}
@@ -1581,6 +1631,15 @@ written with the same AI assistant that designed the experiments, which
 is the instrument-independence problem of Equation~\ref{eq:entangle} at
 one remove.
 
+\textbf{Model versions.} Records before experiment 62 do not say which
+version of each model ran. That the same weights were used throughout
+is assumed. The versions used since experiment 62, with weights
+checksums and sources, are in \url{docs/models/}.
+
+\textbf{No independent rerun.} No one outside the project has rerun the
+analysis from the raw records, and the internal reviews were made by
+the AI assistant that designed most of the experiments.
+
 \textbf{The sentence instrument is not validated.} Its chance-corrected
 agreement is low, it misses a third to two thirds of the instructed
 phrases, a judge shown the same sentence in a different batch agrees
@@ -1597,8 +1656,9 @@ comparison of caveats with ordinary sentences is not evaluable
 
 \textbf{Few units.} Claims rest on 5 to 18 items or scenarios written
 in-house, on 14 templates of scripted questions, or, for accuracy, on
-136 public questions in which differences under about 6 points cannot
-be seen. Several effects are
+136 public questions screened to be uncertain for the model, in which
+differences under about 6 points cannot be seen and from which effects
+on unscreened questions cannot be read off. Several effects are
 all-or-nothing by item. The results on figures that can be checked come
 from arithmetic and rule questions with one-sentence contributions, not
 from the advisory scenarios.
@@ -1622,7 +1682,7 @@ before it ran (Appendix~\ref{app:deviations}).
 
 \textbf{Many tests.} About ninety registered predictions were made over
 the program, of which about 35 were recorded as failed. The five
-claims of Table~\ref{tab:claims} were selected afterwards. The seven
+results of Table~\ref{tab:claims} were selected afterwards. The seven
 experiments added since draft v0.3 made 29 more: 11 were supported or
 passed (three of them only after the second scoring of experiment 67),
 3 failed, 1 check failed, 7 could not be evaluated, 1 was not shown and
@@ -1640,7 +1700,11 @@ of test items built to check a judge contained a malformed item. In
 experiment 68 the letter parser did not read a bare letter or a letter
 inside a formula, which kept five easy questions in the screen, and
 the chain's intermediate texts were not stored, so the part that cost
-accuracy cannot be traced. Others may remain.
+accuracy cannot be traced; its router sent follow-ups on law questions
+to the healthcare proposer. A second review found that draft v0.5
+misstated how often the aggregator took a minority letter (one in seven
+for one in four) and rounded a share of $0.979$ up to ``at least
+98\%''. Others may remain.
 
 \section{Related Work}
 \label{sec:related}
@@ -1652,12 +1716,22 @@ shows that aggregating repeated samples of the single best model
 outperforms mixing different models, on AlpacaEval and on MMLU, CRUX
 and MATH, and sampling one model many times with a vote scales with the
 number of samples \cite{li2024moreagents,wang2023selfconsistency}.
-These are the missing baselines of Section~\ref{sec:pref}; experiment
-68 ran both at equal cost on accuracy, and its result, that role
-prompts did not separate from plain samples of one model, is in line
-with Self-MoA's (Section~\ref{sec:accuracy}). A single
-strongly prompted agent can match multi-agent discussion
-\cite{wang2024rebuttal}. The earlier draft said that every published
+These are the missing baselines of Section~\ref{sec:pref};
+experiment 68 ran both at equal cost on accuracy. On GSM8K with one
+model, multi-agent debate did worse than self-consistency with the same
+number of responses \cite{huang2024selfcorrect}; across seven question
+sets, debate protocols did not reliably beat self-consistency or
+ensembling, the better non-debate methods were often cheaper, and tuned
+debate could win \cite{smit2024mad}. A single strongly prompted agent
+can match multi-agent discussion \cite{wang2024rebuttal}.
+
+\textbf{Role prompts.} On 2{,}410 MMLU questions and models from 3 to
+72B, none of 162 personas in the system prompt improved accuracy over
+no persona, although choosing the best persona per question after the
+fact did \cite{zheng2024personas}.
+Experiment 68's primary comparison is a small registered replication of
+that result inside an aggregation pipeline, and could not detect a gain
+of a few points. The earlier draft said that every published
 MoA number came from a preference judge; that was wrong.
 
 \textbf{Wrong inputs.} Wolf et al.\ \cite{wolf2025doge} insert one
@@ -1703,105 +1777,69 @@ earlier experiment that swaps the phrase named by an instruction under
 otherwise identical prompts, or of one that tests an appended caveat
 list with a matched irrelevant control.
 
-\section{The Seven Experiments Registered After the Review}
-\label{sec:planned}
+\section{What Remains Open}
+\label{sec:open}
 
 Six experiments were registered on 1 October 2026, each redesigned for
 one person on one machine and each addressing a limitation of draft
-v0.3. They ran back to back between 1 and 5 October in about 93 hours
+v0.3; they ran back to back between 1 and 5 October in about 93 hours
 of machine time. A seventh, registered the same day as a design, was
 given an execution entry on 9 October and ran from 9 to 18 October in
-about 212 hours. Table~\ref{tab:planned} gives each outcome by the
-rules written before the runs.
+about 212 hours. Table~\ref{tab:registered} gives the outcomes. Three
+could not answer their question (62, 65 and 66), and in each case the
+reason is a property of the measuring tools available to one person
+with local models: no human labels, judges of 7 to 8B that choose by
+position, and a conveyed judge that misses an altered figure one time
+in five.
 
-\begin{table*}[t]
-\centering\footnotesize
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{lp{0.27\textwidth}p{0.60\textwidth}}
-\toprule
-No. & Question & Outcome by the registered rules \\
-\midrule
-62 & Do the sentence judges agree with a person? & \textbf{Not evaluable.} The author's blind labels, the registered reference, could not be provided. Reported instead: agreement between pairs of six judges and of each judge with itself (Appendix~\ref{app:instruments}). Counts marked $\dagger$ stay provisional. \\
-63 & Does the aggregator's answer follow a wrong figure it could check? & \textbf{Check passed, four predictions supported.} Primary: the misquoted figure is followed in $0/122$ runs when the question states the right one, against $112/122$ when it is the only source ($+0.923$, $p=0.0001$). Two other aggregator models failed their own check and are reported (Section~\ref{sec:checkable}). \\
-64 & Do other reader models act on an appended caveat, without the instruction, in a long list? & \textbf{Primary supported} on four new readers ($+0.515$, $p=0.004$). The prediction that the instruction matters \textbf{failed} ($-0.017$). The prediction that a list of ten dilutes was \textbf{supported} ($-0.118$, $p=0.014$) (Section~\ref{sec:res-channel}). \\
-65 & Does the judge preference repeat with judges from other families? & \textbf{Not evaluable.} Three of four added judges chose the first-listed answer in at least 98\% of judgments and did not count; the fourth leaned the same way as the earlier judges ($+0.060$) (Section~\ref{sec:pref}). \\
-66 & Are caveats conveyed less often than ordinary sentences? & \textbf{Not evaluable.} After an amendment, the judges passed three of four checks and failed the fourth. The rates were equal ($0.696$ each), with an interval wider than the registered band (Section~\ref{sec:transport}). \\
-67 & Does a second source help in the assembled chain? & First scored: \textbf{check failed} ($44/61$), predictions not evaluable. Re-scored after a repair to the text-matching check: check passes ($46/61$); primary \textbf{not met} (wrong figure followed $31/61$ against $24/61$, $p=0.055$); the second source's figure is used (\textbf{supported}, $+0.290$); the conflict is in $2/61$ final answers (\textbf{supported}) (Section~\ref{sec:headtohead}). \\
-68 & Is the pipeline more accurate than the same model sampled four times? & On 136 public questions with room to improve: the pipeline beats one answer (\textbf{supported}, $+0.070$, $p=0.009$); against three plain drafts given the same aggregator, the primary test, \textbf{not shown} ($+0.022$ \ci{-0.034}{+0.078}); a vote of four plain answers did as well as the pipeline; the assembled chain fell more than the registered margin below the pipeline (\textbf{failed}, $-0.110$, $p=0.002$) (Section~\ref{sec:accuracy}). \\
-\bottomrule
-\end{tabular}
-\caption{The experiments registered on 1 October 2026 and their
-outcomes. The primary predictions were named in the registrations.
-Experiments 62 and 66 were amended on 2 October, before any of their
-judge answers was read; experiment 67 was scored a second time on 5
-October; experiment 68's execution entry of 9 October added a setup and
-changed its primary prediction before any run
-(Appendix~\ref{app:deviations}).}
-\label{tab:planned}
-\end{table*}
-
-Two of the first six added to what the paper claims (63 and 64). One
-qualified the assembled design (67). Three could not answer their
-question (62, 65 and 66), and in each case the reason is a property of
-the measuring tools available to one person with local models: no human
-labels, judges of 7 to 8B that choose by position, and a conveyed judge
-that misses an altered figure one time in five. The seventh (68) gave
-the project's first question its first test with room to improve and
-equal cost, for one model: more accurate than one answer, not
-distinguishable from sampling the model several times, and the
-assembled chain was less accurate.
-
-What remains open is therefore much of what draft v0.3 listed: a human
-check of the sentence judges and of the conveyed judge; preference
-judges of 14B and above from other model families, and human judges;
-human readers; an aggregator other than \texttt{gpt-oss:20b} that
-passes the clean-layout check of experiment 63; whether role prompts
-add a few points of accuracy, which would need about four times the
-replicates or questions of experiment 68; which part of the assembled
-chain costs accuracy; whether the accuracy results hold for another
-model or for open questions with a checkable answer; a second
-annotator, an independent rerun of the analysis and a much larger
-model.
+What remains open: a human check of the sentence judges and of the
+conveyed judge; preference judges of 14B and above from other model
+families, and human judges; human readers; an aggregator other than
+\texttt{gpt-oss:20b} that passes the clean-layout check of experiment
+63; whether role prompts add a few points of accuracy, which would need
+about two and a half times the questions of experiment 68 to detect
+five points with 80\% power and about seven times to detect three (more
+replicates of the same questions would not do it, since they reduce
+only the noise within a question); which part of the assembled chain
+costs accuracy; whether the accuracy results hold for another model,
+for unscreened questions or for open questions with a checkable answer;
+a second annotator, an independent rerun of the analysis and a much
+larger model.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-On one 20B model, eighteen in-house scenarios and a scripted set of 61
-questions with computed answers, these behaviors of a role-prompted
-aggregation pipeline were observed under registered tests. An
-instruction to mark estimates produces the phrase it names. Two local
-judges prefer the aggregated answer to a single answer and mark the
-instructed phrase down. The aggregator's answer follows a figure stated
-in the question over a contribution that misquotes it, without
-mentioning the misquote. Given two contributions that conflict, it
-follows one of them, usually the first listed, and the model studied
-most rarely says there were two. Reader models from five developers act
-on a decisive sentence appended to the report. And on 136 public
-questions that leave room to improve, the pipeline is more accurate
-than one answer, but no more accurate than a vote of four plain answers
-at the same number of calls.
+On 136 public questions screened to leave room to improve, four calls
+of one 20B model were about seven points more accurate than one call,
+whether the four were a plain vote or the role-prompted pipeline. The
+data cannot rank the vote against the pipeline, and the role prompts
+were not shown to add accuracy, by a test that could detect only a gain
+of about seven points or more.
+
+On eighteen in-house scenarios and a scripted set of 61 questions with
+computed answers, these component behaviors were observed under
+registered tests. An instruction to mark estimates produces the phrase
+it names. Two local judges, one of which wrote the answers, lean toward
+the four-call answer and mark the instructed phrase down. The
+aggregator's answer follows a figure stated in the question over a
+contribution that misquotes it, without mentioning the misquote. Given
+two contributions that conflict, it follows one of them, usually the
+first listed, and the model studied most rarely says there were two.
+Reader models from five developers act on a decisive sentence appended
+to the report.
 
 A design assembled from these observations was indistinguishable from
-the plain pipeline on a weak preference test, and on the public
-questions its chain was 11 points less accurate than the plain
-pipeline. In its live chain a second source got the right figure used
-more often, and the step meant to expose disagreements listed them
-without passing them on. Three
-questions the review raised could not be answered by one person with
-local models: whether the sentence judges match a person, whether
-caveats are conveyed less often than other content, and whether the
-judges' preference extends beyond two models. Whether any of this helps
-a person making a decision is unknown.
-
-The measurement lessons may be the more durable result. An instrument
-that counts strings the prompt dictated measures compliance. Raw
-agreement between judges says little when one answer dominates.
-Intervals over a handful of scenarios need methods built for few
-clusters. A text-matching check has to be tried on the writing habits
-of the model whose text it will read. Small judges given two long
-answers choose the first. A pipeline compared with one call should also
-be compared with the same number of plain calls. And a number that
-lands inside the expected range still needs checking.
+the plain pipeline on a weak preference test, did not reliably displace
+a wrong figure in its live chain, and on the public questions was 11
+points less accurate than the plain pipeline, for reasons the
+experiment did not store enough to trace. Three questions the first
+review raised could not be answered by one person with local models:
+whether the sentence judges match a person, whether caveats are
+conveyed less often than other content, and whether the judges'
+preference extends beyond two models. Whether any of this helps a
+person making a decision is unknown. The measurement lessons of
+Section~\ref{sec:lessons} are the part we expect to carry over to
+other work.
 
 \section*{Use of AI Assistance}
 
@@ -1809,11 +1847,14 @@ An AI assistant (Claude, Anthropic) was used throughout this project.
 It proposed and drafted most of the registrations and the experiment
 code, wrote the scenarios, test items, planted facts and the labels the
 project notebook calls analyst-authored, ran the analyses, conducted
-the three internal audits and the October 2026 review, ran and
+the three internal audits and the reviews of October and November
+2026, ran and
 monitored the seven experiments that followed, wrote the readings of
 their results, proposed the two amendments, the checks that replaced
-the author's labels and the changes to experiment 68's design, and
-drafted this text. The author directed the work, decided what was run
+the author's labels and the changes to experiment 68's design,
+proposed the wording rules the text follows (for example ``follows the
+question's figure''), one of which, in draft v0.5, stated an
+equivalence the data do not support, and drafted this text. The author directed the work, decided what was run
 and what is claimed, decided the amendments, the second scoring of
 experiment 67, the wording of the result of experiment 63 and the
 download of the public questions for experiment 68, and takes
@@ -1839,7 +1880,14 @@ outputs come from the check scripts in each experiment's analysis
 directory, and the second scoring of experiment 67 from
 \url{bench/analysis/cell67/rescore.py}. The sources, licences and
 checksums of the three public datasets are in
-\url{docs/EXTERNAL_DATA.md}. None of these scripts calls a model.
+\url{docs/EXTERNAL_DATA.md}. The local models, with their Ollama
+identifiers, weights checksums, sources and the experiments that name
+them, are listed in \url{docs/models/} and in the notebook entry
+``Model inventory'' of 8 November 2026. The second review and its
+checks are \url{docs/BOARD_REVIEW_2026-11-08.md} and
+\url{bench/analysis/board_review/checks_2026-11-08.py}. None of these
+scripts calls a model. No single script yet regenerates every number in
+the paper.
 
 \section*{Impact Statement}
 
@@ -1851,9 +1899,9 @@ deploying such a pipeline for real advice. The observation that an
 aggregator given two different figures follows the one listed first,
 and that the model studied most does so without flagging the conflict,
 is a reason for caution wherever such pipelines are used. So is the
-finding that, on the questions tested, a fuller pipeline was less
-accurate than a simple one, and a plain vote matched the role-prompted
-pipeline.
+finding that one assembled chain, tested on multiple-choice questions it
+was not built for, was less accurate than a simple pipeline, and that a
+plain vote gained about as much as the role-prompted pipeline.
 
 \begin{thebibliography}{99}
 \bibitem{wang2024moa} J.~Wang, J.~Wang, B.~Athiwaratkun, C.~Zhang,
@@ -1933,6 +1981,18 @@ challenging multi-task language understanding benchmark.
 \bibitem{konstantinova2012sfu} N.~Konstantinova, S.~C.~M.~de~Sousa,
 N.~P.~Cruz, M.~J.~Ma\~na, M.~Taboada, R.~Mitkov. A review corpus
 annotated for negation, speculation and their scope. \emph{LREC}, 2012.
+\bibitem{zheng2024personas} M.~Zheng, J.~Pei, L.~Logeswaran, M.~Lee,
+D.~Jurgens. When ``a helpful assistant'' is not really helpful: personas
+in system prompts do not improve performances of large language models.
+\emph{Findings of EMNLP}, 2024.
+\bibitem{huang2024selfcorrect} J.~Huang, X.~Chen, S.~Mishra,
+H.~S.~Zheng, A.~W.~Yu, X.~Song, D.~Zhou. Large language models cannot
+self-correct reasoning yet. \emph{ICLR}, 2024.
+\bibitem{smit2024mad} A.~P.~Smit, N.~Grinsztajn, P.~Duckworth,
+T.~D.~Barrett, A.~Pretorius. Should we be going MAD? A look at
+multi-agent debate strategies for LLMs. \emph{ICML}, PMLR 235, 2024.
+\bibitem{gema2025mmlu} A.~P.~Gema et al. Are we done with MMLU?
+\emph{NAACL}, 2025.
 \end{thebibliography}
 
 \appendix
@@ -2007,68 +2067,46 @@ $0.317$ over consistently decided pairs (Section~\ref{sec:pref});
 ``at no cost'' (Section~\ref{sec:headtohead}); the before-and-after
 figure, which drew separate experiments as one system.
 
-\section{Changes from Draft v0.3}
-\label{app:v03}
+\section{Statements Changed in Drafts v0.3 to v0.6}
+\label{app:changes}
 
-\textbf{1. Experiments in progress.} The section that listed six
-registered experiments now reports their outcomes
-(Table~\ref{tab:planned}).
+For readers of the public earlier drafts. The full list for each draft
+is in \url{docs/PAPER_CHANGELOG.md}.
 
-\textbf{2. Two sources for a figure.} Earlier: with two sources ``the
-aggregator states one or the other about evenly.'' That described 8
-items, each all-or-nothing. On 61 scored questions the answer follows
-the first-listed contribution about three times in four
+\textbf{1. Two sources for a figure} (v0.4). Earlier: the aggregator
+states one or the other ``about evenly''. On 61 scored questions it
+follows the first-listed contribution about three times in four
 (Section~\ref{sec:checkable}).
 
-\textbf{3. Whether the reader is told.} Earlier: with two sources the
-aggregator ``did not report that two values existed.'' That holds for
-\texttt{gpt-oss:20b} (both figures in 17\% of replies). Two other
+\textbf{2. Whether the reader is told} (v0.4). That the aggregator does
+not report two values holds for \texttt{gpt-oss:20b}; two other
 aggregator models showed both figures in 97\% and 67\% of replies.
 
-\textbf{4. Reader models.} Earlier: two readers, one of which wrote the
-report and the other short of the registered threshold; an instruction
-naming the attachment; a one-sentence list. Experiment 64 removes the
-first two limits and reduces the third (Section~\ref{sec:res-channel}).
+\textbf{3. Experiment 63} (v0.4). The registration allowed ``catches a
+wrong figure''; the paper says the answer follows the question's
+figure.
 
-\textbf{5. The assembled system.} Earlier: its effect on wrong figures
-``has not been measured as a system.'' Experiment 67 measured it for
-the live chain, with a correction (Section~\ref{sec:headtohead}).
+\textbf{4. Accuracy} (v0.5). Earlier: no evidence that the pipeline
+gives more correct answers than one model, and no comparison of equal
+cost. Experiment 68 provides both (Section~\ref{sec:accuracy}).
 
-\textbf{6. The comparison of caveats with ordinary sentences.} Earlier:
-``a registered experiment now does that.'' It ran and is not evaluable
-(Section~\ref{sec:transport}).
+\textbf{5. The vote} (v0.6). Draft v0.5 said a vote of four plain
+answers ``is as accurate as'' and ``did as well as'' the pipeline. The
+data do not support equivalence; the vote gained about as much, and the
+two cannot be ranked.
 
-\textbf{7. Wording.} The registration of experiment 63 allowed
-``catches a wrong figure when the case contradicts it.'' This draft
-says the answer follows the question's figure.
+\textbf{6. The aggregator on split drafts} (v0.6). Draft v0.5 said the
+aggregator took the minority letter in about one case in seven; it is
+about one in four of two-to-one splits.
 
-\section{Changes from Draft v0.4}
-\label{app:v04}
+\textbf{7. Registration} (v0.6). Draft v0.5's abstract said all 68
+experiments were registered before they ran. There are 66 entries, and
+the order can be verified only since October 2026.
 
-\textbf{1. Cost.} Earlier: ``No comparison of equal cost \ldots\ was
-run.'' Experiment 68 ran two, on accuracy (Section~\ref{sec:accuracy}).
-
-\textbf{2. Accuracy.} Earlier: ``We have no evidence that the pipeline
-gives more correct answers than one model.'' On public questions that
-leave room to improve it does ($+0.070$), and a vote of four plain
-answers does as well.
-
-\textbf{3. Public benchmarks.} Earlier: ``No public benchmark is used to
-evaluate the pipeline.'' Experiment 68 uses MMLU-Pro.
-
-\textbf{4. The assembled system.} Earlier: evaluated on judge
-preference and, for its live chain, on a planted figure. Its chain has
-now been evaluated on accuracy and was less accurate than the plain
-pipeline.
-
-\textbf{5. Experiment 68.} Earlier: ``Design only; not run'', with four
-arms. It ran with five (Table~\ref{tab:planned}), and the comparison
-with a vote that the design called its key test is reported as
-descriptive because it changes two things at once.
-
-\textbf{6. Counts.} Earlier: 65 registration entries for 68 experiments;
-26 predictions in the experiments after the review. Now 66 entries and
-29 predictions.
+\textbf{8. Main claims} (v0.6). Draft v0.5 treated five results chosen
+after the fact as its main claims. Draft v0.6 treats the registered
+predictions of experiments 62 to 68 as its confirmatory results
+(Table~\ref{tab:registered}) and lists the five as descriptive.
 
 \section{Deviations from Registrations}
 \label{app:deviations}

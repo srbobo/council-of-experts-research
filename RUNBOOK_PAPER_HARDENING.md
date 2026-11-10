@@ -13339,3 +13339,65 @@ on this machine.
 used by this project), the DeBERTa NLI model (an instrument of Cells 19
 to 21), `train/gguf/qwen-lead-prov-Q4_K_M.gguf`, and the four
 `-repro:coe` models in Ollama.
+
+## SECOND REVIEW (2026-11-08) AND PAPER DRAFT v0.6 — corrections to the Cell 68 reading and to directive 17
+
+At the author's request the assistant reviewed paper draft v0.5 as a
+thesis committee would: `docs/BOARD_REVIEW_2026-11-08.md`, figures from
+`bench/analysis/board_review/checks_2026-11-08.py` (reads stored
+records, calls no model). Outcome: minor corrections as a registered
+component study; not yet a paper about pipelines. The author then asked
+for draft v0.6 ("Yes, draft v0.6"). No new runs; no registered verdict
+changes.
+
+**Corrections to the Cell 68 reading (entry at line 12925 and the
+chain reading after it).**
+
+- Line 12985, "When the drafts split two to one, it takes the minority
+  letter in about one case in seven": wrong denominator. The 0.137 of
+  `reading_checks.py` section B divides by all 408 replicates. Among
+  two-to-one splits the editor takes the minority letter in about one
+  case in four: 54 of 208 strict splits for plain drafts, 58 of 224 for
+  role drafts (0.26 each). The script's own counter also counts two
+  replies with no letter, where a draft had none, as "minority".
+- "A vote of four plain answers did as well" (line 12962, line 13027
+  and directive 17 in STATUS): an equivalence the data do not support.
+  Pipeline minus vote +0.005 [-0.061, +0.071]; the 90% interval
+  [-0.051, +0.061] fails an equivalence test even at a 0.05 margin.
+  Write instead: the vote gained about as much (+0.066) and the two
+  cannot be ranked. Directive 17 is rewritten in STATUS.
+- Power of the primary: at the pre-run half-width of 0.07, P68.2 had
+  about 0.29 power for a true +0.05 and 0.13 for +0.03 (0.42 and 0.18
+  at the realised precision). P68.3 could be SUPPORTED only if the
+  chain beat the pipeline by about 0.02 (half-width 0.066).
+- The chain made 4 to 12 calls (two runs with an unparsed plan made 4).
+- Checked and ruled down as causes of the chain's loss: the misrouted
+  follow-up (law questions: right 0.442 with the healthcare proposer,
+  0.389 with the legal one) and the 4,096-token allowance of the
+  intermediate steps (20 runs used it all: right 0.550, against 0.451).
+- Of the 136 questions, 111 come from the original MMLU (46 from
+  professional law). A published annotation of MMLU errors (Gema et al.,
+  NAACL 2025) finds 18 of 100 professional-law questions faulty, 11 with
+  more than one correct answer. Not joined against the kept questions.
+
+**Other corrections in the paper.** The third Cell 65 judge chose the
+first-listed answer in 740 of 756 = 0.979, not "at least 98%". The
+abstract no longer says all 68 experiments were registered before they
+ran (66 entries; order verifiable only since October 2026).
+
+**Draft v0.6.** New title, *Role-Prompted Aggregation on One 20B Model:
+A Registered Study of Accuracy at Equal Cost, Component Behaviors and
+Measurement Failures*. Cell 68 moved to Section 3; Table 1 is now every
+registered outcome of Cells 62 to 68 (Holm across the four testable
+primaries: 0.0005, 0.012, 0.11, 0.49); the five older claims kept as a
+descriptive table; a section of measurement lessons; limitations for
+model versions before Cell 62 and for the absence of an independent
+rerun; four references checked against their sources (Zheng et al. 2024,
+Huang et al. 2024, Smit et al. 2024, Gema et al. 2025). Full list in
+`docs/PAPER_CHANGELOG.md`. STATUS (rows for the accuracy result, the
+open question, directive 17, the paper row), README, the companion and
+the site's plain text use the corrected wording.
+
+**Still open from the first review:** a human check of any judge, and
+an independent rerun of the analysis by someone outside the project.
+No single script yet regenerates every number in the paper.
