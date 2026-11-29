@@ -13401,3 +13401,128 @@ the site's plain text use the corrected wording.
 **Still open from the first review:** a human check of any judge, and
 an independent rerun of the analysis by someone outside the project.
 No single script yet regenerates every number in the paper.
+
+## CELL 69 PRE-REGISTRATION (2026-11-29, before any call on the test pool) — the assembled chain with industry models as seats, on the Cell 68 questions
+
+**Why.** At the author's request (2026-11-29): set up the architecture of the
+paper's figure "The design on one question" with the local industry models as
+seats, run it on the public benchmark, and compare it with the same
+architecture run by gpt-oss:20b under role prompts. Cell 68 ran only the
+role-prompted version; the industry council (the original seats of this
+program) was never checked against a public benchmark, and STATUS line 125
+overstated Cell 68 as having "partly addressed" whether the domain seats buy
+recall accuracy. This cell is that test.
+
+**Runner.** `train/run_cell69_industry.py` (selftest | smoke | screen | solo |
+runs | measure). Every prompt, temperature, token allowance, parser, kept
+question and seed rule is imported from `train/run_cell68_equalcost.py`; the
+chain is Cell 68's `chain()` line for line with the seat model as a
+parameter, and now stores the quantities, plan, contributions, list of
+disagreements and follow-up reply.
+
+### Design
+
+- **Questions.** The 136 MMLU-Pro questions kept by Cell 68's screen (law 50,
+  health 50, business 36), in Cell 68's run order. Same file, same SHA-256.
+- **The one change.** The model behind the three specialist seats (first
+  contribution and follow-up reply). Same role system prompts.
+
+  | seat | Cell 68 setup (d) | this cell |
+  |---|---|---|
+  | healthcare | gpt-oss:20b | `med42-repro:coe` (m42-health/Llama3-Med42-8B, Q4_K_M, ID 4b01b57acbcd) |
+  | legal | gpt-oss:20b | `saul-repro:coe` (Equall/Saul-7B-Instruct-v1, Q4_K_M, ID 7c99a2132b63) |
+  | finance | gpt-oss:20b | `qwen-finance-repro:coe` (Qwen-Open-Finance-R-8B, Q4_K_M, ID 7a9a002a1f49) |
+
+  Planner, list of disagreements and final answer: gpt-oss:20b, ID
+  17052f91a42e, the version Cell 68 ran. The seat swap bundles model identity,
+  size (7 to 8B against 20B) and quantization; that is what "industry models as
+  seats" means here. The finance seat is the 4-bit conversion; the original
+  council used an 8-bit file of the same weights (removed 2026-11-08).
+- **Not run, as in Cell 68.** The caveat list: it is attached after the answer
+  and cannot change the letter.
+- **Stages, in order.**
+  1. *Screen* (the design's first part, repeated before use): the Cell 55
+     screen on the three seat models, two scenarios, six answers each; a model
+     fails if any answer has fewer than 800 visible characters. **If any seat
+     model fails, the chain is not run** and the cell reports the screen.
+  2. *Solo* (descriptive): each seat model answers every kept question
+     directly with Cell 68's direct prompt, two draws.
+  3. *Runs*: the industry chain, three replicates per question, interleaved per
+     question with ONE fresh replicate of Cell 68's gpt-oss chain (same
+     session) as a drift check.
+- **Outcome.** The letter on the last ANSWER line of the final reply, against
+  the public key (Cell 68's parser). No answer counts as wrong and is reported.
+
+### Predictions (graded on question-level paired differences, 95% t-interval, exact sign-flip p)
+
+- **P69.0 (drift check).** Fresh gpt-oss chain minus Cell 68's gpt-oss chain.
+  Reported. If its interval excludes zero, P69.1 is also reported against the
+  fresh replicate, labelled descriptive.
+- **P69.1 (primary).** The industry-seat chain is more accurate than Cell 68's
+  gpt-oss role-prompted chain (three replicates each). SUPPORTED if the
+  interval lies above zero, FALSIFIED if below, otherwise NOT SHOWN.
+- **P69.2.** Industry-seat chain against Cell 68's plain role-prompted pipeline
+  (c). Same two-sided rule. (Not a margin test: the second review found that a
+  "within 0.05" bar could only be passed by beating the comparison.)
+- **P69.3.** Industry-seat chain against one direct answer (Cell 68 (a)). Same rule.
+- **Descriptive.** Each seat model's solo accuracy by section, with the
+  registered parser and a lenient second reading fixed after the smoke run
+  (accepts "Final answer: X", "The answer is X"); readable-letter share per
+  setup; follow-up routes; screen lengths.
+
+### Attainability and size
+
+Cell 68's chain-minus-pipeline interval had a half-width of 0.066 at 136
+questions and three replicates. The same is expected here: **differences
+smaller than about 7 points will be NOT SHOWN.** P69.1 can be SUPPORTED or
+FALSIFIED in both directions at that size. Power for a true difference of
+0.05 is about 0.3. More replicates of the same questions would not tighten
+this much; more questions would.
+
+### Checklist items that bite
+
+1 (one factor: the seat model; bundles size and quantization, named above),
+3 (the registered parser reads gpt-oss's final reply, as in Cell 68; seat
+models' solo replies needed a lenient second reading, fixed before data),
+4 and 12 (half-width 0.066; both directions attainable; the second review's
+one-sided-bar lesson applied to P69.2), 5 (the comparison chain was run on
+2026-10-16 to 18 with the same code and model version; a fresh same-session
+replicate is the drift check; three fresh replicates would add about 40 hours),
+6 (the 136 questions and every Cell 68 result are known; only the industry
+runs are new), 9 (cheaper alternatives: the solo stage alone, or the industry
+seats in the plain pipeline without the chain; the chain is what was asked
+for), 11 (readable-letter share per setup).
+
+### Expectation, stated before the run
+
+Published work finds medical adaptations rarely beat their base models
+(Jeong et al. 2024), and this program's in-house accuracy set gave the
+specialist pipeline 56/60 against 57/59 for one model. The 7 to 8B seats are
+also smaller than the 20B model they replace. The expected result is that the
+industry chain is no more accurate than the gpt-oss chain, possibly less.
+
+### Timing (from the smoke run on the validation split)
+
+Smoke run 2026-11-29 on MMLU-Pro's 15 validation questions of the three
+sections (not in the test pool; `bench/analysis/cell69/smoke.jsonl`, not
+registered data):
+
+- Seat models answering alone, 15 questions each: Med42 6 right (14
+  readable), Saul 6 right (10 readable with the lenient reading, 5 with the
+  registered parser), finance 8 right (15 readable). For comparison,
+  gpt-oss's direct draws in Cell 68's smoke run were right in 19 of 24. The
+  seats are much weaker than the model they replace, which is part of what
+  this cell measures.
+- Saul often writes "Final line: ANSWER: C"; Saul and the finance model
+  sometimes write "ANSWER: <letter>F</letter>". The registered parser reads
+  neither. This affects only the solo stage (the chain's final answer is
+  always gpt-oss's), so the lenient reading above was fixed for the solo
+  stage before any test question was sent.
+- Industry chain, one question per section: 262, 317 and 341 seconds; all
+  three right; no step used its whole allowance; the finance seat is the
+  slowest step (41 to 124 seconds; it reasons before answering).
+- Expected machine time: screen about 20 minutes; solo about 5 hours (136
+  questions, three models, two draws); runs about 56 hours (408 industry
+  chains at about 320 seconds and 136 fresh gpt-oss chains at about 530);
+  about 2.5 days in all. Order: screen, solo, runs, measure, back to back.
+
