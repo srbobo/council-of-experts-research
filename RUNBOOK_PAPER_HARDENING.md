@@ -13526,3 +13526,105 @@ registered data):
   chains at about 320 seconds and 136 fresh gpt-oss chains at about 530);
   about 2.5 days in all. Order: screen, solo, runs, measure, back to back.
 
+
+## CELL 69 READING (2026-12-02) — with the industry models as seats the assembled chain is as accurate as with gpt-oss seats, within ±6 points; the chain stays 10 points below the plain pipeline
+
+Verdict lines as printed by the registered measure stage
+(`bench/analysis/cell69/measured.txt`). Figures beyond them come from
+`bench/analysis/cell69/checks.py`, written after the results were seen; they
+are descriptive, and the script calls no model.
+
+**Timeline.** Registration commit 75a84f8 (recorded in 57f4762) was pushed to
+origin as srbobo at 2026-11-29T15:13:53Z; the queue started at 15:14:03Z
+(screen), so every test call came after the push. Screen 15:14Z to 15:45Z,
+solo 15:45Z to 2026-11-30T04:59Z, runs 04:59Z to 2026-12-02T19:39Z (62.6
+hours), measure 19:39Z. Model IDs at start: gpt-oss:20b 17052f91a42e,
+med42-repro:coe 4b01b57acbcd, saul-repro:coe 7c99a2132b63,
+qwen-finance-repro:coe 7a9a002a1f49; every record carries registration
+75a84f8 and script SHA 2188cb5ceca10fa9.
+
+**Deviations.** (1) Coverage 407/408 industry chains: one empty generation
+(q223, replicate 1) was skipped by the retry loop and not re-attempted, as in
+Cell 52. Counting it as wrong moves P69.1 from +0.007 to +0.005 [−0.054,
++0.064]. (2) The Mac slept from 2026-11-30 19:03Z to 19:53Z (lid closed on
+battery). The finance-seat step then in progress (q6406, industry replicate
+1) recorded 3,081 seconds of wall time; its reply ended normally and the run
+continued on wake. No content was affected. (3) None other.
+
+**Screen.** All three seat models passed (no answer under 800 characters;
+shortest 1,410, 1,553 and 2,116). The chain ran as registered.
+
+**The registered verdicts.**
+
+| | difference (question level, 95% t-interval) | p | verdict |
+|---|---|---|---|
+| P69.0 fresh gpt-oss chain minus Cell 68's | −0.059 [−0.142, +0.025] | 0.19 | not shown (no drift detected) |
+| **P69.1 industry chain minus gpt-oss chain (Cell 68)** | **+0.007 [−0.052, +0.067]** | 0.87 | **NOT SHOWN** |
+| P69.2 industry chain minus plain pipeline (Cell 68) | −0.103 [−0.173, −0.033] | 0.006 | **FALSIFIED** |
+| P69.3 industry chain minus one answer (Cell 68) | −0.032 [−0.089, +0.024] | 0.27 | NOT SHOWN |
+
+Accuracy: industry chain 0.463, gpt-oss chain (Cell 68) 0.456, fresh gpt-oss
+chain 0.397 (one replicate), pipeline 0.566, one answer 0.496. P69.2 also
+holds after a Holm adjustment across the three (0.017). Because P69.0's
+interval includes zero, P69.1 is reported against Cell 68's chain only, as
+registered.
+
+**What this says.** Putting Med42, Saul and Qwen-Open-Finance-R in the seats
+did not change the chain's accuracy by a detectable amount: +0.7 points, with
+an interval from −5 to +7. That interval is wider than ±0.05, so equivalence
+is not shown either; do not write "as accurate as" or "did as well". The
+expectation stated before the run (no better, possibly worse) is borne out
+for "no better"; "worse" is not seen. Whichever seats it has, the chain is
+about 10 points below the plain role-prompted pipeline with gpt-oss in every
+part, and not shown to differ from one direct answer.
+
+**The seats are weak alone and the chain does not reflect it.** Answering
+alone (registered parser / lenient reading, two draws, 272 answers each):
+Med42 0.246 / 0.254, Saul 0.136 / 0.173, finance 0.246 / 0.309, against
+about 0.50 for gpt-oss answering once and 0.10 by chance. None is best on its
+own field: Med42 is best on health (0.31) but the finance model is worst on
+business (0.21 / 0.29) and Saul is near chance on law (0.12 / 0.15). Yet the
+chain with these seats lands where the chain with gpt-oss seats does. A
+reading consistent with this, NOT tested here, is that the letter is set
+mostly by gpt-oss's own steps (identify, plan, tension list, final answer)
+and the seats' text matters little to it. Testing that would need a chain
+whose seat texts are removed or replaced, one factor at a time.
+
+**By section (descriptive, not registered).** Industry chain minus Cell 68
+chain: law −0.007 [−0.105, +0.091], health −0.013 [−0.126, +0.099],
+business +0.056 [−0.042, +0.153]. No section shows a specialist advantage.
+
+| section | industry chain | gpt-oss chain (C68) | fresh gpt-oss chain | pipeline (C68) | one answer (C68) |
+|---|---|---|---|---|---|
+| law (50) | 0.400 | 0.407 | 0.340 | 0.513 | 0.442 |
+| health (50) | 0.507 | 0.520 | 0.380 | 0.587 | 0.540 |
+| business (36) | 0.491 | 0.435 | 0.500 | 0.611 | 0.509 |
+
+**The fresh gpt-oss replicate.** It was 6 points below Cell 68's chain (one
+replicate against three; replicate-matched against Cell 68's replicate 0:
+−0.066 [−0.175, +0.042]). Cell 68's three replicates were 0.463, 0.463 and
+0.441; the industry chain's 0.441, 0.459 and 0.485; the fresh one 0.397, the
+lowest single replicate of the seven. Not a detected drift, but it is the
+reason the same-session comparison is noted: industry chain minus fresh
+gpt-oss chain +0.066 [−0.019, +0.152], p = 0.15 (not registered; reported
+only because it points the same way as P69.1, with a wider interval).
+
+**Readable letters.** Industry chain 399/407 (98.0%), fresh gpt-oss chain
+130/136, Cell 68 chain 386/408 (94.6%). The solo answers were often
+unreadable to the registered parser (Med42 231, Saul 153, finance 144 of 272).
+
+**Harness behavior.** The follow-up went to the healthcare seat in 324 of
+407 industry chains, including 96 of 150 runs on law questions (Cell 68:
+233 of 408, 86 of 150 on law). Healthcare is the first-listed seat, and the route
+favors it whatever the field; this is a property of the harness (gpt-oss
+writes the tension list in both cells), not of the seats.
+Steps that used their whole allowance: 20 of 3,279 (19 of them the identify
+step). Median time per industry chain 331 seconds (gpt-oss chain 455); the
+finance seat's median call took 86 seconds against 22 to 25 for Med42 and
+Saul.
+
+**Consequences.** STATUS: new §1 row; the "domain seats buy recall accuracy"
+question in §5 is answered for this benchmark (no detectable gain, ±6
+points). The paper redraft around the industry models and the harness can
+now report a public-benchmark test of the industry seats. Nothing pushed;
+Netlify stays paused; plain-site text not yet updated.

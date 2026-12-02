@@ -1,0 +1,30 @@
+==============================================================================
+CELL 69 — the assembled chain with industry models as seats, on the Cell 68 questions
+==============================================================================
+  accuracy  industry chain             0.463  (136 questions)
+  accuracy  gpt-oss chain, fresh       0.397  (136 questions)
+  accuracy  gpt-oss chain, Cell 68     0.456  (136 questions)
+  accuracy  pipeline, Cell 68          0.566  (136 questions)
+  accuracy  one answer, Cell 68        0.496  (136 questions)
+  readable letter chain_ind: 399/407
+  readable letter chain_gpt: 130/136
+
+P69.0 drift check (fresh gpt-oss chain minus Cell 68's, replicate-matched means)
+  fresh gpt-oss chain minus Cell 68 gpt-oss chain            -0.059 [-0.142, +0.025]  p = 0.1891  n = 136  NOT SHOWN
+
+P69.1 (primary) industry chain minus gpt-oss chain (Cell 68, three replicates)
+  industry-seat chain minus gpt-oss role-prompted chain      +0.007 [-0.052, +0.067]  p = 0.8714  n = 136  NOT SHOWN
+
+P69.2 industry chain against the plain gpt-oss pipeline (Cell 68)
+  industry-seat chain minus role-prompted pipeline           -0.103 [-0.173, -0.033]  p = 0.0056  n = 136  FALSIFIED
+
+P69.3 industry chain minus one answer (Cell 68)
+  industry-seat chain minus one direct answer                -0.032 [-0.089, +0.024]  p = 0.2732  n = 136  NOT SHOWN
+
+Descriptive: each seat model answering alone (two draws), by section
+  med42-repro:coe          law 0.230  health 0.310  business 0.181  readable 231/272
+    lenient reading        law 0.240  health 0.310  business 0.194
+  saul-repro:coe           law 0.120  health 0.150  business 0.139  readable 153/272
+    lenient reading        law 0.150  health 0.190  business 0.181
+  qwen-finance-repro:coe   law 0.260  health 0.260  business 0.208  readable 144/272
+    lenient reading        law 0.300  health 0.330  business 0.292
