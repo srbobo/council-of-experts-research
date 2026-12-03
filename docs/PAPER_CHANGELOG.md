@@ -2,6 +2,34 @@
 
 History of `docs/paper_combined.tex`. The paper itself keeps the corrections to draft v0.2 (Appendix A) and a short list of changed statements (Appendix B); the full lists are here.
 
+## Draft v0.9 (3 December 2026)
+
+At the author's request: rewritten as one argument rather than a list of results, with no experiment named by its cell number in the text. No new model calls.
+
+- **New title and flow.** *Industry Models in the Seats of a Mixture of Agents: What They Add, What the Aggregator Does with Them, and How to Use Them.* Introduction (the industry council: a lead aggregator plus industry seats, and three ways it could fail); related work; the industry council; what the aggregator does with its seats (controlled tests, exact match); the harness, each of its five parts tied to a measured behavior (screen; two seats per key quantity; required disagreement list and one follow-up; reply filters; appended caveats and no caution instruction); experimental setup; results; discussion; limitations; conclusion and recommendations (ten).
+- **The comparison.** Four setups: one answer (0.496), plain pipeline (0.566), harness with role-prompted gpt-oss seats (0.456), harness with industry seats (0.463); vote and plain drafts kept as reference rows; the industry models alone as a description. Stated plainly that the plain pipeline with industry seats was not run.
+- **New: what the industry seats contribute besides accuracy** (Section 7.4, Table 6), with a better / worse / on-par verdict per measure. Adds a descriptive vocabulary measurement, `bench/analysis/cell69/vocabulary.py` (stored texts only, defined after the results): the industry seats wrote less than half as much as role-prompted seats with fewer field terms per 1,000 characters in every field; the list of disagreements carried a larger share of their few new field terms (0.193 against 0.096) but fewer in absolute terms (0.24 against 0.38 per run); the final reply is an answer line, so transfer to it cannot be read.
+- **LLM judges.** No judge-scored result and no list of judge experiments; one sentence in the limitations says evaluation by LLM judges is outside the scope. The reader-model PROCEED/HOLD tests stay, as support for the caveat list; the caveat list's benefit to a person is stated as unmeasured. The verbatim caveat rate (61 of 2,037) is kept as motivation, with the note that the caveat sentences were identified by two labelling models.
+- **Experiments named by what they test** (seat swap, equal cost, checkable figure, live-chain figure test, two-source, phrase-swap, reader tests, screen, follow-up, planning step, in-house accuracy test, vocabulary comparison). File paths in Data and Code still carry cell numbers.
+- **Removed:** the measurement-lessons section, the history section (its content is now Appendix D), the excluded-experiments appendix, the diagnostics charter, and the three references cited only there (Cameron et al.; Miller; Vaccaro). 14 pages.
+
+## Draft v0.8 (2 December 2026)
+
+At the author's request: focus the paper on the industry-specific models and the harness around them, and leave out the local LLM judges. Adds Cell 69 (commit `615ff29`).
+
+- **New title and order.** *Industry Models as Seats in a Council Harness: A Registered Test on a Public Benchmark, with Tests of the Harness Parts.* Sections: introduction; where the industry models were used (new); the council and the harness (seat table, the design figure with Med42, Saul and Qwen-Open-Finance-R in the seats); setup; the council on a public benchmark (Cells 69 and 68 together, one table of seven setups, one figure of seven differences, a by-section table with each seat model's own-field accuracy); what the aggregator does with the seats' text (exact match only); tests of the harness parts; the assembled harness against the plain pipeline; lessons; limitations; related work; open questions; conclusion.
+- **Judges left out.** Every result that rests on local LLM judges is removed: preference (43, 43-R, 48, 61, 65), sentence-label counts (30, 31, 46, the second outcome of 41, the verbatim rate of 48), the conveyed comparison (66), judge agreement with a person (62) and the follow-up sides (44, 54). Appendix A lists them. The confirmatory table now holds experiments 63, 64, 67, 68 and 69; Holm across five primaries (0.0006, 0.016, 0.17, 0.98, 0.98). The judge-related section, figures, the sentence-instrument appendix, the preference score and 12 references cited only there were removed. Reader-model decisions (51, 64) stay: they are one-word answers scored by exact match.
+- **Correction: where the industry models were used.** Drafts v0.3 to v0.7 said the seats of the experiments numbered below 30 were fine-tuned domain models. Run records show gpt-oss:20b answered every seat in Cells 8, 13, 15, 17, 19, 20, 27 and 28 although the records name the industry models, and Cell 33's registration repeats the labels. The industry models wrote measured text only in Cells 1-6, 8B, 11 and 18 (keyword counter, not reported), 36 (exact match, 56/60 against 57/59), 42 (term-list count), 55 (character screen) and 69.
+- **References added**, each checked against its source page: Med42-v2 (Christophe et al. 2024, arXiv:2408.06142), SaulLM-7B (Colombo et al. 2024, arXiv:2403.03883), and the Qwen-Open-Finance-R-8B model card (OVHaiLLM; no paper).
+
+## Draft v0.7 (29 November 2026)
+
+At the author's request. No new runs and no figure changed.
+
+- **Results ordered by how they were scored.** The public benchmark (experiment 68) stays first and its section is titled "Accuracy at Equal Cost on a Public Benchmark"; a by-section table was added (law, health, business; descriptive, from `bench/analysis/cell68/section_checks.py`). Section 4 holds only exact-match results. Judge-scored results (preference, the caveat-count slope and the conveyed comparison, the follow-up sides classified by judges, and the assembled system's preference result) moved to a new Section 8, "Results That Rest on LLM Judges", read as provisional. The abstract, introduction, conclusion, the setup ("How results are weighted"), the design section and the descriptive table of older results now put judge-scored results last.
+- **Coined terms replaced.** "battery" (question set), "headroom" (room to improve), "arm" (condition), "uptake" (share of decisions changed), "notebook" (project log), "verdict" (outcome), "naming was the scarce step", "a route works".
+- **AI assistance.** The body no longer names the assistant. Where it is a methods fact, the text says scenarios, items, planted facts and several label sets were written with a language model, not by a person, and that the internal reviews were not independent of the design. The closing statement is one sentence.
+
 ## Draft v0.6 (8 November 2026)
 
 Made after the second internal review, `docs/BOARD_REVIEW_2026-11-08.md` (outcome: minor corrections). No new runs.

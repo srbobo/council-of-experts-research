@@ -47,9 +47,9 @@ Sizes are as reported by `ollama list`. Disk at audit time: 159 GB in
 | phi4:14b | ac896e5b8b34 | 9.1 GB | second writer (transport), judge family, gate candidate | C30/C46 replication, C43, C55 |
 | qwen3-vl:30b-a3b-instruct | c871fc73fabc | 19 GB | replication judge (fourth judge family) | C43-R and any judge replication |
 | qwen2.5:7b-instruct | 845dbda0ea48 | 4.7 GB | judge family, signature base, gate candidate | C43, signature probe, C55 |
-| huggingface.co/mradermacher/Llama3-Med42-8B-GGUF:Q4_K_M | fd9af25fd11f | 4.9 GB | healthcare seat | C13 through C61 |
-| huggingface.co/MaziyarPanahi/Saul-Instruct-v1-GGUF:Q4_K_M | b7aa80544c1d | 4.4 GB | legal seat, gate candidate | C13 through C61, C55 |
-| qwen-finance-r:coe | 3c30df8f8ff9 | 8.7 GB | finance seat | C13 through C61; rebuild from train/qwen-finance.Modelfile (FROM huggingface.co/pate2464/Qwen-Open-Finance-R-8B-FP8-Q8_0-GGUF) or train/models/Qwen-Open-Finance-R-8B |
+| huggingface.co/mradermacher/Llama3-Med42-8B-GGUF:Q4_K_M | fd9af25fd11f | 4.9 GB | healthcare seat | C13 through C61 [corrected 2026-12-02: measured text only in C36, C42, C55 and the keyword-era cells; see runbook 'SEAT LABEL CORRECTION'] |
+| huggingface.co/MaziyarPanahi/Saul-Instruct-v1-GGUF:Q4_K_M | b7aa80544c1d | 4.4 GB | legal seat, gate candidate | C13 through C61, C55 [corrected 2026-12-02: measured text only in C36, C55 and the keyword-era cells; see runbook 'SEAT LABEL CORRECTION'] |
+| qwen-finance-r:coe | 3c30df8f8ff9 | 8.7 GB | finance seat | C13 through C61 [corrected 2026-12-02: measured text only in C36 and the keyword-era cells; see runbook 'SEAT LABEL CORRECTION']; rebuild from train/qwen-finance.Modelfile (FROM huggingface.co/pate2464/Qwen-Open-Finance-R-8B-FP8-Q8_0-GGUF) or train/models/Qwen-Open-Finance-R-8B |
 | llama3:8b-instruct-q4_K_M | 9b8f3f3385bf | 4.9 GB | gate candidate (pass) | C55 re-gate |
 | mistral:7b-instruct-v0.3-q4_K_M | 6577803aa9a0 | 4.4 GB | gate candidate; BioMistral's own base | C55, signature probe |
 | deepseek-r1:7b | 755ced02ce7b | 4.7 GB | gate candidate (pass) | C55 re-gate |

@@ -13628,3 +13628,32 @@ question in §5 is answered for this benchmark (no detectable gain, ±6
 points). The paper redraft around the industry models and the harness can
 now report a public-benchmark test of the industry seats. Nothing pushed;
 Netlify stays paused; plain-site text not yet updated.
+
+## SEAT LABEL CORRECTION (2026-12-02) — run records name the industry models for seats that gpt-oss:20b played; the industry models wrote measured text in far fewer cells than the inventory says
+
+Found while preparing paper draft v0.8, which is organized around the
+industry models. The run records' `raw_response.model` and `turns/backend`
+fields show `gpt-oss:20b` answering every seat in the arch-council, c13-*,
+c17, c19, c20, c27 and c28 runs (Cells 8, 13, 15, 17, 19, 20, 27, 28), although
+the seat labels in the same records name Med42, Saul and qwen-finance-r.
+Checked directly on `bench/runs/imported/20260802T191826Z__case_l4_l4a__arch-council.json`
+and `20260731T012042Z__case_1_clinical_decision_support__c13-none.json`. Cell
+33's execution registration repeats the labels ("production seats"), the
+MODEL INVENTORY entry of 2026-11-08 lists Cells 15 and 33 against these models,
+and `docs/MODEL_INVENTORY.md` says "C13 through C61". The 2026-10-01 review had
+it right: the industry models appear only in the keyword-instrument era and in
+Cells 36, 42 and 55 (now also 69).
+
+Where an industry model wrote measured text: Cells 1, 2, the dose run, 3, 5,
+6, 6b, 6c, 8B, 11, 18 (regex keyword counter, abandoned 2026-08-09); 36 (exact
+match: council 56/60 against gpt-oss 57/59); 42 (framework-term list per 1,000
+characters: Med42 +0.232 [+0.072, +0.412], OpenBioLLM +0.109); 55 (character
+screen: Med42 and Saul pass; the finance model was not a candidate); 69. From
+Cell 8 on, gpt-oss:20b played the seats "so architecture is the ONLY variable";
+the log gives no reason for not returning to the industry models until Cell 69.
+
+No result changes: the affected cells' figures were always gpt-oss figures.
+What changes is the description. Paper drafts v0.3 to v0.7 said the seats of
+the experiments numbered below 30 were fine-tuned domain models; v0.8 corrects
+this (Section 2, Appendix B item 9). `docs/MODEL_INVENTORY.md` rows annotated;
+the run records themselves are left as they are.
