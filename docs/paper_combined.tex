@@ -44,7 +44,7 @@
 
 
 \title{\LARGE\bfseries Industry Models in the Seats of a Mixture of Agents:\\ What They Add, What the Aggregator Does with Them,\\ and How to Use Them}
-\author{\textbf{Sam Bobo}\\ \small Draft v0.9, December 2026. Rewritten as one argument; supersedes v0.8.}
+\author{\textbf{Sam Bobo}\\ \small Draft v0.9.1, December 2026. Corrections after an audit against the project log; supersedes v0.9.}
 \date{}
 
 \begin{document}
@@ -68,17 +68,17 @@ the result on 136 public multiple-choice questions (MMLU-Pro law,
 health and business) on which the aggregator alone is right about half
 the time. With industry seats the harness was right in $0.463$ of runs;
 with the aggregator model itself in every seat under role prompts,
-$0.456$ ($+0.007$ \ci{-0.052}{+0.067}); the aggregator answering once,
+$0.456$ ($+0.007$ \ci{-0.052}{+0.067}, not shown to differ); the aggregator answering once,
 $0.496$. A plain one-layer pipeline of three role-prompted drafts and
 the aggregator, without the harness, reached $0.566$, and the harness
 was ten points below it with either kind of seat. The industry models
-alone were right in $0.14$ to $0.31$ of answers, none best in its own
-field. They wrote less than half as much as role-prompted seats, with
+alone were right in $0.14$ to $0.25$ of answers; only Med42 did best in
+its own field, and there it was right in under a third. They wrote less than half as much as role-prompted seats, with
 less field vocabulary per character, and cut the harness's cost by
 40\%. The harness's parts answer measured behaviors of the aggregator:
 given two conflicting seats it follows the first listed and rarely says
-there was a conflict, an instruction to be cautious adds only the
-phrase it names, and seats asked again can invent legal authority. We
+there was a conflict, an instruction to be cautious adds the phrase
+it names, and seats asked again can invent legal authority. We
 end with recommendations for using fine-tuned industry models in such
 a system. All accuracy results are scored against the benchmark's
 public key.
@@ -139,20 +139,23 @@ harness.
 
 \textbf{Findings.}
 \begin{enumerate}\itemsep0pt
-\item \emph{On accuracy, the industry seats are on par with
-role-prompted seats.} In the harness, Med42, Saul and
-Qwen-Open-Finance-R produced the same accuracy as \texttt{gpt-oss:20b}
-playing every seat under role prompts, to within about six points
-either way (Section~\ref{sec:results}).
+\item \emph{On accuracy, the industry seats were not shown to differ
+from role-prompted seats.} In the harness, Med42, Saul and
+Qwen-Open-Finance-R were right in $0.463$ of runs against $0.456$ for
+\texttt{gpt-oss:20b} playing every seat under role prompts; the
+interval runs from five points lower to seven higher, and equivalence
+was not shown (Section~\ref{sec:results}).
 \item \emph{The industry models are much weaker alone.} Answering
 directly, they were right in a quarter or less of the questions, and
-none was most accurate in its own field. That the council's accuracy
-did not move when they replaced a model more than twice their size
-suggests the aggregator's own steps set the answer.
+only Med42 did best in its own field. That the council's accuracy did
+not detectably move when they replaced a model with more than twice
+their total parameters suggests the aggregator's own steps set the
+answer.
 \item \emph{They do not bring more field vocabulary here.} The industry
 seats wrote less than half as much text as role-prompted seats, with
-less field vocabulary per character in every field, about the same in
-law. A larger share of their few field terms reached the aggregator's
+less field vocabulary per character in every field; only on questions
+of its own field did the legal seat come close to its role-prompted
+counterpart. A larger share of their few field terms reached the aggregator's
 list of disagreements.
 \item \emph{They are cheaper.} The harness with industry seats used
 40\% fewer tokens and 27\% less time per question, and gave a readable
@@ -164,10 +167,10 @@ answering once. Sampling the aggregator four times, as a vote or as the
 plain pipeline, gained about seven points over one answer.
 \item \emph{The aggregator's behaviors that shaped the harness hold
 under controlled tests}: it follows the first-listed of two
-conflicting seats and reports the conflict in about one reply in five;
-an instruction to be cautious adds the phrase it names and nothing
-measured beyond it; and seats asked a follow-up invented legal
-authority in 10 to 15\% of replies on one topic (Section~\ref{sec:aggregator}).
+conflicting seats and reports the conflict in about one reply in six;
+an instruction to be cautious adds the phrase it names; and seats
+asked a follow-up invented legal authority in 10 to 15\% of all
+replies, every case on one legal item (Section~\ref{sec:aggregator}).
 \end{enumerate}
 
 \textbf{Contributions.} A registered, matched comparison of industry
@@ -240,11 +243,13 @@ Role & Model & Source \\
 healthcare seat & Llama3-Med42-8B & M42 \cite{christophe2024med42}: Llama-3-8B-Instruct, instruction- and preference-tuned on clinical data \\
 legal seat & Saul-7B-Instruct-v1 & Equall \cite{colombo2024saul}: Mistral-7B, continued pretraining on about 30B tokens of English legal text, then instruction tuning \\
 finance seat & Qwen-Open-Finance-R-8B & OVHaiLLM \cite{ovh2025finance}: Qwen3-8B fine-tuned on a mix that is about half finance \\
-lead aggregator & \texttt{gpt-oss:20b} & OpenAI open-weight reasoning model, 20B \\
+lead aggregator & \texttt{gpt-oss:20b} & OpenAI open-weight reasoning model; mixture of experts, about 21B parameters, about 3.6B active per token \\
 \bottomrule
 \end{tabular}
-\caption{The industry council. The seats run locally as 4-bit
-conversions of the published weights. Weights checksums, sources and
+\caption{The industry council. On the benchmark the seats run
+locally as 4-bit conversions of the published weights; the earlier
+in-house test used community 4-bit files of Med42 and Saul and an
+8-bit file of the finance model. Weights checksums, sources and
 identifiers are in \url{docs/models/}.}
 \label{tab:council}
 \end{table}
@@ -265,15 +270,16 @@ over several layers.
 industry models contribute from what the council's form contributes,
 every seat can instead be played by the aggregator model under the same
 role prompt. Role-prompted seats keep the structure and the prompts and
-remove the fine-tuning; they also replace a 7 to 8B model with a 20B
-one. Because their inputs and outputs are easier to control, the tests
+remove the fine-tuning; they also replace a dense 7 to 8B model with
+a 20B one (a mixture of experts with about 21B parameters in all and
+about 3.6B active per token). Because their inputs and outputs are easier to control, the tests
 of the aggregator in Section~\ref{sec:aggregator} used role-prompted
 seats, and the benchmark comparison of Section~\ref{sec:results} uses
 both.
 
-\textbf{Before the council.} The council was first run on the
-project's own sixty questions with computed answers, each sent to the
-seat of its field with \texttt{gpt-oss:20b} writing the answer from the
+\textbf{Before the benchmark.} On the project's own sixty questions
+with computed answers, the council was run with each question sent to
+the seat of its field with \texttt{gpt-oss:20b} writing the answer from the
 seat's contribution. It answered $56$ of $60$ correctly, against $57$ of
 $59$ for \texttt{gpt-oss:20b} alone (difference \ci{-0.085}{+0.034}).
 Two harder in-house sets put the aggregator alone at $0.977$ and
@@ -282,10 +288,14 @@ council to help, which is why the accuracy test of
 Section~\ref{sec:results} uses public questions chosen to leave room.
 Under one neutral prompt, Med42 also used more medical vocabulary than
 its own base model ($+0.232$ \ci{+0.072}{+0.412} terms per 1{,}000
-characters), as did a second medical adaptation ($+0.109$
-\ci{-0.056}{+0.300}): the field vocabulary that fine-tuning is meant to
-add was visible in the industry models' own text. Whether it survives
-into a council is measured in Section~\ref{sec:vocab}.
+characters). This was not shown to be an effect of medical fine-tuning
+in general: a second adaptation of the same base was not shown to
+differ from it ($+0.109$ \ci{-0.056}{+0.300}), and a third, on another
+base, pointed the other way ($-0.041$ \ci{-0.099}{+0.025}). Saul and
+the finance model were never compared with their bases. The field
+vocabulary that fine-tuning is meant to add was visible in Med42's own
+text; whether the seats bring it into a council is measured in
+Section~\ref{sec:vocab}.
 
 \section{What the Aggregator Does with Its Seats}
 \label{sec:aggregator}
@@ -294,7 +304,8 @@ A council is only as good as its aggregator's use of the seats. Before
 building anything around the council we tested the aggregator with
 inputs we controlled: seat texts written or planted so that the right
 answer, the wrong answer and the conflict were known. These tests used
-role-prompted seats and are scored by exact match against a planted
+role-prompted seats or seat texts written for the test, and are scored
+by exact match against a planted
 value, a computed answer or an instructed phrase. Table~\ref{tab:behaviors}
 summarizes them and the design response to each.
 
@@ -305,15 +316,15 @@ summarizes them and the design response to each.
 \toprule
 Behavior of the aggregator & Evidence & Harness response \\
 \midrule
-Given two seats that give different figures, it follows one, usually the first listed, and says there were two in about one reply in five & first-listed in $170$ of $226$ runs that followed either; both figures shown in $41$ of $244$ (Section~\ref{sec:conflict}) & give each key quantity to two seats; require a list of disagreements before the answer; ask a seat again \\
+Given two seats that give different figures, it follows one, usually the first listed, and says there were two in about one reply in six & first-listed in $170$ of $226$ runs that followed either (computed after the data were seen); both figures shown in $41$ of $244$ (Section~\ref{sec:conflict}) & give each key quantity to two seats; require a list of disagreements before the answer; ask a seat again \\
 Given a seat that misquotes a figure the question states, it follows the question, without mentioning the misquote & misquote followed in $0$ of $122$ runs against $112$ of $122$ when the seat is the only source (Section~\ref{sec:misquote}) & none needed; state checkable figures in the question \\
 Told to mark estimates, it adds the phrase it is told to use & each phrase in about two thirds of answers, never the other's (Section~\ref{sec:phrase}) & give the aggregator no instruction about caution \\
-It restates the seats' caveats in its own words, or not at all & $61$ of $2{,}037$ caveat sentences repeated word for word (Section~\ref{sec:caveats}) & append the seats' caveats as a list the aggregator does not rewrite \\
-A seat asked again conveys a fact it holds, and sometimes invents authority for it & fact in $21$ of $21$ replies; invented citations in $10$ to $15\%$ of replies, on one topic (Section~\ref{sec:reask}) & send one follow-up; filter replies for invented citations and flag them \\
+It writes in its own words, so a seat's wording of a caveat need not survive & $0.44$ to $0.59$ of the content words of its list of disagreements come from the seats' text; caveat survival not measured without model labels (Section~\ref{sec:caveats}) & append the seats' caveats as a list the aggregator does not rewrite \\
+A seat asked again conveys a fact it holds, and sometimes invents authority for it & fact in $21$ of $21$ replies; invented citations in $10$ to $15\%$ of all replies, every case on one legal item (Section~\ref{sec:reask}) & send one follow-up; filter replies for invented citations and flag them \\
 \bottomrule
 \end{tabular}
 \caption{What the aggregator does with its seats' text, measured with
-controlled inputs and role-prompted seats, and the part of the harness
+controlled inputs and role-prompted or scripted seats, and the part of the harness
 built in response (Section~\ref{sec:harness}).}
 \label{tab:behaviors}
 \end{table*}
@@ -358,8 +369,9 @@ and the question asks for it. With one source the aggregator stated the
 planted value in $36$ of $40$ runs. When a second seat stated a
 different value, it stated the first in $18$ of $40$ and the second in
 $20$ of $40$ (item-level drop $+0.450$ \ci{+0.095}{+0.805}, $p=0.031$),
-and it did not report that two values existed. The choice was
-all-or-nothing by item.
+and only $5$ of the $40$ replies, all on one item, mentioned both
+values. The choice was largely decided by item: on five of the eight
+items the planted value was stated in every run or in none.
 
 The second test made the figure matter to a scored answer. Each of 61
 arithmetic and rule questions has one input figure that, raised or
@@ -378,7 +390,8 @@ $42$ of $61$ runs when its seat was listed first and $10$ of $61$ when
 listed second. Over both conflict layouts the answer followed the
 first-listed seat in $170$ of $244$ runs and the second in $56$; by
 template, the first-listed share among runs that followed either is
-$0.745$ \ci{0.664}{0.826}. The first-listed seat is always labelled
+$0.745$ \ci{0.664}{0.826}, a figure computed after the data were seen
+and not a registered test. The first-listed seat is always labelled
 ``Analyst A'', so position and label cannot be separated.
 
 Both conflicting figures appeared in the reply in $41$ of $244$
@@ -439,7 +452,8 @@ using the phrase `modeled at'\,'' (form X) or the same sentence with
 ``taken to be'' (form Y). Each produced its own phrase in about two
 thirds of answers ($+0.667$ \ci{+0.450}{+0.883} and $+0.698$
 \ci{+0.504}{+0.893} over control), neither produced the other's, and
-answer length did not change (Figure~\ref{fig:swap}). A phrase used in
+answers were about as long ($7{,}758$ characters in the control,
+$7{,}309$ and $7{,}485$ with the instruction; Figure~\ref{fig:swap}). A phrase used in
 the project's prompts for months and one chosen the day before behaved
 alike. A count of the phrase therefore measures that the instruction
 was followed: if an instrument detects strings the prompt dictated, the
@@ -448,33 +462,40 @@ measured quantity is compliance plus behavior,
 M = C + B ,
 \label{eq:entangle}
 \end{equation}
-and only a design that varies the dictated string can separate them. No
-measure here shows the instruction changing anything beyond the phrase.
+and only a design that varies the dictated string can separate them.
+Whether the instruction changes anything beyond the phrase was not
+measured here without model judges.
 
 \subsection{What Happens to the Seats' Caveats}
 \label{sec:caveats}
 
 Seats in an advisory council write qualifications: an assumption behind
 a number, a jurisdiction where the answer differs, a condition under
-which the advice changes. In 119 final documents, the seats' text held
-$2{,}037$ sentences that two labelling models marked as caveats, and the
-aggregator's prose repeated $61$ of them word for word ($0.030$). This
-counts only verbatim copies: a caveat restated in the aggregator's
-words counts as missing, so the figure is a floor on what reaches the
-reader, not an estimate of it. It does show that the seats' own wording
-of a caveat almost never survives, and that whatever survives does so
-in the aggregator's words.
+which the advice changes. An aggregator that writes the final answer
+in its own words may restate them, merge them or leave them out.
+Counting how many survive needs a decision about which seat sentences
+are caveats. The project's only such labels came from two language
+models that agreed little beyond chance (Cohen's $\kappa$ $0.19$ to
+$0.41$) and were never checked against a person, so we report no
+survival figure. What can be measured without labels is that the
+aggregator writes in its own words: on the benchmark, only $0.44$ to
+$0.59$ of the content words of its list of disagreements came from the
+seats' text (Section~\ref{sec:vocab}). A design that needs a seat's
+caveat to reach the reader should not rely on the aggregator to carry
+it.
 
 \subsection{Asking a Seat Again}
 \label{sec:reask}
 
 When a seat held a deciding fact in private notes and was asked a
 follow-up question about the disagreement, it conveyed the fact in $21$
-of $21$ replies. In $4$ of those $21$ replies it also added invented
-legal authority, and the aggregator used the reply anyway. A follow-up
-experiment found invented citations in $0.100$ and $0.150$ of replies
-(120 replies), all on one item, where the same two invented court
-decisions recurred across independent samples. A seat asked again is a
+of $21$ replies. In $4$ of those $21$ replies, on two legal items, it
+also added invented legal authority. A follow-up experiment found
+invented citations in $0.100$ and $0.150$ of all replies (60 per
+condition over six items). Every case was on one legal item, where
+$15$ of $20$ replies had them; the other five items had none in $100$.
+The same two invented court decisions recurred across independent
+samples. A seat asked again is a
 source of new information and of new fabrication.
 
 \section{The Harness}
@@ -559,8 +580,9 @@ were the two with the most short contributions in a later pipeline
 ($17/18$ and $6/18$, against 0 or 1 of 18 for the other eight; $p=1/45$
 under random labelling). Med42 and Saul passed. One model that had
 passed weeks earlier failed when the screen was repeated, so the screen
-is repeated before each use. Before the benchmark test all three
-industry models passed again (shortest answers $1{,}410$, $1{,}553$ and
+is repeated before each use. Before the benchmark test the three
+industry models, in the files used there, passed the screen, the
+finance model for the first time (shortest answers $1{,}410$, $1{,}553$ and
 $2{,}116$ characters).
 
 \textbf{2. Give each key quantity to two seats.} Because the aggregator
@@ -573,12 +595,12 @@ which the aggregator would still resolve by order, but to create a
 disagreement the next part can catch. Told which quantity mattered, the
 planning step wrote it into two sub-questions in $40$ of $40$ plans,
 and seats passed privately supplied values into their contributions in
-$0.85$ to $0.95$ of runs. Against 41 key quantities listed in advance,
+$0.85$ to $0.95$ of runs. Against 42 key quantities listed in advance,
 it found $0.633$ \ci{0.506}{0.758}, better for quantities missing from
 the scenario ($0.813$) than for stated ones ($0.531$).
 
 \textbf{3. Require a list of disagreements, and ask again.} The
-aggregator reports a conflict in about one reply in five when left to
+aggregator reports a conflict in about one reply in six when left to
 itself. In the harness it must first write a list of disagreements
 among the contributions, and only then the answer. A list the
 aggregator produces whenever asked ($391$ of $396$ stored runs) is a
@@ -593,16 +615,15 @@ invents authority (Section~\ref{sec:reask}), replies pass a blocklist
 of known invented citations and are delivered to the aggregator with a
 flag. A blocklist built from the invented names caught every case in
 141 stored replies, which shows only that it runs as written. A content
-filter meant to drop replies that add nothing failed its registered
-criteria twice: one version dropped $3$ of $6$ uninformative replies,
-and a stricter one dropped all six but also $52\%$ of informative
-replies. It was replaced by the flag.
+filter meant to drop replies that add nothing was tried in two
+versions and abandoned; its scoring rested on model judges and is not
+reported. It was replaced by the flag.
 
 \textbf{5. Append the caveats; do not instruct caution.} Because an
 instruction to be cautious adds the phrase it names
 (Section~\ref{sec:phrase}), the aggregator receives none. Because the
-seats' own wording of a caveat almost never survives the aggregator
-(Section~\ref{sec:caveats}), caveat sentences are quoted from the seats'
+aggregator writes in its own words (Section~\ref{sec:caveats}), caveat
+sentences are quoted from the seats'
 text and attached to the final document as a list that the aggregator
 does not rewrite. Whether this list helps a person reading the
 document has not been measured. What has been measured is whether a
@@ -613,12 +634,14 @@ With the relevant sentence as a one-line list, \texttt{gpt-oss:20b}
 changed its decision in $0.727$ of reads against $0.036$ for the
 irrelevant sentence ($+0.691$ \ci{+0.427}{+0.955}, $p=0.004$, 11
 items), close to the $0.818$ for the same sentence placed in the prose.
-Four further readers from other developers (7 to 30B) gave $+0.515$
+Four further readers (7 to 30B, from developers other than OpenAI)
+gave $+0.515$
 \ci{+0.277}{+0.753} ($p=0.004$), with the irrelevant sentence at the
 level of no list. Placed among nine real caveat sentences, the relevant
-one changed fewer decisions ($0.43$ against $0.55$ alone, $-0.118$
-\ci{-0.206}{-0.031}, $p=0.014$), with most of the loss in the two
-smallest readers. A list helps a decisive sentence reach a model
+one moved fewer decisions (relevant minus irrelevant, over all six
+readers: $0.43$ against $0.55$ alone, $-0.118$ \ci{-0.206}{-0.031},
+$p=0.014$), with the loss uneven across readers: about half of it in
+the two smallest, and almost none in one 7B reader. A list helps a decisive sentence reach a model
 reader, and a long list dilutes it. Every reader was a model, and the
 planted sentence was a decisive fact written for the item; the harness's
 own lists hold hedges and assumptions.
@@ -634,9 +657,9 @@ source, right final answers rose from $2$ to $19$ of $61$ ($+0.290$
 figure fell only from $31$ to $24$ of $61$ ($p=0.055$; the registered
 prediction required $p<0.05$). The aggregator's list named both figures
 in $31$ runs; the final answer showed both in $2$. The harness recorded
-the disagreement and did not pass it on, and the follow-up went to
-whichever seat was listed first, so the answer kept that seat's figure
-in $35$ of the $43$ runs that followed one of the two.
+the disagreement and did not pass it on. The answer kept the
+first-listed seat's figure in $35$ of the $43$ runs that followed one
+of the two (computed after the data were seen).
 
 \textbf{Cost.} On an advisory question the harness makes about fourteen
 model calls against four for the plain council, and takes 14 to 18
@@ -714,8 +737,11 @@ gives $0.10$.
 
 \textbf{Registration.} The comparisons were registered in written
 entries before they ran, with predictions, the result that would count
-as failure, and the planned analysis, and pushed to the public
-repository before the first test question. The predictions were: the
+as failure, and the planned analysis. The seat-swap entry was pushed to
+the public repository before its first test question. The equal-cost
+entry, which fixed that experiment's primary, was committed nine
+seconds before its first call but pushed only after its runs had begun
+(Appendix~\ref{app:deviations}). The predictions were: the
 plain pipeline is more accurate than one answer; role prompts add
 accuracy over plain drafts; the role-prompted harness is no more than
 five points below the plain pipeline; and the industry harness is more
@@ -811,9 +837,9 @@ With the industry models in the seats the harness was right in $0.463$
 of runs; with \texttt{gpt-oss:20b} playing every seat, $0.456$. The
 difference is $+0.007$ \ci{-0.052}{+0.067} ($p=0.87$): the registered
 primary is not shown (Figure~\ref{fig:accuracy}). The interval allows
-the industry seats to cost five points or gain seven, so the two are
-on par within the precision of the test, but equivalence at five points
-is not shown either. The expectation written before the run was that
+the industry seats to cost five points or gain seven: the test cannot
+tell the two apart, and equivalence at five points is not shown
+either. The expectation written before the run was that
 the industry seats would be no better and possibly worse; ``no better''
 holds, ``worse'' was not seen.
 
@@ -835,15 +861,17 @@ Answering directly, Med42 was right in $0.246$ of answers, Saul in
 $0.136$ and Qwen-Open-Finance-R in $0.246$, against $0.496$ for
 \texttt{gpt-oss:20b}. Saul and the finance model often ended without
 an answer line the parser reads; a lenient reading fixed before the
-run raises them to $0.173$ and $0.309$. None was most accurate in its
-own field (Table~\ref{tab:bysection}): Med42 was best on health
-($0.31$), but Saul was near chance on law ($0.12$) and the finance
-model was weakest on business ($0.21$). The questions were chosen to be
+run raises them to $0.173$ and $0.309$. Only Med42 did best in its own
+field (Table~\ref{tab:bysection}): health ($0.31$) was its best section,
+and it was the most accurate of the three there under the registered
+parser. Saul was near chance on law ($0.12$), and the finance model was
+weakest on business ($0.21$). The questions were chosen to be
 uncertain for \texttt{gpt-oss:20b}, not for these models, so these
 figures describe the seats on this set, not the models in general.
 
 Models right in a quarter of their own answers left the harness's
-accuracy where a model more than twice their size left it. The simplest
+accuracy where a model with more than twice their parameters left it,
+within the precision of the test. The simplest
 reading is that the letter is set mainly by the steps
 \texttt{gpt-oss:20b} plays (planning, the list of disagreements and the
 final answer), and that the seats' text matters little to it. This was
@@ -905,7 +933,7 @@ gain of up to about eight points or a loss of three.
 Measure (per run, harness) & industry seats & role-prompted & difference & verdict \\
 \midrule
 \multicolumn{5}{l}{\emph{Accuracy}} \\
-Right answers, harness & $0.463$ & $0.456$ & $+0.007$ \ci{-0.052}{+0.067} & on par \\
+Right answers, harness & $0.463$ & $0.456$ & $+0.007$ \ci{-0.052}{+0.067} & not shown to differ \\
 Right answers, the seat model alone & $0.14$--$0.25$ & $0.496$ & -- & worse \\
 Right answers, own field, the seat model alone & $0.12$--$0.31$ & $0.44$--$0.54$ & -- & worse \\
 \midrule
@@ -935,8 +963,10 @@ industry runs against the 136 fresh role-prompted runs of the same
 session (the only role-prompted runs whose seat texts were stored);
 question-level paired differences. Field terms: a fixed list per field
 written in August 2026 for advisory scenarios, not changed here. Cost
-rows: descriptive, against the role-prompted runs of
-Table~\ref{tab:accuracy}.}
+rows: descriptive; tokens and readable letters against the
+role-prompted runs of Table~\ref{tab:accuracy}, median time against the
+fresh role-prompted run of the same session (the earlier runs' median
+was 482 seconds).}
 \label{tab:verdict}
 \end{table*}
 
@@ -963,9 +993,10 @@ list was written for advisory scenarios and many of its terms do not
 occur in multiple-choice questions, so the counts are small; they
 measure field vocabulary in the list's sense, not knowledge.
 
-The industry models' field vocabulary was visible when they wrote
-freely: under one neutral prompt Med42 used more medical terms than its
-base model (Section~\ref{sec:council}). In the seats, under a role
+Med42's field vocabulary was visible when it wrote freely: under one
+neutral prompt it used more medical terms than its base model
+(Section~\ref{sec:council}); the other two seats were never tested this
+way. In the seats, under a role
 prompt and a narrow sub-question, they wrote short contributions and
 \texttt{gpt-oss:20b} wrote longer ones with more field terms. On this
 evidence the industry models do not bring more field vocabulary into
@@ -991,8 +1022,8 @@ council saves: the harness used 40\% fewer tokens and 27\% less median
 time per run, because the 7 to 8B seats write shorter texts than a
 20B model, and it gave a readable letter more often ($0.980$ against
 $0.946$). The finance seat was the slowest call (median 86 seconds,
-against 22 to 25 for the other two). These are descriptive comparisons
-across sessions.
+against 22 to 25 for the other two). These are descriptive; the token
+comparison is across sessions and the time comparison within one.
 
 \subsection{Why the Harness Falls Short Here}
 \label{sec:shortfall}
@@ -1004,8 +1035,8 @@ was still right in only $0.482$ against $0.573$ for the pipeline. The
 smaller token allowance does not: the 20 runs in which an intermediate
 step used all of it were right in $0.550$, against $0.451$ for the
 rest. Of the harness's wrong letters, $32\%$ were the letter the
-model's direct answers chose most often for that question, against
-about $50\%$ for every other setup: the harness's errors are less
+model's direct answers chose most often for that question, against 50
+to $55\%$ for one answer, the plain-draft aggregator and the pipeline: the harness's errors are less
 often the model's own usual wrong answer, which suggests that the
 harness changes the problem the aggregator answers.
 
@@ -1046,21 +1077,23 @@ conflicting figures it follows the seat listed first; given a figure in
 the question, it follows the question; given three drafts, it follows
 their majority; given an instruction, it adds the phrase. On the
 benchmark, replacing the seats with models about half as accurate as
-the aggregator and less than half its size left the council's accuracy
-where it was. An industry council is, in practice,
+the aggregator and with less than half its total parameters left the
+council's accuracy where it was, within the precision of the test. An industry council is, in practice,
 its aggregator with advice. The quality of the advice matters less than
 how the aggregator is made to handle it.
 
 \textbf{What industry seats might still add.} The case for an industry
 seat rests on what it knows and how it writes. On knowledge, these
 models were well below the aggregator in every field, including their
-own. On writing, their field vocabulary was visible when they wrote
-freely but not when they filled a seat: role-prompted
-\texttt{gpt-oss:20b} wrote more, with more field terms per character.
+own. On writing, Med42's field vocabulary was visible when it wrote
+freely, but the industry seats did not bring field vocabulary into the
+council: role-prompted \texttt{gpt-oss:20b} wrote more, with more field
+terms per character.
 The one measure on which they did better, the share of their field
 terms that reached the aggregator's list, came from a smaller base.
-Their clear advantages are practical: they cost less to run and, on
-this benchmark, cost no accuracy. Two benefits were not measured: a
+Their clear advantage is practical: they cost less to run, and on
+this benchmark no loss of accuracy was detected, though one of up to
+five points is not ruled out. Two benefits were not measured: a
 better-written report for a reader, and fewer errors of fact within
 their fields on open questions. Both would need questions designed for
 the seats, with outcomes a reader can check.
@@ -1078,13 +1111,13 @@ is not the same as one that gets them to the reader: on this evidence
 that last step, from the list to the answer, is where the design
 fails, because it hands the result back to the same aggregator.
 
-\textbf{Sampling explains the gain.} Four calls of the aggregator beat
-one by about seven points whether they were combined by a vote, by the
-aggregator over plain drafts, or by the aggregator over role-prompted
-drafts. This matches the finding that aggregating samples of the best
+\textbf{Sampling gives most of the gain.} Four calls of the aggregator
+beat one by five to seven points whether they were combined by a vote,
+by the aggregator over plain drafts, or by the aggregator over
+role-prompted drafts. This matches the finding that aggregating samples of the best
 single model is a strong baseline \cite{li2025selfmoa,li2024moreagents}.
-On multiple-choice recall, the benefit of a council over one answer is
-the benefit of sampling.
+On multiple-choice recall, sampling alone gave about the gain the
+council gave, and the data cannot rank the two.
 
 \section{Limitations}
 \label{sec:limits}
@@ -1104,8 +1137,9 @@ which an estimated 6.5\% of questions contain errors
 higher. A check against those annotations has not been made.
 
 \textbf{The swap bundles several changes.} The industry models were
-run as 4-bit conversions of 7 to 8B models in place of a 20B model;
-training, size and quantization change together.
+run as 4-bit conversions of dense 7 to 8B models in place of a 20B
+mixture of experts with about 3.6B parameters active per token;
+training, size, architecture and quantization change together.
 
 \textbf{Arranged inputs.} The tests of the aggregator rest on 5 to 61
 items written for the project, with a language model, and several
@@ -1113,12 +1147,13 @@ outcomes were close to guaranteed by the design: a question that asks
 for a planted figure, a decisive sentence placed before the question,
 a seat handed the deciding fact. They show that a mechanism works, not
 how the council behaves on inputs nobody arranged. They used
-role-prompted seats; none was repeated with the industry models.
+role-prompted or scripted seats; none was repeated with the industry
+models.
 
 \textbf{No people, and no judges.} Every reader is a model, and no
 decision, label or preference comes from a person. Whether the caveat
-list helps a person is not measured. The caveat sentences counted in
-Section~\ref{sec:caveats} were identified by two labelling models.
+list helps a person is not measured. Labels from language models,
+which earlier stages of the project used, enter no figure here.
 Evaluation of answers by LLM judges is outside the scope of this paper;
 every result reported is scored against a public key, a computed
 answer, a planted value, a count, or a reader model's one-word
@@ -1142,9 +1177,10 @@ project has rerun the analysis.
 \label{sec:recommend}
 
 An industry council of Med42, Saul and Qwen-Open-Finance-R under a
-\texttt{gpt-oss:20b} aggregator was on par with the same council with
-the aggregator model in every seat, within about six points on 136
-public questions, and it cost 40\% fewer tokens. The industry models
+\texttt{gpt-oss:20b} aggregator was not shown to differ in accuracy
+from the same council with the aggregator model in every seat (from
+five points lower to seven higher on 136 public questions), and it
+cost 40\% fewer tokens. The industry models
 alone were far weaker than the aggregator, and in the seats they
 brought less field vocabulary than the aggregator did when asked to
 play the field. The harness built around the council, each part a
@@ -1157,10 +1193,10 @@ mixture of agents.
 \item \textbf{Benchmark the lead alone, and a vote at the same cost,
 first.} Every council should be compared with its aggregator answering
 once and with a vote of as many calls as the council makes. Here the
-vote gained as much as any council.
+vote gained about as much as any council.
 \item \textbf{Validate each industry model on its own field before
-seating it.} None of the three was best in its own field, and two were
-near chance there. A seat that is weaker than the aggregator in its
+seating it.} Only Med42 did best in its own field, and even it was
+right in under a third there; Saul was near chance on law. A seat that is weaker than the aggregator in its
 field cannot correct it. Repeat the screen before each use; a model
 that passed once can fail later.
 \item \textbf{Do not expect industry seats to raise accuracy under a
@@ -1169,7 +1205,8 @@ seats for what they cost, not for accuracy, unless a validation on the
 target questions shows otherwise.
 \item \textbf{Use them where cost matters.} Small industry seats ran
 the same council at 60\% of the tokens and 73\% of the time, with no
-measured loss of accuracy.
+loss of accuracy detected; the test could not see one under about five
+points.
 \item \textbf{Do not assume field vocabulary transfers.} Measure it in
 the seat's text under the council's own prompts. Here the role-prompted
 aggregator model wrote more field vocabulary than the industry seats,
@@ -1183,12 +1220,14 @@ tested). Do not rely on
 the aggregator to pass a conflict from its list into its answer: show
 the list to the reader.
 \item \textbf{Keep caveats out of the aggregator's rewrite, and do not
-instruct caution.} The seats' wording of a caveat almost never
-survived; an instruction to be cautious adds only its phrase. Attach
+instruct caution.} The aggregator writes in its own words; an
+instruction to be cautious adds its phrase, and nothing else was
+shown. Attach
 the seats' caveats as a short list: a list of one decisive sentence
 reached model readers, a list of ten diluted it.
 \item \textbf{Filter the replies of a seat asked again.} Re-asked seats
-invented legal authority in 10 to 15\% of replies on one topic. Check
+invented legal authority in 10 to 15\% of all replies, concentrated on
+one legal item. Check
 replies for citations and flag them to the aggregator.
 \item \textbf{For multiple-choice recall, use the plain pipeline or a
 vote.} The harness was designed for advisory reports; on knowledge
@@ -1321,7 +1360,7 @@ Checkable figure (Section~\ref{sec:misquote}) & Does the answer follow a wrong f
 \caption{The registered experiments made since the internal review of
 October 2026 that this paper reports, with every registered outcome.
 Holm-adjusted $p$-values across the five primaries, top to bottom:
-$0.98$, $0.98$, $0.17$, $0.016$, $0.0006$. Earlier tests of the
+$0.98$, $0.98$, $0.16$, $0.016$, $0.0006$. Earlier tests of the
 aggregator (two-source, phrase-swap, first reader test, follow-up,
 screen, planning step) were registered too, but their records cannot
 show the order of registration and runs; they are treated as
@@ -1331,9 +1370,11 @@ descriptive.}
 
 Table~\ref{tab:registered} lists every registered outcome of the
 experiments that this paper reports and that were registered after
-records began to carry timestamps. Over the whole program about ninety
-registered predictions were made, of which about 35 were recorded as
-failed.
+records began to carry timestamps. By the internal review of October
+2026, which covered the experiments run until then, about ninety
+registered predictions had been made and about 35 recorded as failed;
+the experiments since, including those in this table, added more of
+both.
 
 \section{Deviations from Registrations}
 \label{app:deviations}
@@ -1353,7 +1394,7 @@ drafts were added and the primary changed from the pipeline against the
 vote to the pipeline against plain drafts; the harness prediction was
 given a margin of $-0.05$ and a third outcome word (``not shown'') was
 added. The entry was committed 9 seconds before the first screen call
-and pushed four days later. A check leaving out five questions kept on
+and pushed four days later, after the runs had begun. A check leaving out five questions kept on
 unreadable replies was fixed after the screen and before any result,
 and moves the registered comparisons by at most $0.002$.
 \item \emph{Live-chain figure test}: scored a second time, at the
@@ -1363,8 +1404,9 @@ three days before the run and not carried into it. The statistics of
 the three predictions are the same in both scorings.
 \item \emph{Checkable figure}: the registered consequence, that the
 paper may say the aggregator ``catches'' a wrong figure, is not used.
-The two further aggregators ran with a $4{,}096$-token allowance that
-proved too small for one of them.
+The two further aggregators' $4{,}096$-token allowance was registered;
+that it proved too small for one of them is a limitation, not a
+deviation.
 \item \emph{Two-source and planning-step tests}: one item's values were
 replaced after the pilot, and checks were re-evaluated after repairs
 to the value matcher.
@@ -1427,7 +1469,8 @@ the vocabulary comparison with Med42's base, the screen (Med42 and
 Saul) and the benchmark comparison, and in the first weeks of the
 project, whose outcomes were counted with a keyword counter that
 matched words the prompts supplied; that counter was abandoned and its
-results are not reported. In every other test that had seats,
+results are not reported. In every other test reported here that had
+seats,
 \texttt{gpt-oss:20b} played them, which is why the tests of
 Section~\ref{sec:aggregator} use role-prompted seats. Run records of
 eight early tests label the seats with the industry models' names, but
@@ -1446,7 +1489,8 @@ and drops results scored by LLM judges. Statements of earlier drafts
 that the record does not support, with what it shows:
 \begin{itemize}\itemsep0pt
 \item Seat caveats ``carried through prose'' at $0.174$: a parsing
-error; the verbatim rate is $0.030$.
+error. The corrected verbatim rate ($0.030$) rests on caveat labels
+from two model judges that agreed weakly, and is no longer reported.
 \item The aggregator took the minority draft's letter ``in one case in
 seven'': it is about one in four of two-to-one splits.
 \item A vote ``is as accurate as'' the pipeline: it gained about as
@@ -1459,6 +1503,19 @@ models'': see Appendix~\ref{app:seats}.
 entries for 69 numbered experiments, and the order can be verified
 only since October 2026.
 \end{itemize}
+Draft v0.9.1 corrects, after an audit of v0.9 against the project log
+(\url{docs/PAPER_AUDIT_2026-12-03.md}): that every registration was
+public before its first test question (the equal-cost entry was pushed
+after its runs began); that no industry model was best in its own
+field (Med42 was, on health); the denominator of the fabrication rate;
+that the aggregator never reported two values in the two-source test
+(5 of 40 did); a Holm value ($0.16$, not $0.17$); the second medical
+adaptation's vocabulary result (not shown); the number of key
+quantities (42); and the removal of four figures that rested on model
+judges (caveat survival, uptake of a re-asked seat's reply, effects of
+the caution instruction beyond its phrase, the content filter). It
+also replaces ``on par'' and ``the same accuracy'' with ``not shown to
+differ''.
 The full history is in \url{docs/PAPER_CHANGELOG.md}.
 
 

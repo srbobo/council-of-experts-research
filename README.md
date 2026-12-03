@@ -28,7 +28,7 @@ whether judges from other model families share the two judges' preferences).
 The author could not provide the blind labels two experiments needed, so both
 were changed before any result was read; one experiment was scored a second
 time after a counting fault was repaired. All of this is in the runbook, with
-the paper now at draft v0.9.
+the paper now at draft v0.9.1.
 
 **Cell 68 (9 to 18 October 2026)** put the founding question to a test with room
 to improve and equal cost: 136 public questions (MMLU-Pro law, health and
@@ -44,7 +44,7 @@ plain pipeline on these questions. A second internal review
 same 136 questions. It was right in 0.463 of runs against 0.456 with
 role-prompted gpt-oss seats (+0.007 [-0.052, +0.067]): the two cannot be told
 apart, and both were about 10 points below the plain pipeline. The industry
-models alone were right in 0.14 to 0.31. Paper draft v0.9 is organized around
+models alone were right in 0.14 to 0.25 (0.17 to 0.31 read leniently). Paper draft v0.9.1 is organized around
 this council and its harness and leaves out results scored by AI judges.
 
 **Public site:** <https://councilofexperts.netlify.app> shows every cell in plain
@@ -55,7 +55,7 @@ language, the claims, a glossary, the harness, and the saved run data.
 | If you want… | Read |
 |---|---|
 | The findings, in plain language | [docs/PLAIN_LANGUAGE_COMPANION.md](docs/PLAIN_LANGUAGE_COMPANION.md) or the public site |
-| The paper (draft v0.9: the industry-model council, what the aggregator does with its seats, the harness built in response, and recommendations; no AI-judge results) | [docs/paper_combined.pdf](docs/paper_combined.pdf) (source: [paper_combined.tex](docs/paper_combined.tex)) |
+| The paper (draft v0.9.1: the industry-model council, what the aggregator does with its seats, the harness built in response, and recommendations; no AI-judge results) | [docs/paper_combined.pdf](docs/paper_combined.pdf) (source: [paper_combined.tex](docs/paper_combined.tex)) |
 | The review and what it changed | [docs/BOARD_REVIEW_2026-10-01.md](docs/BOARD_REVIEW_2026-10-01.md); corrected figures in [bench/analysis/stage0/report.txt](bench/analysis/stage0/report.txt) |
 | What the program claims today, and how sure it is | [docs/STATUS.md](docs/STATUS.md), the authoritative claims record |
 | Every experiment, in order, with its full reasoning | [RUNBOOK_PAPER_HARDENING.md](RUNBOOK_PAPER_HARDENING.md), the lab notebook the site is built from |
@@ -143,6 +143,6 @@ Commit each finished labels file before any scoring (the tool prints the command
 
 ## Status
 
-Personal research, not a product. Current paper draft: v0.9, December 2026
+Personal research, not a product. Current paper draft: v0.9.1, December 2026
 (the industry-model council and its harness on a public benchmark; results
 scored by AI judges left out and listed).
