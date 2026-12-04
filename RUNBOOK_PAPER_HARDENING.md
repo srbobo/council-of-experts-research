@@ -13657,3 +13657,124 @@ What changes is the description. Paper drafts v0.3 to v0.7 said the seats of
 the experiments numbered below 30 were fine-tuned domain models; v0.8 corrects
 this (Section 2, Appendix B item 9). `docs/MODEL_INVENTORY.md` rows annotated;
 the run records themselves are left as they are.
+
+
+## CELL 70 PRE-REGISTRATION (2026-12-04, before any call on the test pool) — the plain pipeline with industry models as seats, on the Cell 68 questions
+
+**Why.** At the author's request (2026-12-04), the paper is now centred on one
+comparison: domain models from several fields under one aggregator against the
+aggregator model role-prompted for each field. Cell 69 made that comparison only
+inside the assembled harness, which itself was about 10 points below the plain
+pipeline with either kind of seat. The author chose to state that as a limit
+and to register the comparison without the harness: "State as a limit then
+register the new cell to run". This cell is that test.
+
+**Runner.** `train/run_cell70_industry_pipeline.py` (selftest | smoke | screen |
+runs | measure). Every prompt, temperature, token allowance, parser, kept
+question and the pile-order rule are imported from
+`train/run_cell68_equalcost.py`; seat and editor calls use Cell 69's `gen()`
+(Cell 68's with the model as a parameter). The pipeline is Cell 68's
+`pipeline()` line for line with the proposer model per role as a parameter;
+the editor is Cell 68's `editor()` reproduced line for line (same system
+prompt, same "ANALYST A/B/C" pile, temperature 0.6, 16,384 tokens) with the
+call made through the same `gen()`. The
+selftest checks that Cell 68's pipeline and editor still contain these
+fragments, that 136 questions are kept, and that the four model digests are
+those Cells 68 and 69 ran.
+
+### Design
+
+- **Questions.** The 136 MMLU-Pro questions kept by Cell 68's screen (law 50,
+  health 50, business 36), in Cell 68's order. Same file, same SHA-256.
+- **The one change from Cell 68's setup (c).** The model behind the three
+  proposers. Same role system prompts, same user message (the question and the
+  answer-line instruction), temperature 0.7, 16,384 tokens.
+
+  | proposer | Cell 68 setup (c) | this cell |
+  |---|---|---|
+  | healthcare | gpt-oss:20b | `med42-repro:coe` (ID 4b01b57acbcd) |
+  | legal | gpt-oss:20b | `saul-repro:coe` (ID 7c99a2132b63) |
+  | finance | gpt-oss:20b | `qwen-finance-repro:coe` (ID 7a9a002a1f49) |
+
+  Editor: gpt-oss:20b, ID 17052f91a42e. The swap bundles training, size (7 to
+  8B against 20B) and 4-bit quantization, as in Cell 69.
+- **Pile order.** Cell 68's rule and seed string (`cell68|{item}|{rep}`), so
+  replicate r shows the roles in the order Cell 68's replicate r did.
+- **Stages, in order.**
+  1. *Screen* (repeated before use): the Cell 55 screen on the three seat
+     models, two scenarios, six answers each; a model fails if any answer has
+     fewer than 800 visible characters. **If any fails, the runs are not made**
+     and the cell reports the screen.
+  2. *Runs*: the industry pipeline, three replicates per question, interleaved
+     per question with ONE fresh replicate of Cell 68's role-prompted pipeline
+     (same session) as a drift check.
+- **No solo stage.** The seat models' direct answers were measured in Cell 69
+  and are not repeated.
+- **Outcome.** The letter on the last ANSWER line of the editor's reply,
+  against the public key (Cell 68's parser). No letter counts as wrong and is
+  reported. A run that hits the context limit is set aside and counted, as in
+  Cell 68's measure stage.
+
+### Predictions (question-level paired differences, 95% t-interval, sign-flip p; two-sided rule: SUPPORTED if the interval lies above zero, FALSIFIED if below, otherwise NOT SHOWN)
+
+- **P70.0 (drift check).** Fresh role-prompted pipeline minus Cell 68's
+  pipeline (three replicates). Reported. If its interval excludes zero, P70.1
+  is also reported against the fresh replicate, labelled descriptive.
+- **P70.1 (primary).** The industry-seat pipeline is more accurate than Cell
+  68's role-prompted pipeline (c), three replicates each.
+- **P70.2.** Industry-seat pipeline against one direct answer (Cell 68 (a), the
+  mean over its four direct draws, as in Cells 68 and 69).
+- **P70.3.** Industry-seat pipeline against the industry-seat harness (Cell
+  69's `chain_ind`, three replicates).
+- **Holm** across P70.1 to P70.3, reported with the raw p-values.
+- **Descriptive.** Readable-letter share per setup; each seat's share of
+  proposals with a readable letter; how often the editor's letter equals the
+  drafts' majority letter where two or more agree, and is among the drafts'
+  letters; tokens and median seconds per run; accuracy by section.
+
+### Attainability and size
+
+Cell 68's pipeline-minus-plain-drafts interval had a half-width of 0.056 and
+pipeline minus vote 0.066, at 136 questions and three replicates. The same is
+expected here: **differences smaller than about 6 points will be NOT SHOWN.**
+P70.1 can be SUPPORTED or FALSIFIED at that size. Power for a true difference
+of 0.05 is about 0.3 to 0.4. More replicates would not tighten this much; more
+questions would.
+
+### Checklist items that bite
+
+1 (one factor: the proposer model; bundles size and quantization, named above),
+5 (the comparison pipeline was run 2026-10-16 to 18 with the same code and model
+version; a fresh same-session replicate is the drift check; Cell 69's drift
+check was not shown, −0.059), 6 (the 136 questions, every Cell 68 result and
+Cell 69's results, including the seat models answering alone, are known; only
+the industry-pipeline runs are new; the expectation below uses them and is
+labelled so), 11 (readable-letter share per setup and per seat), 12 (both
+directions attainable at about 6 points; no one-sided margin).
+
+### Expectation, stated before the run (informed by data already seen)
+
+With plain drafts, Cell 68's editor mostly followed the drafts' majority (a
+letter none of three drafts gave in 3 to 4% of runs; the minority letter in
+about one two-to-one split in four). In Cell 69 the seat models answering alone
+were right in 0.14 to 0.25 of answers, against 0.496 for gpt-oss. If the
+editor follows a majority of weaker drafts, the industry pipeline should be
+**less accurate than the role-prompted pipeline, probably below one answer**.
+A result near the role-prompted pipeline would mean the editor answers largely
+on its own whatever the drafts say.
+
+### Timing (from the smoke run on the validation split)
+
+Smoke run 2026-12-04 on MMLU-Pro's validation split, the first question of each
+section (not in the test pool; `bench/analysis/cell70/smoke.jsonl`, not
+registered data): health 65 s, business 114 s, law 176 s; all three editor
+letters right; 2,838 to 4,799 tokens per run; no step used its whole
+allowance. Two of the nine proposals had no letter the registered parser reads
+(as in Cell 69's smoke run, Saul and the finance model sometimes write the
+answer line in another form); the editor's reply always did.
+
+Expected machine time: screen about 30 minutes (Cell 69's took 31); runs about
+21 hours (408 industry pipelines at about 2 minutes and 136 fresh role-prompted
+pipelines at about 3.3 minutes, Cell 68's median); about one day in all.
+Order: screen, runs, measure, back to back. The registration commit is pushed
+before the first test call (with the author's approval of the push).
