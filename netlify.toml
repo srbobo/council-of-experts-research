@@ -15,13 +15,14 @@
   publish = "site_v3"
   command = ""
 
-# BUILDS RESUMED FOR ONE DEPLOY (2026-12-07): the pause that had been in
-# place since 2026-10-05 is lifted in this commit so that the site with the
-# results of Cells 69 and 70 and the second and third reviews is published.
-# The pause is restored in the next commit. To pause, add:
-#
-#     [build.ignore]
-#       command = "exit 0"
+# BUILDS PAUSED (re-applied 2026-12-07 after the one deploy, at commit
+# d152e37, that published the results of Cells 69 and 70 and the second and
+# third reviews; the previous deploys were 2026-09-24 and 2026-10-05). Netlify
+# runs `ignore` before every build; exit 0 = skip, so this unconditionally
+# skips all deploys until lifted. To resume: delete this [build.ignore] block
+# and push.
+[build.ignore]
+  command = "exit 0"
 
 [[headers]]
   for = "/data/*"
