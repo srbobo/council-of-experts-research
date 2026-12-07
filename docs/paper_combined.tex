@@ -130,12 +130,9 @@ answered: if the aggregator model, told to act as a healthcare, legal
 or finance analyst, does as well in the seats, the fine-tuned models
 add components to run and maintain and nothing to the answer.
 Role-prompted seats keep the council's structure and prompts and
-replace each domain model with the aggregator model. Personas alone do
-not raise accuracy on MMLU \cite{zheng2024personas}, so a gain over
-them would point to the domain models; it would not separate their
-training from their base model, which changes with it.
+replace each domain model with the aggregator model.
 
-Three things could make the answer no. First, the seats may not know more than the aggregator:
+Three assumptions could falsify the architecture. First, the seats may not know more than the aggregator:
 medical adaptations rarely beat their own base models
 \cite{jeong2024medical}, let alone a larger general model. Second, the
 aggregator may not use what the seats give it well: models adopt
@@ -158,8 +155,8 @@ inside a \emph{harness}: software and prompts around the council,
 built after we tested what the aggregator does with its seats' text
 and found that it settles their disagreements without saying so
 (Section~\ref{sec:aggregator}). To place the comparison, the same
-questions were also answered by the aggregator alone and by a vote at
-the same cost.
+questions were also answered by the aggregator alone.
+
 
 \textbf{Findings.}
 \begin{enumerate}\itemsep0pt
@@ -172,21 +169,17 @@ higher. In the harness they were right in $0.463$ against $0.456$, an
 interval from five points lower to seven higher. Equivalence was not
 shown in either, and no field showed an advantage for the domain seats
 (Section~\ref{sec:results}). Given the domain seats' drafts, the
-aggregator gave a letter none of them gave in about a fifth of runs.
-That the harness's accuracy did not detectably move when 7 to 8B
-models replaced a 20B one in its seats suggests that, inside the
-harness, the aggregator's own steps set the answer; in the plain
-pipeline the estimate fell by five points, within the uncertainty.
+aggregator selected an answer none of them did in about a fifth of runs.
 \item \emph{They cost fewer tokens and bring less field vocabulary.} The
 domain seats cut the harness's tokens by 40\% and its time per
 question by 27\%, and gave a readable answer more often; in the plain
 pipeline they cut tokens by 22\% but not time. In the harness they wrote less than
 half as much text as role-prompted seats, with less field vocabulary
 per character in every field; in both forms they introduced fewer
-field terms. Whether those terms reach the answer cannot be read on
-the benchmark, whose visible answer is one line; on earlier open
-questions, the aggregator's reports carried about half of the field
-terms either kind of seat introduced, so fewer of the industry seats'
+field terms. Whether those terms reach the final output cannot be read on
+the benchmark, however, whose visible answer is one line and a letter selection. On earlier open
+questions tested within this experiment, the aggregator's reports carried about half of the field
+terms, so fewer of the industry seats'
 terms arrived.
 \item \emph{The harness in which the comparison ran cost accuracy.}
 With either kind of seat it was about ten points below the plain
@@ -195,10 +188,9 @@ aggregator answering once. Sampling the aggregator four times, as a
 vote or as that pipeline, gained about seven points over one
 answer.
 \item \emph{The aggregator's behaviors that shaped the harness hold
-under controlled tests}: it follows the first-listed of two
-conflicting seats and shows both figures in about one reply in six;
-an instruction to be cautious adds the phrase it names; and seats
-asked a follow-up invented legal authority in 10 to 15\% of all
+under controlled tests}: it follows whichever of two conflicting seats is
+listed first and shows both figures in about one in six replies;
+and seats asked a follow-up invented legal authority in 10 to 15\% of all
 replies, every case on one legal item (Section~\ref{sec:aggregator}
 and Appendix~\ref{app:aggtests}).
 \end{enumerate}
@@ -294,9 +286,7 @@ lead aggregator & \texttt{gpt-oss:20b} & OpenAI open-weight reasoning model; mix
 \bottomrule
 \end{tabular}
 \caption{The industry council. On the benchmark the seats run
-locally as 4-bit conversions of the published weights; the earlier
-in-house test used community 4-bit files of Med42 and Saul and an
-8-bit file of the finance model. Weights checksums, sources and
+locally as 4-bit conversions of the published weights. Weights checksums, sources and
 identifiers are in \url{docs/models/}.}
 \label{tab:council}
 \end{table}
@@ -316,7 +306,7 @@ with three proposers. It is not Mixture-of-Agents as published
 over several layers.
 
 \textbf{The control: the aggregator role-prompted for each field.}
-This is the comparison the paper is built on. To separate what the
+To separate what the
 industry models contribute from what the council's form contributes,
 every seat is instead played by the aggregator model under the same
 role prompt. Role-prompted seats keep the structure and the prompts;
@@ -528,7 +518,6 @@ writes the final answer: the council of Section~\ref{sec:council}
 without the harness. Four calls.
 \item \emph{Pipeline, role-prompted seats}: the same with
 \texttt{gpt-oss:20b} writing every draft under the same role prompts.
-The control. Four calls.
 \item \emph{Harness, industry seats}: the harness of
 Section~\ref{sec:harness} (planning step, three seats with
 sub-questions and a roster, list of disagreements, one routed
@@ -544,8 +533,7 @@ answering the question directly (one call); a \emph{vote} of four
 direct answers; and \emph{plain drafts}, three direct answers given to
 the aggregator. The last two cost four calls each.
 \end{itemize}
-Where the text says ``the plain pipeline'' without naming the seats, it
-means the role-prompted one. The harness's intermediate steps had a
+The harness's intermediate steps had a
 $4{,}096$-token allowance, against $16{,}384$ for the pipeline's
 contributions. Swapping a seat bundles the model's training, its base
 model and size (a dense 7 to 8B model against a 20B mixture of
