@@ -1,0 +1,26 @@
+{
+ "models": {
+  "med42-repro:coe": {
+   "role": "healthcare",
+   "answers": 12,
+   "short": 0,
+   "min_chars": 1689,
+   "pass": true
+  },
+  "saul-repro:coe": {
+   "role": "legal",
+   "answers": 12,
+   "short": 0,
+   "min_chars": 1888,
+   "pass": true
+  },
+  "qwen-finance-repro:coe": {
+   "role": "finance",
+   "answers": 12,
+   "short": 0,
+   "min_chars": 1873,
+   "pass": true
+  }
+ },
+ "pass": true
+}

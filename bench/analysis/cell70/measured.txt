@@ -1,0 +1,32 @@
+==============================================================================
+CELL 70 — the plain pipeline with industry models as seats, on the Cell 68 questions
+==============================================================================
+  accuracy  industry pipeline                0.512  (136 questions)
+  accuracy  role-prompted pipeline, fresh    0.574  (136 questions)
+  accuracy  role-prompted pipeline, Cell 68  0.566  (136 questions)
+  accuracy  one answer, Cell 68              0.496  (136 questions)
+  accuracy  industry harness, Cell 69        0.463  (136 questions)
+  readable letter pipe_ind: 398/408
+  readable letter pipe_gpt: 134/136
+
+P70.0 drift check (fresh role-prompted pipeline minus Cell 68's)
+  fresh role-prompted pipeline minus Cell 68 pipeline        +0.007 [-0.075, +0.090]  p = 0.9064  n = 136  NOT SHOWN
+
+P70.1 (primary) industry pipeline minus role-prompted pipeline (Cell 68, three replicates)
+  industry-seat pipeline minus role-prompted pipeline        -0.054 [-0.125, +0.017]  p = 0.1542  n = 136  NOT SHOWN
+
+P70.2 industry pipeline minus one answer (Cell 68)
+  industry-seat pipeline minus one direct answer             +0.017 [-0.044, +0.078]  p = 0.6076  n = 136  NOT SHOWN
+
+P70.3 industry pipeline minus industry harness (Cell 69)
+  industry-seat pipeline minus industry-seat harness         +0.049 [-0.009, +0.107]  p = 0.1185  n = 136  NOT SHOWN
+
+  Holm-adjusted p across P70.1-P70.3: P70.1 0.3555, P70.2 0.6076, P70.3 0.3555
+
+Descriptive (industry pipeline)
+  healthcare med42-repro:coe          proposals with a readable letter 325/408
+  legal      saul-repro:coe           proposals with a readable letter 262/408
+  finance    qwen-finance-repro:coe   proposals with a readable letter 279/408
+  final equals the drafts' majority letter (where two or more agree): 96/137
+  final letter among the drafts' letters: 269/408
+  tokens per run: mean 6165; median seconds per run 186

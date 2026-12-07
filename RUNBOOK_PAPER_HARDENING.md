@@ -13778,3 +13778,100 @@ Expected machine time: screen about 30 minutes (Cell 69's took 31); runs about
 pipelines at about 3.3 minutes, Cell 68's median); about one day in all.
 Order: screen, runs, measure, back to back. The registration commit is pushed
 before the first test call (with the author's approval of the push).
+
+
+## CELL 70 READING (2026-12-06) — in the plain pipeline, industry seats are not shown to differ from the aggregator role-prompted for each field (−5.4 points, interval −12.5 to +1.7); the editor set aside the industry drafts far more often
+
+Verdict lines as printed by the registered measure stage
+(`bench/analysis/cell70/measured.txt`, `measured.json`). The by-section
+figures and the editor-behaviour figures below the table were computed after
+the results were seen from the same run files with the runner's own
+`_per_question`; they are descriptive, and no model was called.
+
+**Timeline.** Registration commit de7c9fd (recorded in e788c11) was pushed to
+origin as srbobo at 2026-12-04T17:38:11Z; the queue started at 17:38:20Z
+(screen), so every test call came after the push. Screen 17:38Z to 18:13Z;
+runs 18:17Z to 2026-12-06T09:33Z (39.3 hours, against about 21 registered:
+each question took about 17 minutes, not 9); measure 09:33Z. Model IDs as
+checked by the selftest: gpt-oss:20b 17052f91a42e, med42-repro:coe
+4b01b57acbcd, saul-repro:coe 7c99a2132b63, qwen-finance-repro:coe
+7a9a002a1f49. All 544 records carry registration de7c9fd and script SHA
+39d1cff9d1565a68.
+
+**Deviations.** None. Coverage 408/408 industry pipelines and 136/136 fresh
+role-prompted pipelines; no run hit the context limit, so none was set aside.
+The power log shows no sleep after the queue started.
+
+**Screen.** All three seat models passed (no answer under 800 characters;
+shortest 1,689, 1,888 and 1,873). The runs went ahead as registered.
+
+**The registered verdicts.**
+
+| | difference (question level, 95% t-interval) | p | Holm p | verdict |
+|---|---|---|---|---|
+| P70.0 fresh role-prompted pipeline minus Cell 68's | +0.007 [−0.075, +0.090] | 0.91 | — | not shown (no drift detected) |
+| **P70.1 industry pipeline minus role-prompted pipeline (Cell 68)** | **−0.054 [−0.125, +0.017]** | 0.15 | 0.36 | **NOT SHOWN** |
+| P70.2 industry pipeline minus one answer (Cell 68) | +0.017 [−0.044, +0.078] | 0.61 | 0.61 | NOT SHOWN |
+| P70.3 industry pipeline minus industry harness (Cell 69) | +0.049 [−0.009, +0.107] | 0.12 | 0.36 | NOT SHOWN |
+
+Accuracy: industry pipeline 0.512 (three replicates), role-prompted pipeline
+0.566 (Cell 68) and 0.574 (fresh, one replicate), one answer 0.496, industry
+harness 0.463. Readable letter in the editor's reply: 398/408 industry, 134/136
+role-prompted; a run with no letter counts as wrong. Because P70.0's interval
+includes zero, P70.1 is reported against Cell 68's pipeline only, as
+registered.
+
+By section (descriptive; health 50, law 50, business 36):
+
+| | business | health | law |
+|---|---|---|---|
+| industry pipeline | 0.565 | 0.560 | 0.427 |
+| role-prompted pipeline (Cell 68) | 0.611 | 0.587 | 0.513 |
+| role-prompted pipeline, fresh | 0.583 | 0.620 | 0.520 |
+| one answer (Cell 68) | 0.509 | 0.540 | 0.442 |
+| industry harness (Cell 69) | 0.491 | 0.507 | 0.400 |
+
+**What this says.** Without the harness, too, the comparison the paper is
+built on is not decided: industry seats came out 5.4 points below the
+aggregator role-prompted for each field, with an interval from −12.5 to +1.7.
+The interval reaches well below zero and only barely above it, so the data
+give no sign of a gain from industry seats, and a loss of up to about 12
+points is not ruled out. Neither difference nor equivalence is shown; do not
+write "as accurate as", "did as well" or "worse than". The industry pipeline
+was not shown to beat one answer from the aggregator alone (+1.7 points) or
+the industry harness (+4.9 points). The industry pipeline was lowest in every
+section among the pipelines, and furthest behind in law (−8.6 points against
+Cell 68's pipeline), Saul's field; this is descriptive and was not tested.
+
+**How the editor used the drafts (descriptive).** Proposals with a letter the
+registered parser reads: Med42 325/408, Saul 262/408, finance model 279/408;
+in 8 runs no proposal had one. Where two or more drafts agreed, the editor
+gave the majority letter in 96 of 137 industry runs (70%) against 99 of 114
+fresh role-prompted runs (87%). The editor gave a letter that none of the
+drafts gave in 129 of 408 industry runs (32%) against 2 of 136 role-prompted
+runs (1.5%); in those 129 runs it was right 48% of the time, close to
+gpt-oss answering alone (0.496). Where its letter was among the drafts', it
+was right 55% of the time. So with industry drafts the aggregator set the
+drafts aside about a third of the time and answered roughly as it would
+alone, which is why the pipeline sits between one answer and the
+role-prompted pipeline rather than near the seat models' own accuracy (0.14
+to 0.25 in Cell 69).
+
+**Against the stated expectation.** The registration expected the industry
+pipeline to be less accurate than the role-prompted pipeline, probably below
+one answer. The point estimate is below the role-prompted pipeline but the
+interval includes zero; it is above one answer (+1.7), not below. The
+expectation's alternative ("the editor answers largely on its own whatever
+the drafts say") describes about a third of the runs, not most.
+
+**Cost (descriptive).** Mean 6,165 tokens per industry run; median 186
+seconds per run.
+
+**Wording for the paper.** "In the plain pipeline, too, industry seats were
+not shown to differ from the aggregator role-prompted for each field
+(−0.054, 95% interval −0.125 to +0.017; 136 questions, three replicates)."
+Do not call it a loss. If the paper mentions the editor's behaviour, label it
+descriptive and computed after the results were seen. These results go into
+the comparison section, not a new section.
+
+**Not pushed.** The run files and this entry are uncommitted.
