@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from gst.smallcluster import sign_flip_p, t_interval      # noqa: E402
 from train import run_cell68_equalcost as C68              # noqa: E402
-from train.run_probe_domain_signature import FRAMEWORKS    # noqa: E402
+from train.run_probe_domain_signature import FRAMEWORKS, field_terms    # noqa: E402
 
 FIELD = {"law": "legal", "health": "healthcare", "business": "finance"}
 STOP = set("""about above after again against because before being below
@@ -53,9 +53,9 @@ def qtext(it):
 
 
 def terms_in(text, field=None):
-    lo = (text or "").lower()
-    fields = [field] if field else list(FRAMEWORKS)
-    return {k.lower() for f in fields for k in FRAMEWORKS[f] if k.lower() in lo}
+    # whole-word matching since 2026-12-07 (third review): the earlier
+    # substring test counted "IRR" in "irrelevant", "dicta" in "predictable"
+    return field_terms(text, field)
 
 
 def per_k(n, text):

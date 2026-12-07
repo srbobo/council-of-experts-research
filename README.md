@@ -28,7 +28,7 @@ whether judges from other model families share the two judges' preferences).
 The author could not provide the blind labels two experiments needed, so both
 were changed before any result was read; one experiment was scored a second
 time after a counting fault was repaired. All of this is in the runbook, with
-the paper now at draft v0.12.
+the paper now at draft v0.13.
 
 **Cell 68 (9 to 18 October 2026)** put the founding question to a test with room
 to improve and equal cost: 136 public questions (MMLU-Pro law, health and
@@ -44,7 +44,7 @@ plain pipeline on these questions. A second internal review
 same 136 questions. It was right in 0.463 of runs against 0.456 with
 role-prompted gpt-oss seats (+0.007 [-0.052, +0.067]): the two cannot be told
 apart, and both were about 10 points below the plain pipeline. The industry
-models alone were right in 0.14 to 0.25 (0.17 to 0.31 read leniently). Paper draft v0.12 is centred on one
+models alone were right in 0.14 to 0.25 (0.17 to 0.31 read leniently). Paper draft v0.13 is centred on one
 comparison: domain models from several fields under one aggregator against
 the aggregator role-prompted for each field. It leaves out results scored by AI
 judges.
@@ -54,7 +54,8 @@ harness: the plain pipeline with the industry models as seats, against Cell
 68's role-prompted pipeline, on the same 136 questions. It was right in 0.512
 of runs against 0.566 (−0.054 [−0.125, +0.017]): not shown to differ, with no
 sign of a gain. Given the industry drafts, the editor gave a letter none of them
-gave in a third of runs.
+gave in about a fifth of runs (a third if drafts written in other answer
+formats count as giving no letter).
 
 **Public site:** <https://councilofexperts.netlify.app> shows every cell in plain
 language, the claims, a glossary, the harness, and the saved run data.
@@ -64,7 +65,7 @@ language, the claims, a glossary, the harness, and the saved run data.
 | If you want… | Read |
 |---|---|
 | The findings, in plain language | [docs/PLAIN_LANGUAGE_COMPANION.md](docs/PLAIN_LANGUAGE_COMPANION.md) or the public site |
-| The paper (draft v0.12: domain models from three fields under one aggregator against the aggregator role-prompted for each field, in a plain pipeline and in a harness; recommendations; no AI-judge results) | [docs/paper_combined.pdf](docs/paper_combined.pdf) (source: [paper_combined.tex](docs/paper_combined.tex)) |
+| The paper (draft v0.13: domain models from three fields under one aggregator against the aggregator role-prompted for each field, in a plain pipeline and in a harness; recommendations; no AI-judge results) | [docs/paper_combined.pdf](docs/paper_combined.pdf) (source: [paper_combined.tex](docs/paper_combined.tex)) |
 | The review and what it changed | [docs/BOARD_REVIEW_2026-10-01.md](docs/BOARD_REVIEW_2026-10-01.md); corrected figures in [bench/analysis/stage0/report.txt](bench/analysis/stage0/report.txt) |
 | What the program claims today, and how sure it is | [docs/STATUS.md](docs/STATUS.md), the authoritative claims record |
 | Every experiment, in order, with its full reasoning | [RUNBOOK_PAPER_HARDENING.md](RUNBOOK_PAPER_HARDENING.md), the lab notebook the site is built from |
@@ -152,6 +153,6 @@ Commit each finished labels file before any scoring (the tool prints the command
 
 ## Status
 
-Personal research, not a product. Current paper draft: v0.12, December 2026
+Personal research, not a product. Current paper draft: v0.13, December 2026
 (the industry-model council and its harness on a public benchmark; results
 scored by AI judges left out and listed).

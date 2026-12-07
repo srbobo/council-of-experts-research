@@ -13875,3 +13875,53 @@ descriptive and computed after the results were seen. These results go into
 the comparison section, not a new section.
 
 **Not pushed.** The run files and this entry are uncommitted.
+
+
+## THIRD REVIEW (2026-12-07) AND PAPER DRAFT v0.13 — corrections to the vocabulary counts, the editor-against-drafts figures, the allowance check and the description of the harness; no registered result changes
+
+At the author's request ("Scrutinize the 0.12 version of the paper as if you
+were a thesis board"), a third review: `docs/BOARD_REVIEW_2026-12-07.md`,
+checks in `bench/analysis/board_review/2026-12-07/` (stored records only, no
+model calls). Every registered figure of Cells 68, 69 and 70 reproduces, and
+the reflog confirms both registrations were pushed before their first test
+call. The author then asked for the corrections ("Yes, draft v0.13").
+
+**Corrections to entries above (none changes a verdict).**
+
+1. *Field-term counts* (Cell 69 vocabulary, Cell 70 four-way, open-question
+   measure): the term test was `term in text`, which counted "IRR" inside
+   "irrelevant" (160 of 218 hits) and "irritation", "dicta" inside
+   "predictable", "reserve" inside "preserve". `field_terms()` (whole words,
+   plurals allowed) is added to `train/run_probe_domain_signature.py`, and the
+   three scripts use it; `profile()` keeps the old test so that Cell 42
+   reproduces (Med42 vs base +0.232 under either rule). The pipeline finance
+   seat's +0.043 [+0.004, +0.082] becomes −0.006 [−0.014, +0.003] (not shown);
+   seat terms also in the harness list −0.14 becomes −0.10 [−0.21, +0.01] (not
+   shown). Other directions hold.
+2. *CELL 70 READING, "How the editor used the drafts"*: Saul and the finance
+   model often write the answer line in forms the registered reader rejects.
+   With Cell 69's lenient reading of the drafts, the editor's letter is outside
+   the drafts in 90 of 408 industry runs (22%, not 32%); right in 0.49 there.
+   The role-prompted comparator in the reading (2 of 136, 99 of 114) is the
+   fresh replicate; Cell 68's 408 runs give 11 of 408 and 287 of 357.
+3. *CELL 69 READING, "Steps that used their whole allowance: 20 of 3,279"*:
+   `budget_exhausted` marks a step that hit the cap with an empty reply and was
+   retried. 86 of 3,279 steps stopped at the cap; 66 were cut short and passed
+   on. In Cell 68's chain, the 24 runs with such a step were right in 0.542
+   against 0.451 (the earlier check used the 20 retried runs).
+4. *The harness on the benchmark*: the seats' pile is in the fixed order
+   healthcare, legal, finance; the router takes the first line naming any seat
+   and, when it names several (386 of 404 industry runs), healthcare first; the
+   reply filter withholds blocklisted replies and adds no flag (the advisory
+   harness flags), and it matched none of 543 replies.
+5. *Pipeline time*: industry median 186 s per run against 187 s for the fresh
+   role-prompted run of the same session; the token saving (22%) is not a time
+   saving.
+
+**Not applied, at the author's decision ("Leave it out", 2026-12-07):** the review's request (B2) to
+report each seat's own draft accuracy in the paper (in-field, lenient: Saul
+0.14 against gpt-oss 0.45 on law, Med42 0.30 against 0.55 on health, finance
+0.49 against 0.44 on business).
+
+**Paper:** draft v0.13, 18 pages, 0 LaTeX errors, 0 unresolved references;
+changelog entry in `docs/PAPER_CHANGELOG.md`. Not committed.

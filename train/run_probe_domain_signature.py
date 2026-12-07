@@ -90,6 +90,33 @@ FRAMEWORKS = {
 }
 
 
+# Whole-word matching of the lists above, added 2026-12-07 after the third
+# review found that plain substring tests count "IRR" inside "irrelevant",
+# "dicta" inside "predictable" and "reserve" inside "preserve". A term matches
+# when it is not preceded by a letter and is followed by no letter, or by "s"
+# or "es" (plurals); the two stems ("indemnif", "amortiz") match as prefixes.
+# profile() below keeps the substring test so that Cell 42's registered
+# figures still reproduce (they are unchanged under either rule).
+import re as _re
+
+
+def _term_rx(term: str):
+    t = term.lower()
+    tail = "" if t in ("indemnif", "amortiz") else r"(?:s|es)?(?![a-z])"
+    return _re.compile(r"(?<![a-z])" + _re.escape(t) + tail)
+
+
+_TERM_RX = {f: {k: _term_rx(k) for k in ks} for f, ks in FRAMEWORKS.items()}
+
+
+def field_terms(text: str | None, field: str | None = None) -> set[str]:
+    """The listed terms of one field (or all fields) present in text, matched
+    as whole words."""
+    lo = (text or "").lower()
+    fields = [field] if field else list(FRAMEWORKS)
+    return {k.lower() for f in fields for k in FRAMEWORKS[f] if _TERM_RX[f][k].search(lo)}
+
+
 def profile(text: str) -> dict:
     lo = text.lower()
     per_k = max(len(text) / 1000, 1e-9)

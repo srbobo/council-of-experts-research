@@ -15,15 +15,15 @@ import collections, glob, json, statistics as st, sys
 from pathlib import Path
 ROOT = str(Path(__file__).resolve().parents[3])
 sys.path.insert(0, ROOT)
-from train.run_probe_domain_signature import FRAMEWORKS
+from train.run_probe_domain_signature import FRAMEWORKS, field_terms
 
 ORIG = {"healthcare": ("Llama3-Med42-8B-GGUF", "med42-repro"),
         "legal": ("Saul-Instruct-v1-GGUF", "saul-repro"),
         "finance": ("qwen-finance-r:coe", "qwen-finance-repro")}
 
 def terms(text, field=None):
-    lo = (text or "").lower(); fs = [field] if field else list(FRAMEWORKS)
-    return {k.lower() for f in fs for k in FRAMEWORKS[f] if k.lower() in lo}
+    # whole-word matching since 2026-12-07 (third review)
+    return field_terms(text, field)
 
 def kind(turns):
     ms = {t.get("seat"): (t.get("raw_response") or {}).get("model", "") for t in turns}

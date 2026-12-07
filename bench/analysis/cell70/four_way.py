@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "train"))
 from gst.smallcluster import sign_flip_p, t_interval
 import run_cell70_industry_pipeline as M
-from train.run_probe_domain_signature import FRAMEWORKS
+from train.run_probe_domain_signature import FRAMEWORKS, field_terms
 
 C68 = M.C68
 items = {it["id"]: it for it in C68.load_items(C68.TEST, C68.TEST_SHA)}
@@ -40,9 +40,8 @@ def seat_texts(r):
     return {}
 
 def terms_in(text, field=None):
-    lo = (text or "").lower()
-    fs = [field] if field else list(FRAMEWORKS)
-    return {k.lower() for f in fs for k in FRAMEWORKS[f] if k.lower() in lo}
+    # whole-word matching since 2026-12-07 (third review)
+    return field_terms(text, field)
 
 def qtext(it): return (it["question"] + " " + " ".join(it["options"])).lower()
 
