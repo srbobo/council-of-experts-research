@@ -1,0 +1,183 @@
+{
+ "batch": "N",
+ "cells": {
+  "69": {
+   "title": "Do industry models as specialists change the rebuilt system's score?",
+   "description": "We put three fine-tuned industry models, Med42, Saul and Qwen-Open-Finance-R, in the specialist roles of the rebuilt system and asked Cell 68's 136 public questions. Accuracy did not change by an amount the test could see, and the system stayed below the plain pipeline.",
+   "outcome": "unclear",
+   "size": "136 questions, three runs each, 407 of 408 completed",
+   "why": "Cell 68 tested the rebuilt system on public questions, but with gpt-oss-20B playing all three specialists under role instructions. The project's original specialists, fine-tuned industry models for healthcare, law and finance, had never been checked against a public set of questions. At the author's request we put Med42 (healthcare), Saul (law) and Qwen-Open-Finance-R (finance) back in the specialist roles and changed nothing else. gpt-oss-20B still planned the work, listed disagreements and gave the final answer. The industry models are also smaller (7 to 8B against 20B) and were run in a compressed 4-bit form, so the swap changes all of that at once. Before the run we expected the industry version to be no more accurate, possibly less.",
+   "expectations": [
+    {
+     "id": "P69.0",
+     "text": "A fresh run of Cell 68's gpt-oss version, made in the same session, would match the original, showing nothing in the setup had changed over time.",
+     "outcome": "not-graded",
+     "note": "The fresh run was 6 points lower, plausibly 14 points lower to 3 higher, so no change over time was detected."
+    },
+    {
+     "id": "P69.1",
+     "text": "The rebuilt system with industry specialists would be more accurate than the same system with gpt-oss-20B playing every specialist (Cell 68).",
+     "outcome": "unclear",
+     "note": "Too close to call. It was 0.7 points higher, plausibly 5 lower to 7 higher. That range is also too wide to call the two equal."
+    },
+    {
+     "id": "P69.2",
+     "text": "The rebuilt system with industry specialists would be more accurate than Cell 68's plain specialist pipeline.",
+     "outcome": "failed",
+     "note": "Did not hold up. It was 10 points less accurate than the plain pipeline, plausibly 3 to 17 points."
+    },
+    {
+     "id": "P69.3",
+     "text": "The rebuilt system with industry specialists would be more accurate than one direct answer from gpt-oss-20B.",
+     "outcome": "unclear",
+     "note": "Too close to call. It was 3 points lower, plausibly 9 lower to 2 higher."
+    }
+   ],
+   "found": "All three industry models passed the screening test, so the runs went ahead. With industry specialists the rebuilt system was right in 46.3% of runs, against 45.6% with gpt-oss in every role, 56.6% for the plain pipeline and 49.6% for one direct answer. No field showed an advantage for the industry specialists.\n\nAnswering alone, the industry models were much weaker than gpt-oss. Med42 was right in about 25% of answers, Saul in 14% to 17% and the finance model in 25% to 31%. gpt-oss was right in about 50%, and guessing gives 10%. Med42 did best on health questions, but Saul was near chance on law and the finance model did worst on business. Yet the system with these specialists landed where the gpt-oss version did. One possible reading, not tested here, is that gpt-oss's own steps set the answer and the specialists' text matters little to it.\n\nThe follow-up question went to the healthcare specialist in 324 of 407 runs, including 96 of 150 runs on law questions, as in Cell 68. That comes from how the system routes the follow-up, not from the specialists.",
+   "means": "Replacing the specialists with fine-tuned industry models did not move the rebuilt system's accuracy by an amount 136 questions can show. Differences under about 6 points cannot be seen. Whichever specialists it had, the rebuilt system stayed about 10 points below the plain pipeline. Because this tested the comparison only inside the rebuilt system, Cell 70 repeated it in the plain pipeline.",
+   "later": "The third review (7 December 2026) corrected two details of the account. The steps that hit their length allowance were 86 of 3,279, and 66 of them were passed on cut short, not 20. When a disagreement line named several specialists, the software sent the follow-up to healthcare first, which happened in 386 of 404 runs. No result changed.",
+   "entries": {
+    "13405": {
+     "label": "Plan",
+     "title": "Industry models in the rebuilt system, fixed before any test question",
+     "summary": "On 29 November 2026 we wrote down the plan: Cell 68's 136 questions and every prompt, with Med42, Saul and Qwen-Open-Finance-R as the three specialists. A screening test came first, then each industry model answering alone, then three runs of the system per question, with one fresh run of the gpt-oss version as a check."
+    },
+    "13530": {
+     "label": "Result",
+     "title": "Industry specialists left the score unchanged within about 6 points",
+     "summary": "The plan was posted publicly before the first test question. All three models passed the screening test. The industry version was right in 46.3% of runs against 45.6% for the gpt-oss version, too close to call, and 10 points below the plain pipeline. The industry models answering alone were far weaker than gpt-oss."
+    }
+   }
+  },
+  "70": {
+   "title": "Do industry models as specialists help the plain pipeline?",
+   "description": "Med42, Saul and Qwen-Open-Finance-R wrote the three drafts and gpt-oss-20B combined them, on the same 136 public questions. The pipeline was 5 points less accurate than with gpt-oss playing each specialist, which the test could not tell from no difference.",
+   "outcome": "unclear",
+   "size": "136 questions, three runs each, 544 runs in all",
+   "why": "The paper now centers on one comparison: fine-tuned industry models from three fields under one editor, against the editor model itself told to play each field's specialist. Cell 69 made that comparison only inside the rebuilt system, which was about 10 points below the plain pipeline with either kind of specialist. The author chose to state that as a limit and to run the comparison without the rebuilt system's extra steps. Here the three industry models each wrote a draft and gpt-oss-20B combined them, exactly as in Cell 68's pipeline. Only the model writing the drafts changed. Because the industry models had answered poorly alone in Cell 69, we expected this pipeline to be less accurate than the gpt-oss one, probably below one direct answer.",
+   "expectations": [
+    {
+     "id": "P70.0",
+     "text": "A fresh run of Cell 68's pipeline, made in the same session, would match the original, showing nothing in the setup had changed over time.",
+     "outcome": "not-graded",
+     "note": "It was 0.7 points higher, plausibly 8 lower to 9 higher, so no change over time was detected."
+    },
+    {
+     "id": "P70.1",
+     "text": "The pipeline with industry specialists would be more accurate than the pipeline with gpt-oss-20B playing each specialist (Cell 68).",
+     "outcome": "unclear",
+     "note": "Too close to call. It was 5.4 points lower, plausibly 12.5 lower to 1.7 higher. There is no sign of a gain, and a loss of up to about 12 points is not ruled out."
+    },
+    {
+     "id": "P70.2",
+     "text": "The pipeline with industry specialists would be more accurate than one direct answer from gpt-oss-20B.",
+     "outcome": "unclear",
+     "note": "Too close to call. It was 1.7 points higher, plausibly 4 lower to 8 higher."
+    },
+    {
+     "id": "P70.3",
+     "text": "The pipeline with industry specialists would be more accurate than the rebuilt system with the same specialists (Cell 69).",
+     "outcome": "unclear",
+     "note": "Too close to call. It was 4.9 points higher, plausibly 1 lower to 11 higher."
+    }
+   ],
+   "found": "The plan was posted publicly before the first test question, all three industry models passed the screening test, and all 544 runs completed. With industry drafts the pipeline was right in 51.2% of runs, against 56.6% with gpt-oss drafts in Cell 68 and 57.4% in a fresh run. One direct answer was right in 49.6% and the rebuilt system with industry specialists in 46.3%. The industry pipeline was the lowest pipeline in every field, furthest behind in law, Saul's field (42.7% against 51.3%). We had expected it to fall below one direct answer, and it did not.\n\nMeasured after the results: the editor often set the industry drafts aside. It gave an answer none of the three drafts gave in 90 of 408 runs (22%), and was right in about half of those, close to gpt-oss answering alone. With gpt-oss drafts in Cell 68 this happened in 11 of 408 runs. The industry drafts used 22% fewer tokens, but the runs took as long (a median of 186 seconds against 187).",
+   "means": "Without the rebuilt system's extra steps too, industry specialists were not shown to differ from the editor model playing each specialist. The estimate leans toward the editor model, but the test cannot tell the two apart, so we do not call it a loss. The editor often answered on its own when the industry drafts were weak, which kept the pipeline well above the industry models' own accuracy. These results are now the main comparison in the paper.",
+   "later": "The third review (7 December 2026) corrected the share of runs in which the editor set every draft aside to 22%, not the 32% first reported. The first count missed answer lines that Saul and the finance model wrote in other forms. It also found the comparison figure for gpt-oss drafts came from the fresh run, and gave Cell 68's 11 of 408 instead.",
+   "entries": {
+    "13662": {
+     "label": "Plan",
+     "title": "Industry models in the plain pipeline, fixed before any test question",
+     "summary": "On 4 December 2026 we wrote down the plan: Cell 68's 136 questions and pipeline, line for line, with Med42, Saul and Qwen-Open-Finance-R writing the three drafts and gpt-oss-20B as the editor. A screening test came first, then three runs per question with one fresh run of Cell 68's pipeline as a check."
+    },
+    "13783": {
+     "label": "Result",
+     "title": "Industry drafts were not shown to differ from role drafts",
+     "summary": "The industry pipeline was right in 51.2% of runs against 56.6% for the pipeline with gpt-oss drafts, 5.4 points lower and too close to call. It was not shown to beat one direct answer or the rebuilt system. The editor set the industry drafts aside far more often than gpt-oss drafts."
+    }
+   }
+  }
+ },
+ "studies": {
+  "second-review": {
+   "title": "Second review of the paper draft",
+   "description": "A second review in November 2026 judged the paper needed only minor corrections. It fixed how often the editor takes a minority answer, withdrew the wording that a vote did as well as the pipeline, and checked two possible causes of the rebuilt system's lower score.",
+   "outcome": "measured",
+   "size": "No new runs, saved records re-checked",
+   "why": "After Cell 68 the paper was redrafted around the accuracy test on public questions. Before going further, the author asked for a review of draft v0.5 as a thesis committee would do it. As with the first review, the reviewer was an AI assistant working from the project's files, and every figure comes from a script that reads saved records and calls no model.",
+   "expectations": [],
+   "found": "The review asked for minor corrections. When the three drafts split two to one, the editor takes the minority answer in about 1 case in 4, not 1 in 7 as first written. That count had divided by every run instead of by the splits. The statement that a vote of four plain answers did as well as the pipeline was withdrawn: the vote gained about as much, and the two cannot be ranked. The rebuilt system made 4 to 12 model calls per question.\n\nTwo possible causes of the rebuilt system's lower score were checked and ruled down: the follow-up going to the wrong specialist on law questions, and the length allowance of its middle steps. The review also noted that 111 of the 136 questions come from the original MMLU set, where a published check found 18 of 100 professional-law questions faulty.",
+   "means": "No result changed. The paper became draft v0.6 under a new title, and the claims file, the readme and this site's plain text were updated to the corrected wording. Still open: a human check of any AI judge and a rerun of the analysis by someone outside the project.",
+   "later": null,
+   "related": [
+    "65",
+    "68"
+   ],
+   "entries": {
+    "entry-13343": {
+     "label": "Correction",
+     "title": "What the second review corrected",
+     "summary": "The editor takes the minority answer in about 1 two-to-one split in 4, not 1 in 7. A vote gained about as much as the pipeline but was not shown to do as well. Two possible causes of the rebuilt system's lower score were ruled down. Draft v0.6 followed."
+    }
+   }
+  },
+  "specialist-labels": {
+   "title": "Which experiments really used the industry models",
+   "description": "A check in December 2026 found that saved runs named Med42, Saul and the finance model as specialists in experiments where gpt-oss-20B in fact played every specialist. The industry models wrote measured text in far fewer cells than our records said.",
+   "outcome": "measured",
+   "size": "No new runs, saved records re-checked",
+   "why": "Paper draft v0.8 was organized around the three fine-tuned industry models, so we needed to know exactly which experiments used them. The labels in the saved runs and the model inventory gave one answer. The fields that record which model actually replied gave another.",
+   "expectations": [],
+   "found": "In the runs of Cells 8, 13, 15, 17, 19, 20, 27 and 28, the specialist labels name Med42, Saul and the finance model, but the records of who replied show gpt-oss-20B answering every specialist. From Cell 8 on, gpt-oss-20B played the specialists so that the design was the only thing that changed. The notebook gives no reason the industry models were not brought back until Cell 69.\n\nThe industry models wrote measured text only in Cells 36, 42, 55 and 69, and in the early experiments scored with the keyword counter. Those were Cells 1, 2, 3, 5, 6, 6b, 6c, 8B, 11 and 18 and the amount run.",
+   "means": "No result changed, because the affected figures were always gpt-oss figures. What changed is the description. Paper drafts v0.3 to v0.7 had said the early specialists were fine-tuned domain models, and v0.8 corrects this. The model inventory was annotated, and the saved runs were left as they are.",
+   "later": "Cell 70, run after this check, also used the industry models.",
+   "related": [
+    "1",
+    "8",
+    "13",
+    "15",
+    "17",
+    "19",
+    "20",
+    "27",
+    "28",
+    "33",
+    "36",
+    "42",
+    "55",
+    "69"
+   ],
+   "entries": {
+    "entry-13632": {
+     "label": "Correction",
+     "title": "Saved runs named industry models that never answered",
+     "summary": "In eight cells the saved runs name the industry models as specialists while gpt-oss-20B gave every reply. The industry models wrote measured text only in the early keyword-counter cells and in Cells 36, 42, 55 and 69. No figure changes, only the description."
+    }
+   }
+  },
+  "third-review": {
+   "title": "Third review of the paper draft",
+   "description": "A third review in December 2026 found every planned result of Cells 68, 69 and 70 reproduces. It corrected a word-counting bug, the share of runs in which the editor set aside the industry drafts, and how the paper described the rebuilt system as it ran.",
+   "outcome": "measured",
+   "size": "No new runs, saved records re-checked",
+   "why": "Paper draft v0.12 compared the industry models with the editor model playing each specialist, and added several figures measured after the results. The author asked for it to be reviewed as a thesis committee would. The reviewer again worked from saved records with scripts that call no model.",
+   "expectations": [],
+   "found": "Every planned result of Cells 68, 69 and 70 reproduces, and both plans were posted before their first test question. Five corrections followed. The counter of field terms matched parts of words, so IRR (a finance term) was counted inside irrelevant. Counting whole words, the finance model no longer uses more field terms than gpt-oss in the pipeline. With a more lenient reading of the drafts' answer lines, the editor set every industry draft aside in 22% of runs, not 32%. The check of steps cut short at their length allowance was redone on the runs that passed cut-short text on. The paper now describes the rebuilt system as it ran: the specialists in a fixed order and healthcare first when a line names several. The reply filter withheld blocked replies without flagging them and caught none of 543. Last, the industry pipeline used fewer tokens but took as long.",
+   "means": "No planned result changed. The corrections became paper draft v0.13. One request, to report each industry model's own draft accuracy in the paper, was left out at the author's decision.",
+   "later": null,
+   "related": [
+    "42",
+    "68",
+    "69",
+    "70"
+   ],
+   "entries": {
+    "entry-13880": {
+     "label": "Correction",
+     "title": "What the third review corrected",
+     "summary": "The planned results reproduce. Field terms are now counted as whole words, the editor set aside the industry drafts in 22% of runs rather than 32%, and the paper describes the rebuilt system as it actually ran. Draft v0.13 followed."
+    }
+   }
+  }
+ }
+}

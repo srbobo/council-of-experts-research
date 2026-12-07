@@ -2766,6 +2766,106 @@
     }
    ],
    "output": "docs/ledger_explorer/plain/batch_M.json"
+  },
+  "N": {
+   "cells": [
+    {
+     "id": "69",
+     "current_title": "(2026-11-29, before any call on the test pool) — the assembled chain with industry models as seats, on the Cell 68 questions",
+     "status_parsed": "registered",
+     "never_ran": true,
+     "pids": [
+      "P69.0",
+      "P69.1",
+      "P69.2",
+      "P69.3"
+     ],
+     "entries": [
+      {
+       "line": 13405,
+       "end": 13529,
+       "kind": "prereg",
+       "heading": "CELL 69 PRE-REGISTRATION (2026-11-29, before any call on the test pool) — the assembled chain with industry models as seats, on the Cell 68 questions"
+      },
+      {
+       "line": 13530,
+       "end": 13631,
+       "kind": "note",
+       "heading": "CELL 69 READING (2026-12-02) — with the industry models as seats the assembled chain is as accurate as with gpt-oss seats, within ±6 points; the chain stays 10 points below the plain pipeline"
+      }
+     ],
+     "matrix_row": null
+    },
+    {
+     "id": "70",
+     "current_title": "(2026-12-04, before any call on the test pool) — the plain pipeline with industry models as seats, on the Cell 68 questions",
+     "status_parsed": "registered",
+     "never_ran": true,
+     "pids": [
+      "P70.0",
+      "P70.1",
+      "P70.2",
+      "P70.3"
+     ],
+     "entries": [
+      {
+       "line": 13662,
+       "end": 13782,
+       "kind": "prereg",
+       "heading": "CELL 70 PRE-REGISTRATION (2026-12-04, before any call on the test pool) — the plain pipeline with industry models as seats, on the Cell 68 questions"
+      },
+      {
+       "line": 13783,
+       "end": 13879,
+       "kind": "note",
+       "heading": "CELL 70 READING (2026-12-06) — in the plain pipeline, industry seats are not shown to differ from the aggregator role-prompted for each field (−5.4 points, interval −12.5 to +1.7); the editor set aside the industry drafts far more often"
+      }
+     ],
+     "matrix_row": null
+    }
+   ],
+   "studies": [
+    {
+     "id": "second-review",
+     "kind": "audit",
+     "entries": [
+      {
+       "id": "entry-13343",
+       "line": 13343,
+       "end": 13404,
+       "heading": "SECOND REVIEW (2026-11-08) AND PAPER DRAFT v0.6 — corrections to the Cell 68 reading and to directive 17",
+       "parts": []
+      }
+     ]
+    },
+    {
+     "id": "specialist-labels",
+     "kind": "audit",
+     "entries": [
+      {
+       "id": "entry-13632",
+       "line": 13632,
+       "end": 13661,
+       "heading": "SEAT LABEL CORRECTION (2026-12-02) — run records name the industry models for seats that gpt-oss:20b played; the industry models wrote measured text in far fewer cells than the inventory says",
+       "parts": []
+      }
+     ]
+    },
+    {
+     "id": "third-review",
+     "kind": "audit",
+     "entries": [
+      {
+       "id": "entry-13880",
+       "line": 13880,
+       "end": 13928,
+       "heading": "THIRD REVIEW (2026-12-07) AND PAPER DRAFT v0.13 — corrections to the vocabulary counts, the editor-against-drafts figures, the allowance check and the description of the harness; no registered result changes",
+       "parts": []
+      }
+     ]
+    }
+   ],
+   "output": "docs/ledger_explorer/plain/batch_N.json"
   }
  },
  "status": {
@@ -3387,11 +3487,54 @@
     ]
    },
    {
+    "id": "S1-30",
+    "section": 1,
+    "section_title": "LIVE claims",
+    "kind": "believe",
+    "line": 56,
+    "cells": [
+     "68",
+     "69"
+    ],
+    "header": [
+     "claim",
+     "evidence",
+     "why it survives"
+    ],
+    "cols": [
+     "**With the industry models as seats, the assembled chain is no more and no less accurate than with gpt-oss seats, within about ±6 points; it stays below the plain pipeline** — added 2026-12-02",
+     "Cell 69, Cell 68's 136 MMLU-Pro questions, three replicates. Seats Med42 (health), Saul (law) and Qwen-Open-Finance-R (finance), local 4-bit conversions of the published weights; gpt-oss:20b plans, lists disagreements and gives the final answer. Accuracy: industry chain 0.463, gpt-oss chain (Cell 68) 0.456, pipeline 0.566, one answer 0.496. P69.1 (primary) industry minus gpt-oss chain **+0.007 [-0.052, +0.067]**, p = 0.87, NOT SHOWN. P69.2 industry chain minus pipeline **-0.103 [-0.173, -0.033]**, p = 0.006, FALSIFIED. P69.3 minus one answer -0.032 [-0.089, +0.024], NOT SHOWN. Drift check (one fresh gpt-oss chain replicate) -0.059 [-0.142, +0.025], not shown. The seat models answering alone: Med42 0.25, Saul 0.14 to 0.17, finance 0.25 to 0.31 (chance 0.10); none is best on its own field",
+     "One factor changed, the seat model, which bundles identity, size (7 to 8B against 20B) and 4-bit quantization. Equivalence is NOT shown (the interval is wider than ±0.05), so do not write 'as accurate as'. That weak seats leave the chain's accuracy unchanged suggests gpt-oss's own steps set the letter, but this was not tested. 407 of 408 chains (one empty generation not retried; counting it wrong gives +0.005). By section no specialist advantage: business +0.056 [-0.042, +0.153], law and health about -0.01. The follow-up went to the healthcare seat in 324 of 407 runs, as in Cell 68. SCOPE: multiple-choice recall questions the 20B model gets right about half the time"
+    ]
+   },
+   {
+    "id": "S1-31",
+    "section": 1,
+    "section_title": "LIVE claims",
+    "kind": "believe",
+    "line": 57,
+    "cells": [
+     "68",
+     "69",
+     "70"
+    ],
+    "header": [
+     "claim",
+     "evidence",
+     "why it survives"
+    ],
+    "cols": [
+     "**In the plain pipeline too, industry seats are not shown to differ from gpt-oss seats role-prompted for each field (−5.4 points, interval −12.5 to +1.7)** — added 2026-12-06",
+     "Cell 70, Cell 68's 136 MMLU-Pro questions, three replicates, registered at de7c9fd and pushed before the first test call. Med42, Saul and Qwen-Open-Finance-R write the three drafts; gpt-oss:20b is the editor (Cell 68's pipeline line for line). Accuracy: industry pipeline 0.512, role-prompted pipeline 0.566 (Cell 68) and 0.574 (fresh), one answer 0.496, industry harness 0.463. P70.1 (primary) industry minus role-prompted pipeline **−0.054 [−0.125, +0.017]**, p = 0.15 (Holm 0.36), NOT SHOWN. P70.2 minus one answer +0.017 [−0.044, +0.078], NOT SHOWN. P70.3 minus industry harness +0.049 [−0.009, +0.107], NOT SHOWN. Drift check +0.007 [−0.075, +0.090], not shown",
+     "Descriptive, computed after the results: the editor gave a letter none of the industry drafts gave in 129 of 408 runs (32%; 2 of 136 with role-prompted drafts) and was right in 0.48 of those; it followed a two-or-more majority in 70% of industry runs against 87%. Industry pipeline below the role-prompted one in every section, most in law (0.427 against 0.513). Do not call it a loss or 'as accurate as'. No deviations; 544/544 runs, no context-limit hits. SCOPE as Cell 69"
+    ]
+   },
+   {
     "id": "S2-01",
     "section": 2,
     "section_title": "PROVISIONAL — form supported, values pending re-measurement",
     "kind": "tentative",
-    "line": 61,
+    "line": 63,
     "cells": [
      "30",
      "46",
@@ -3413,7 +3556,7 @@
     "section": 2,
     "section_title": "PROVISIONAL — form supported, values pending re-measurement",
     "kind": "tentative",
-    "line": 62,
+    "line": 64,
     "cells": [
      "25"
     ],
@@ -3433,7 +3576,7 @@
     "section": 2,
     "section_title": "PROVISIONAL — form supported, values pending re-measurement",
     "kind": "tentative",
-    "line": 63,
+    "line": 65,
     "cells": [
      "29"
     ],
@@ -3453,7 +3596,7 @@
     "section": 2,
     "section_title": "PROVISIONAL — form supported, values pending re-measurement",
     "kind": "tentative",
-    "line": 64,
+    "line": 66,
     "cells": [
      "27",
      "28",
@@ -3476,7 +3619,7 @@
     "section": 2,
     "section_title": "PROVISIONAL — form supported, values pending re-measurement",
     "kind": "tentative",
-    "line": 65,
+    "line": 67,
     "cells": [
      "25"
     ],
@@ -3496,7 +3639,7 @@
     "section": 2,
     "section_title": "PROVISIONAL — form supported, values pending re-measurement",
     "kind": "tentative",
-    "line": 66,
+    "line": 68,
     "cells": [
      "29"
     ],
@@ -3516,7 +3659,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 72,
+    "line": 74,
     "cells": [
      "35",
      "37",
@@ -3538,7 +3681,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 73,
+    "line": 75,
     "cells": [
      "13",
      "25"
@@ -3559,7 +3702,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 74,
+    "line": 76,
     "cells": [
      "13"
     ],
@@ -3579,7 +3722,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 75,
+    "line": 77,
     "cells": [
      "13",
      "25"
@@ -3600,7 +3743,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 76,
+    "line": 78,
     "cells": [
      "25"
     ],
@@ -3620,7 +3763,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 77,
+    "line": 79,
     "cells": [
      "27",
      "28",
@@ -3642,7 +3785,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 78,
+    "line": 80,
     "cells": [
      "28"
     ],
@@ -3662,7 +3805,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 79,
+    "line": 81,
     "cells": [
      "19"
     ],
@@ -3682,7 +3825,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 80,
+    "line": 82,
     "cells": [
      "29"
     ],
@@ -3702,7 +3845,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 81,
+    "line": 83,
     "cells": [
      "25"
     ],
@@ -3722,7 +3865,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 82,
+    "line": 84,
     "cells": [
      "8",
      "14"
@@ -3743,7 +3886,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 83,
+    "line": 85,
     "cells": [
      "8B"
     ],
@@ -3763,7 +3906,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 84,
+    "line": 86,
     "cells": [
      "26"
     ],
@@ -3783,7 +3926,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 85,
+    "line": 87,
     "cells": [
      "48",
      "66"
@@ -3804,7 +3947,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 86,
+    "line": 88,
     "cells": [
      "47"
     ],
@@ -3824,7 +3967,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 87,
+    "line": 89,
     "cells": [
      "30",
      "46"
@@ -3845,7 +3988,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 88,
+    "line": 90,
     "cells": [
      "61"
     ],
@@ -3865,7 +4008,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 89,
+    "line": 91,
     "cells": [
      "45",
      "49",
@@ -3887,7 +4030,7 @@
     "section": 3,
     "section_title": "WITHDRAWN — must not appear as claims",
     "kind": "withdrawn",
-    "line": 90,
+    "line": 92,
     "cells": [
      "46"
     ],
@@ -3907,7 +4050,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 94,
+    "line": 96,
     "cells": [
      "8",
      "13",
@@ -3923,7 +4066,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 95,
+    "line": 97,
     "cells": [
      "20",
      "21"
@@ -3938,7 +4081,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 96,
+    "line": 98,
     "cells": [
      "7a",
      "23"
@@ -3953,7 +4096,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 97,
+    "line": 99,
     "cells": [],
     "header": null,
     "cols": [
@@ -3965,7 +4108,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 98,
+    "line": 100,
     "cells": [
      "8",
      "14",
@@ -3981,7 +4124,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 99,
+    "line": 101,
     "cells": [
      "8B"
     ],
@@ -3995,7 +4138,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 100,
+    "line": 102,
     "cells": [
      "19"
     ],
@@ -4009,7 +4152,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 101,
+    "line": 103,
     "cells": [
      "13",
      "30"
@@ -4024,7 +4167,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 102,
+    "line": 104,
     "cells": [
      "30",
      "IV"
@@ -4039,7 +4182,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 103,
+    "line": 105,
     "cells": [
      "25",
      "27",
@@ -4056,7 +4199,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 104,
+    "line": 106,
     "cells": [
      "37",
      "40"
@@ -4071,7 +4214,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 105,
+    "line": 107,
     "cells": [
      "7b"
     ],
@@ -4085,7 +4228,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 106,
+    "line": 108,
     "cells": [
      "13",
      "30"
@@ -4100,7 +4243,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 107,
+    "line": 109,
     "cells": [
      "43",
      "43-R"
@@ -4115,7 +4258,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 108,
+    "line": 110,
     "cells": [
      "32",
      "33"
@@ -4130,7 +4273,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 109,
+    "line": 111,
     "cells": [
      "23",
      "IV",
@@ -4148,7 +4291,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 110,
+    "line": 112,
     "cells": [
      "48"
     ],
@@ -4162,7 +4305,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 111,
+    "line": 113,
     "cells": [
      "43",
      "46",
@@ -4178,7 +4321,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 112,
+    "line": 114,
     "cells": [
      "23",
      "44",
@@ -4199,7 +4342,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 113,
+    "line": 115,
     "cells": [],
     "header": null,
     "cols": [
@@ -4211,7 +4354,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 114,
+    "line": 116,
     "cells": [
      "43",
      "43-R",
@@ -4227,7 +4370,7 @@
     "section": 4,
     "section_title": "Instrument-validity findings (all LIVE)",
     "kind": "tool-lesson",
-    "line": 115,
+    "line": 117,
     "cells": [
      "63",
      "67"
@@ -4242,7 +4385,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 119,
+    "line": 121,
     "cells": [
      "30"
     ],
@@ -4256,7 +4399,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 120,
+    "line": 122,
     "cells": [
      "38"
     ],
@@ -4270,7 +4413,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 121,
+    "line": 123,
     "cells": [
      "30",
      "38"
@@ -4285,7 +4428,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 122,
+    "line": 124,
     "cells": [
      "27",
      "28",
@@ -4301,7 +4444,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 123,
+    "line": 125,
     "cells": [
      "13"
     ],
@@ -4315,7 +4458,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 124,
+    "line": 126,
     "cells": [],
     "header": null,
     "cols": [
@@ -4327,14 +4470,14 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 125,
+    "line": 127,
     "cells": [
      "36",
      "68"
     ],
     "header": null,
     "cols": [
-     "Do the domain seats buy RECALL accuracy? (Cell 36 measured reasoning, not recall; needs an externally sourced battery.) **Partly addressed 2026-10-16 (Cell 68):** on public knowledge questions, role-prompted drafts were no more accurate than plain ones (-0.008 [-0.041, +0.025]), and the analyst matching the question's field did no better than the others"
+     "Do the domain seats buy RECALL accuracy? (Cell 36 measured reasoning, not recall; needs an externally sourced battery.) **ANSWERED for this benchmark 2026-12-02 (Cell 69):** with Med42, Saul and Qwen-Open-Finance-R as seats, the assembled chain's accuracy on 136 MMLU-Pro questions did not differ detectably from the role-prompted gpt-oss chain (+0.007 [-0.052, +0.067]); differences under about 6 points cannot be seen. **2026-12-06 (Cell 70):** in the plain pipeline too, not shown (−0.054 [−0.125, +0.017]). (Correction: the earlier note here said Cell 68 'partly addressed' this; Cell 68 used role prompts on gpt-oss, not the domain models, so it bore only on role prompts: role-prompted drafts were no more accurate than plain ones, -0.008 [-0.041, +0.025].)"
     ]
    },
    {
@@ -4342,7 +4485,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 126,
+    "line": 128,
     "cells": [
      "36",
      "60",
@@ -4358,7 +4501,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 127,
+    "line": 129,
     "cells": [
      "40"
     ],
@@ -4372,7 +4515,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 128,
+    "line": 130,
     "cells": [
      "37"
     ],
@@ -4386,7 +4529,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 129,
+    "line": 131,
     "cells": [
      "62"
     ],
@@ -4400,7 +4543,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 130,
+    "line": 132,
     "cells": [
      "46",
      "48",
@@ -4416,7 +4559,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 131,
+    "line": 133,
     "cells": [
      "47",
      "59",
@@ -4433,7 +4576,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 132,
+    "line": 134,
     "cells": [
      "51",
      "64"
@@ -4448,7 +4591,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 133,
+    "line": 135,
     "cells": [
      "43",
      "43-R",
@@ -4464,7 +4607,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 134,
+    "line": 136,
     "cells": [
      "36",
      "60",
@@ -4480,7 +4623,7 @@
     "section": 5,
     "section_title": "BLOCKED — open questions awaiting an instrument",
     "kind": "open",
-    "line": 135,
+    "line": 137,
     "cells": [
      "26"
     ],
@@ -4494,7 +4637,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 139,
+    "line": 141,
     "cells": [
      "37"
     ],
@@ -4508,7 +4651,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 140,
+    "line": 142,
     "cells": [
      "23"
     ],
@@ -4522,7 +4665,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 141,
+    "line": 143,
     "cells": [
      "IV"
     ],
@@ -4536,7 +4679,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 142,
+    "line": 144,
     "cells": [],
     "header": null,
     "cols": [
@@ -4548,7 +4691,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 143,
+    "line": 145,
     "cells": [
      "19"
     ],
@@ -4562,7 +4705,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 144,
+    "line": 146,
     "cells": [],
     "header": null,
     "cols": [
@@ -4574,7 +4717,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 145,
+    "line": 147,
     "cells": [],
     "header": null,
     "cols": [
@@ -4586,7 +4729,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 146,
+    "line": 148,
     "cells": [
      "36",
      "37",
@@ -4602,7 +4745,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 147,
+    "line": 149,
     "cells": [
      "31"
     ],
@@ -4616,7 +4759,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 148,
+    "line": 150,
     "cells": [],
     "header": null,
     "cols": [
@@ -4628,7 +4771,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 149,
+    "line": 151,
     "cells": [
      "43"
     ],
@@ -4642,7 +4785,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 150,
+    "line": 152,
     "cells": [
      "62"
     ],
@@ -4656,7 +4799,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 151,
+    "line": 153,
     "cells": [],
     "header": null,
     "cols": [
@@ -4668,7 +4811,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 152,
+    "line": 154,
     "cells": [
      "54"
     ],
@@ -4682,7 +4825,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 153,
+    "line": 155,
     "cells": [],
     "header": null,
     "cols": [
@@ -4694,7 +4837,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 154,
+    "line": 156,
     "cells": [
      "63",
      "67"
@@ -4709,7 +4852,7 @@
     "section": 6,
     "section_title": "Standing methodological directives",
     "kind": "rule",
-    "line": 155,
+    "line": 157,
     "cells": [
      "68"
     ],

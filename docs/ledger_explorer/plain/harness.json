@@ -184,6 +184,15 @@
    "cells": [
     "61"
    ]
+  },
+  {
+   "title": "On public multiple-choice questions",
+   "text": "On 136 public questions in law, health and business, the harness was right in about 46% of runs. That is about 10 points below the plain specialist pipeline, and not clearly different from one direct answer (Cell 68). With the fine-tuned industry models as specialists it scored about the same, 46% (Cell 69). The harness was built for open advisory questions, and these tests do not show which added step costs accuracy.",
+   "cells": [
+    "68",
+    "69",
+    "70"
+   ]
   }
  ],
  "omits_title": "What it leaves out on purpose",

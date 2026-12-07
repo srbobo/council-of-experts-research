@@ -182,6 +182,13 @@ for e in entries:
         continue
     merged.append(e)
 entries = merged
+# From Cell 69 on, the registered verdict lines open the cell's READING entry
+# (no separate VERDICT heading), so that entry is the cell's result.
+for e in entries:
+    if (e["kind"] == "note" and e["cell"] and re.match(r"CELL \d+ READING\b", e["heading"])
+            and e["body"].lstrip().startswith("Verdict lines as printed by the registered")
+            and not any(x["kind"] == "verdict" for x in entries if x["cell"] == e["cell"])):
+        e["kind"] = "verdict"
 
 
 # ---------------------------------------------------------------- helpers
@@ -646,6 +653,9 @@ STUDIES = [
     ("integration", "engineering", ["entry-9080"]),
     ("board-review", "audit", ["entry-9592", "entry-10723", "entry-12508"]),
     ("model-inventory", "data", ["entry-13180", "entry-13274"]),
+    ("second-review", "audit", ["entry-13343"]),
+    ("specialist-labels", "audit", ["entry-13632"]),
+    ("third-review", "audit", ["entry-13880"]),
 ]
 sys.path.insert(0, HERE)
 import build_data  # noqa: E402

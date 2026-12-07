@@ -501,10 +501,12 @@
   },
   "S5-07": {
    "claim": "Do the specialist models make answers more accurate on facts they must remember, rather than rules and figures the question supplies?",
-   "detail": "Cell 36 only tested applying stated rules to stated figures, so it says nothing about remembered facts such as statutes, dosing tables or market rates. Testing recall needs a set of questions whose facts come from outside sources, not written by us from memory. Partly addressed in October 2026: on public knowledge questions in Cell 68, specialist drafts were no more accurate than plain ones, and the specialist matching the question's field did no better than the others.",
+   "detail": "Cell 36 only tested applying stated rules to stated figures, so it says nothing about remembered facts such as statutes or dosing tables. Answered for one public set of questions in December 2026. With Med42, Saul and Qwen-Open-Finance-R as specialists, accuracy on 136 questions did not differ detectably from gpt-oss-20B playing each specialist. That held inside the rebuilt system (Cell 69, 0.7 points higher) and in the plain pipeline (Cell 70, 5.4 points lower, plausibly 12.5 lower to 1.7 higher). Differences under about 6 points cannot be seen.",
    "cells": [
     "36",
-    "68"
+    "68",
+    "69",
+    "70"
    ]
   },
   "S5-08": {
@@ -844,6 +846,23 @@
    "cells": [
     "61",
     "68"
+   ]
+  },
+  "S1-30": {
+   "claim": "With industry models as specialists, the rebuilt system is no more and no less accurate than with the editor model in every role, within about 6 points, and it stays below the plain pipeline.",
+   "detail": "In Cell 69, Med42, Saul and Qwen-Open-Finance-R played the healthcare, legal and finance specialists, and gpt-oss-20B planned the work and gave the final answer. On Cell 68's 136 public questions, three runs each, the rebuilt system was right in 46.3% of runs with industry specialists and 45.6% with gpt-oss in every role. That is 0.7 points higher, plausibly 5 lower to 7 higher, so the test cannot tell them apart or call them equal. With either kind of specialist the rebuilt system was about 10 points below the plain pipeline (56.6%). The swap also changes model size and format, and the result holds only for multiple-choice questions the editor model gets right about half the time.",
+   "cells": [
+    "68",
+    "69"
+   ]
+  },
+  "S1-31": {
+   "claim": "In the plain pipeline too, industry specialists are not shown to differ from the editor model playing each specialist.",
+   "detail": "In Cell 70 the three industry models wrote the drafts and gpt-oss-20B combined them, on the same 136 questions. The pipeline was right in 51.2% of runs, against 56.6% when gpt-oss wrote every draft under a specialist's instructions. That is 5.4 points lower, plausibly 12.5 lower to 1.7 higher, so there is no sign of a gain and a loss of up to about 12 points is not ruled out. The industry pipeline was not shown to beat one direct answer (49.6%) or the rebuilt system with the same specialists (46.3%). Measured after the results, the editor gave an answer none of the industry drafts gave in 22% of runs, against 11 of 408 runs with gpt-oss drafts.",
+   "cells": [
+    "68",
+    "69",
+    "70"
    ]
   },
   "S6-17": {

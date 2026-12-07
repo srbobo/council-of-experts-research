@@ -19,6 +19,27 @@
   },
   {
    "group": "The setup",
+   "term": "Industry model",
+   "also": [
+    "domain model",
+    "industry seat",
+    "Med42",
+    "Saul",
+    "Qwen-Open-Finance-R"
+   ],
+   "definition": "A model fine-tuned for one field. Ours are Med42 for healthcare, Saul for law and Qwen-Open-Finance-R for finance, each with 7 to 8 billion parameters. They were the original specialists, and Cells 69 and 70 put them back in those roles."
+  },
+  {
+   "group": "The setup",
+   "term": "Role-prompted specialist",
+   "also": [
+    "role-prompted seat",
+    "role prompt"
+   ],
+   "definition": "The editor model itself, told by its instructions to act as the healthcare, legal or finance specialist. In most cells from Cell 8 on, all three specialists were gpt-oss-20B in this form. It is the comparison for the industry models."
+  },
+  {
+   "group": "The setup",
    "term": "Editor",
    "also": [
     "Lead",

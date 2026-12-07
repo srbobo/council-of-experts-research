@@ -22,6 +22,7 @@ BATCHES = {
     "K": (["53", "54", "55", "56", "57", "58"], []),
     "L": (["59", "60", "61"], ["gates", "integration"]),
     "M": (["62", "63", "64", "65", "66", "67", "68"], ["board-review", "model-inventory"]),
+    "N": (["69", "70"], ["second-review", "specialist-labels", "third-review"]),
 }
 
 src = open(BUILD, encoding="utf-8").read()
