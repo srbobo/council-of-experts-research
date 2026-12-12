@@ -2,6 +2,23 @@
 
 History of `docs/paper_combined.tex`. The paper itself keeps the corrections to draft v0.2 (Appendix A) and a short list of changed statements (Appendix B); the full lists are here.
 
+## Draft v0.14.1 (11 December 2026)
+
+At the author's request ("Yes, apply them"): the corrections from the review of v0.14 against the third review (`docs/PAPER_AUDIT_2026-12-11.md`, checks in `bench/analysis/board_review/2026-12-11/v014_checks.py`). No registered result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Recommendation 1**: "separates what the fine-tuning adds" becomes "separates what the domain models add ... here they added no detectable accuracy". The swap changes the whole model (third review, B1); this was the one place that still said otherwise.
+- **Section 6.4, Routing and order**: adds the industry harness's split on law questions, 46.9% (96 runs) with the follow-up to the healthcare seat against 27.8% (54 runs) to the legal seat, beside the role-prompted 44.2% against 38.9%; says the split is observational (the router picks the legal seat only when the list names it first) and that routing to the question's field would not have helped on this evidence.
+- **Recommendation 6**: "route the follow-up to the seat of the question's field" is replaced by "Do not assume that sending the follow-up to the seat of the question's field helps", with the law-question split; "vary the order" stays, marked untested.
+- **Statistics**: Holm-adjusted p-values are "across each experiment's registered predictions" (was "across the registered primaries"), matching the values reported (0.36, 0.017) and the registrations.
+- **Abstract**: "found four behaviors that shaped the harness" (Table 2 lists five; the misquote test needed no harness part).
+- **Introduction, Findings**: four findings in the abstract's order: (1) not shown to differ; (2) the aggregator set the domain seats' drafts aside, 22% (90 of 408) against 3% (11 of 408) with role-prompted drafts, right about as often as answering alone; (3) cost and the word count; (4) the harness cost accuracy with either kind of seat. The former finding 3, the aggregator's behaviors under controlled tests, follows the list as a sentence. The earlier "(finding 3 below)" now points to Table 2.
+- **Section 6.1, harness**: "they were no better, and not worse" becomes "they were not shown to be either".
+- **Section 6.1, How the aggregator used the industry drafts**: shares as percentages (80%, 64%, 68%; 82%, 72%, 94%; right in 49%, 49.6%, 54%).
+- **Setup, power**: "about ten points in the pipeline, or eight in the harness" (was "nine to ten"), matching the Limitations.
+- **Introduction**: "Three assumptions could falsify the architecture" becomes "Three things could keep the council from helping".
+- **Table 1 caption**: "Weight checksums" (typo).
+- **Title block**: "Draft v0.14.1, December 2026. Supersedes v0.14."
+
 ## Draft v0.14 (11 December 2026)
 
 At the author's request ("Bump to version 0.14 and commit"): v0.13.42 is released as v0.14, closing the round of minor versions v0.13.1 to v0.13.42 (wording, structure and scope at the author's request; one statement corrected, the reading of an answer line that names two letters; no result changed). 16 pages.
