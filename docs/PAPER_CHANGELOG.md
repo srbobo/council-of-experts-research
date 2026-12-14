@@ -2,6 +2,190 @@
 
 History of `docs/paper_combined.tex`. The paper itself keeps the corrections to draft v0.2 (Appendix A) and a short list of changed statements (Appendix B); the full lists are here.
 
+## Draft v0.14.28 (14 December 2026)
+
+At the author's request ("Have section 6.3 follow the same formatting patterns as other paragraphs"): Section 6.3 is rewritten in the paper's results pattern. Each paragraph has a run-in heading like Section 6.1's (**The harness against the pipeline**, **Whether the cost depends on the seats**, **Sampling against the council**), opens with its finding in one plain sentence, gives the figures, and ends with "What this means". Accuracies are given as percentages (46.3%, 45.6%, 56.6%, 49.6%); differences and intervals stay decimals. Same figures and verdicts; no result changed. 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.28, December 2026. Supersedes v0.14.27."
+
+## Draft v0.14.27 (14 December 2026)
+
+At the author's request ("Make both changes"), after the question of how Section 6.3 differs from the harness part of 6.1 (6.1 compares the two kinds of seat inside the harness; 6.3 compares the harness, and the pipeline, with simpler setups). No result changed. 0 LaTeX errors, 0 unresolved references.
+
+- **Section 6.3** retitled "Against Simpler Setups" (was "The Harness against Simpler Setups"); its last paragraph, on the pipeline against one answer and a vote, is not about the harness.
+- **Section 6.1, "What this means" (harness)**: the closing sentence, which repeated the pipeline paragraph above it, becomes "The plain pipeline, where the estimate was five points lower, suggests the picture is not that simple."
+- **Title block**: "Draft v0.14.27, December 2026. Supersedes v0.14.26."
+
+## Draft v0.14.26 (14 December 2026)
+
+At the author's request ("Yes, trim both"): the point that a one-line answer cannot show which field terms got through is removed from two recommendations; it stays once, in the Limitations' "Vocabulary measure". Recommendation 5 drops "and in an answer long enough to hold it" and "a one-line answer carries almost none". Recommendation 10 ends "the part of a council that costs accuracy cannot be traced, and without a reasoning model's reasoning output, neither can what it took from the seats" (was "... cannot be read when the answer is short"). No result changed. 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.26, December 2026. Supersedes v0.14.25."
+
+## Draft v0.14.25 (14 December 2026)
+
+At the author's request: Section 6.2, "A check on field vocabulary", drops two sentences. "It matches each seat's text, as whole words, against a fixed list of its field's terms, written in August 2026 for advisory scenarios and not changed since." (the method is in Table 5's caption and the Limitations' "Vocabulary measure"); and "Whether any of these terms reach the answer cannot be read on this benchmark, whose visible answer is a line and a letter." (said elsewhere). The next sentence now opens "In the project's earliest runs on six advisory scenarios, where the answer was a written report, the aggregator carried ...". No result changed. 15 pages (was 16), 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.25, December 2026. Supersedes v0.14.24."
+
+## Draft v0.14.24 (14 December 2026)
+
+At the author's request ("less important to the paragraph"): Section 6.2, Cost, drops "The finance seat was the slowest call (median 86 seconds, against 22 to 25 for the other two)." and "These figures are descriptive; the token comparisons are across sessions and the time comparisons within one." The second is still stated in Table 5's caption (cost rows descriptive; tokens against Table 3's role-prompted runs, time against the same session's run). No result changed. 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.24, December 2026. Supersedes v0.14.23."
+
+## Draft v0.14.23 (14 December 2026)
+
+At the author's request ("Make this paragraph more readable. It should be discussed why cutting tokens matters ... What tokens specifically? ... remove [the letter percentage]"): Section 6.2's "Cost and reliability" paragraph becomes **Cost**, in two paragraphs. No result changed. 16 pages (was 15), 0 LaTeX errors, 0 unresolved references.
+
+- **Why tokens matter** (new): tokens are what a call reads (input) and writes (output); hosted models charge by them, usually more for output; output tokens set how long an answer takes; on one local machine they limit how many questions can be run. For gpt-oss:20b the output includes its hidden reasoning, so a short answer can still cost many tokens.
+- **Which tokens** (new figures, from the stored step records: `prompt_tokens` and `output_tokens`, Ollama's prompt_eval_count and eval_count, summed per run): in the harness the saving is about half in the seats' output (2,982 per run for the industry seats against 7,496 for gpt-oss:20b in the seats, reasoning included) and about half in the aggregator steps' input (5,266 against 10,033, because the seats' texts were shorter); the aggregator's own output was about the same (3,790 against 3,411). In the pipeline the saving is almost all seat output (3,239 against 4,996). That gpt-oss:20b's output count includes its reasoning is shown by its final pipeline step: a median of 9 visible characters against 400 to 511 output tokens.
+- **Removed**: the readable-letter shares (98.0% against 94.6%), already in Table 3, Table 5 and finding 3 of the introduction.
+- **Title block**: "Draft v0.14.23, December 2026. Supersedes v0.14.22."
+
+## Draft v0.14.22 (14 December 2026)
+
+At the author's request: Section 6.1, "In the harness", drops "We had expected the industry seats to be no better and possibly worse; they were not shown to be either." No result changed. 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.22, December 2026. Supersedes v0.14.21."
+
+## Draft v0.14.21 (14 December 2026)
+
+At the author's request ("condense it to one sentence"): Section 6.1, the answer-reader note after the figures on how the aggregator used the industry drafts. Two sentences and the per-model readable shares (80%, 64%, 68% registered; 82%, 72%, 94% lenient) become: "Draft letters are read as the aggregator reads them, accepting answer lines such as "Final line: ANSWER: C"; a stricter reading, which rejects these, puts the aggregator outside the drafts in 129 runs rather than 90." The 129-against-90 disclosure (third review, A2) stays; the per-model shares remain in the run records. No result changed. 15 pages (was 16), 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.21, December 2026. Supersedes v0.14.20."
+
+## Draft v0.14.20 (14 December 2026)
+
+At the author's request ("flip the paragraph to have the prose at the beginning and the supporting data following ... clarify the language a bit around the data results"): Section 6.1, "How the aggregator used the industry drafts", is now two paragraphs. The first gives the finding and what it means: the aggregator acted less as an editor and more as a solver working alone (followed an agreeing majority less often, chose an answer no draft gave about eight times as often, and was then right about as often as alone); the industry seats added nothing that reached the answer in those runs; why was not tested. The second gives the figures, each as a percentage with its count (70% vs 80% following an agreeing majority; 22% vs 3% outside the drafts; right 49% there, 49.6% alone, 54% otherwise), then the answer-reader detail (80%, 64%, 68% registered; 82%, 72%, 94% lenient; 129 rather than 90 runs with the registered reader). Removed the repeated summary ("With industry drafts, then, ... otherwise it mostly followed them."). Same figures; no result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.20, December 2026. Supersedes v0.14.19."
+
+## Draft v0.14.19 (13 December 2026)
+
+At the author's request: Section 5's Registration paragraph is one sentence: "Each prediction was registered before its test ran: a dated entry gave its question, its primary comparison, the analysis and the result that would count as failure, so that no result could be chosen after the data were seen." ("Each comparison ... before it ran" becomes "Each prediction ... before its test ran".) Dropped: the July/October dates and checkable order, the three benchmark entries with the pipeline entry written after the harness results, and the pointer to the repository. These remain in the Limitations ("Two council forms", "Registration and the record") and in Data and Code. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.19, December 2026. Supersedes v0.14.18."
+
+## Draft v0.14.18 (13 December 2026)
+
+At the author's request ("could be shortened significantly"): Section 5's Registration paragraph, from about 160 words to about 75. Kept: what an entry fixes (question, primary comparison, analysis, failure rule) and why; registration since July 2026, checkable since October 2026 through the registration commit in each run record; three entries for the benchmark, the pipeline one written after the harness results were known; pointer to the repository. Dropped: the entry names (equal-cost, seat swap, pipeline swap; used nowhere else), the separate list of time and model version (Data and Code lists them), and the longer rationale. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.18, December 2026. Supersedes v0.14.17."
+
+## Draft v0.14.17 (13 December 2026)
+
+At the author's request ("Table 3 should be moved into section 6, correct?"): Table 3 (accuracy) and Figure 2 (paired differences) were already in Section 6 in the source, but as top-of-column floats they printed above the "6. Results" heading, in Section 5's page. Both now follow the first results paragraph in the source, and the `flafter` package keeps any float from printing before the point where it is defined. Table 3 and Figure 2 now print on page 7, after the heading; Table 4 moves to page 8 and Table 5 to page 9; the other floats keep their pages. No text changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.17, December 2026. Supersedes v0.14.16."
+
+## Draft v0.14.16 (13 December 2026)
+
+At the author's request ("worth noting the difference in how the aggregator behaves and what its testing ... but maybe more succinct"): Section 3's control paragraph is condensed to the point a reader needs there. It now says the swap changes the whole model, not only its fine-tuning (size and architecture; system message against user message; hidden against visible reasoning), and ends "So the comparison tests these domain models against the aggregator model, not their fine-tuning." Moved to Appendix B: why each industry model receives its prompt in the user message (restored as before v0.14.14), the finance model's reasoning removal and its exception, and the 4-bit files. The parameter counts are already in Table 1. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.16, December 2026. Supersedes v0.14.15."
+
+## Draft v0.14.15 (13 December 2026)
+
+At the author's request ("Yes, merge into 3"): Section 5's "What the swap changes" paragraph is merged into Section 3's control paragraph, which already stated the whole-model point in short. Section 3 now says the swap changes more than the fine-tuning, then gives the size and architecture, how the role prompt arrives, how the working reaches the aggregator (the finance exception now reads "mostly where its step was cut short (Appendix B)", since the token allowance is introduced later) and the 4-bit files, ending with its original conclusion. Section 5 keeps questions, setups, runs and scoring only. The Limitations and Appendix B pointers now refer to Section 3. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.15, December 2026. Supersedes v0.14.14."
+
+## Draft v0.14.14 (13 December 2026)
+
+At the author's request ("Apply it, and trim the Limitations and Appendix B repeats"), after a review of the paragraph that followed Section 5's list of setups for cohesion and repetition. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Section 5, split**: the paragraph joined two topics with a "therefore" that did not follow (the token allowance; what the seat swap changes). The allowance sentences move to the end of **Runs** ("Section 6.4 checks whether this explains the harness's shortfall"). The swap becomes its own run-in paragraph, **What the swap changes**: size and architecture, how the role prompt arrives, how the working reaches the aggregator, 4-bit files, and "The comparison is therefore between whole models (Section 3)".
+- **Finance reasoning detail**: shortened in Section 5 to "except in 61 runs where it was left unfinished, mostly at the token allowance"; the breakdown (59 of 407 harness runs, 57 at the allowance; 2 of 408 pipeline runs) moves to Appendix B's settings.
+- **Limitations, "The swap changes more than fine-tuning"**: cut to "It replaces the whole model (Section 5); isolating fine-tuning would need the base models in the seats." (it repeated Section 5's list).
+- **Appendix B**: the sentence on how the industry models receive their role prompt (repeating Section 5) becomes a pointer to Section 5 and to docs/models/modelfiles/.
+- **Title block**: "Draft v0.14.14, December 2026. Supersedes v0.14.13."
+
+## Draft v0.14.13 (13 December 2026)
+
+At the author's request ("The same for both the harness subsections here"): Section 5, Setups, the two harness items are rewritten like the pipeline item, opening with what each is and giving one step per sentence. "Harness, industry seats": the council inside the harness of Section 4.1; gpt-oss:20b plans and writes a sub-question for each seat; the industry models answer them; gpt-oss:20b lists the disagreements, the seat named in the list answers one follow-up that passes the reply filter, and gpt-oss:20b gives the final answer. The parenthetical list of steps and "a roster" are gone (the prompts are in Appendix B). "Harness, role-prompted seats": "the same harness, step for step ... This is the control for the harness." Call counts read "model calls per question". No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.13, December 2026. Supersedes v0.14.12."
+
+## Draft v0.14.12 (13 December 2026)
+
+At the author's request ("should read more clearly"): Section 5, Setups, the "Pipeline, industry seats" item is split into short sentences, opening with what it is: "the council of Section 3 without the harness. Med42, Saul and Qwen-Open-Finance-R each answer the question under their field's role prompt. gpt-oss:20b, the aggregator, reads the three drafts and gives the final answer. Four model calls per question." No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.12, December 2026. Supersedes v0.14.11."
+
+## Draft v0.14.11 (13 December 2026)
+
+At the author's request: Section 5's opening drops "That needs questions written by others, in the seats' fields, with a fixed key." No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.11, December 2026. Supersedes v0.14.10."
+
+## Draft v0.14.10 (13 December 2026)
+
+At the author's request ("Yes, correct it"): a correction to the setup's description of how each model's working is handled. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Corrected** (Section 3, "Swapping the seats therefore changes more than the fine-tuning"): "the finance model's reasoning section is removed before the aggregator reads its text" was not true in every run. The removal (`_THINK` in `train/run_integration_demo.py`) matches only a closed `<think>...</think>` section, so an unfinished section passes through. From the stored texts (`bench/runs/cell69_runs.jsonl` contributions, `bench/runs/cell70_runs.jsonl` proposals): the aggregator read the finance model's unfinished reasoning in 59 of the 407 industry harness runs (14%), 57 of them where the step reached its 4,096-token allowance and 2 where it did not, and in 2 of the 408 industry pipeline runs. (In 8 further harness runs the finance step reached the allowance after its reasoning had closed, so a cut answer was passed on.) The sentence now says so; Med42 and Saul's handling is unchanged in wording.
+- **Found by**: the check of the author's token-cap hypothesis (13 December 2026), which found the hypothesis not supported: Med42 and Saul never came near the allowance (longest 982 and 1,127 tokens in the harness), and runs with a cut finance step were not less accurate within field.
+- **Not changed**: the vocabulary check (`bench/analysis/cell69/vocabulary.py`) counts the stored seat texts, which for those 59 runs include the unfinished reasoning. It is an unregistered supporting check and was not measured again without those texts.
+- **Title block**: "Draft v0.14.10, December 2026. Supersedes v0.14.9." (Renumbered from a second v0.14.9: this correction was made in a parallel session after the v0.14.9 below.)
+
+## Draft v0.14.9 (13 December 2026)
+
+At the author's request (the passage "can be generalized"): Section 4.1, "What the industry models replace". The list of which harness parts ran on the benchmark, the 543 replies and the two fixed rules become: "Not every part of the harness acted on each benchmark question. The screen ran before each session, the caveat list was left out because it cannot change a multiple-choice letter, and the reply filter had nothing to withhold (Figure 1 and Appendix A.6). The fixed order in which the seats were listed, which favoured the healthcare seat, is discussed in Section 6.4." The details stay where they were already given: the Figure 1 caption (order, caveat list not built), Section 5 Runs (screen before each session), Appendix A.6 part 4 (0 of 543 replies matched) and Section 6.4 (order and the healthcare tie-break). No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.9, December 2026. Supersedes v0.14.8."
+
+## Draft v0.14.8 (13 December 2026)
+
+At the author's request: Table 2's rows are separated by 4 pt of space (`\addlinespace[4pt]`), so the five behaviors no longer run together. No text changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.8, December 2026. Supersedes v0.14.7."
+
+## Draft v0.14.7 (13 December 2026)
+
+At the author's request ("Yes, ragged-right"): Table 2's three columns are set ragged-right (the `array` package is added for the column format), removing the stretched spacing and hyphenation of the justified cells. No text changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.7, December 2026. Supersedes v0.14.6."
+
+## Draft v0.14.6 (13 December 2026)
+
+At the author's request: Table 2's columns rebalanced so the Evidence column is widest (behavior 0.29, evidence 0.38, harness response 0.25 of the text width; were 0.36, 0.25, 0.31). The table is shorter, with most evidence entries on two lines. No text changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.6, December 2026. Supersedes v0.14.5."
+
+## Draft v0.14.5 (13 December 2026)
+
+At the author's request ("Trim it"): the introduction's paragraph of three risks keeps the risks and their citations only. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Removed** (repeated by the sentence after the findings list and by Section 4): "Our tests of the aggregator found this (Table 2): given two conflicting seats it followed one, usually the first listed, and it wrote the seats' caveats in its own words, so their wording need not survive. A harness was built in response (Section 4)."
+- **Harness introduced**: "built in response to those behaviors of the aggregator" (which pointed back to the removed sentences) becomes "built in response to how the aggregator handled conflicting seats in our tests (Section 4)".
+- **Title block**: "Draft v0.14.5, December 2026. Supersedes v0.14.4."
+
+## Draft v0.14.4 (13 December 2026)
+
+At the author's request ("simply state that less vocabulary was propagated by the aggregator"): Introduction, finding 3. The word-count sentence and its qualifiers become "They also brought less field vocabulary to the aggregator than role-prompted seats." Worded as what the seats brought, not what the aggregator passed on: on the benchmark the answer is one line, so what reached it cannot be read (the qualifiers remain in Section 6.2). No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.14.4, December 2026. Supersedes v0.14.3."
+
+## Draft v0.14.3 (13 December 2026)
+
+At the author's request: introduction wording only. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Removed**: ", because it is the one a builder of an industry council needs".
+- **Control**: "the aggregator model plays it through role-based prompting, told to act as a healthcare, legal or finance analyst".
+- **Second risk**: "an aggregator that quietly picks one of two conflicting seats, or rewrites away a seat's caveat, hides exactly what a council is for" becomes "an aggregator may prefer the opinion of one seat rather than weigh the tensions that two seats bring to the surface". The next sentence follows it: "Our tests of the aggregator found this (Table 2): given two conflicting seats it followed one, usually the first listed, and it wrote the seats' caveats in its own words" (was "found both: it picked between conflicting seats, and ...").
+- **Article**: "A harness was built in response" (first mention).
+- **Title block**: "Draft v0.14.3, December 2026. Supersedes v0.14.2."
+
+## Draft v0.14.2 (13 December 2026)
+
+At the author's request: abstract wording only. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Closing sentence removed**: "Each question belongs to one field, one aggregator was used throughout, and all accuracy is scored against the benchmark's public key" (redundant).
+- **Article**: "four behaviors that shaped a harness" (the harness is not yet defined there); the next sentence becomes "We built the harness with a part answering each".
+- **No "plain pipeline"**: the comparison is made "with and without" the harness; finding 2 reads "in about a fifth of runs without the harness"; finding 4 reads "the harness scored about ten points below role-prompted seats without it, and a vote of four answers gained about as much over one answer as those seats did".
+- **Finding 3**: "the domain seats cost fewer tokens and brought less field vocabulary" ("a word count made after the results found" removed; the body still says the count is unregistered).
+- **Title block**: "Draft v0.14.2, December 2026. Supersedes v0.14.1."
+
 ## Draft v0.14.1 (11 December 2026)
 
 At the author's request ("Yes, apply them"): the corrections from the review of v0.14 against the third review (`docs/PAPER_AUDIT_2026-12-11.md`, checks in `bench/analysis/board_review/2026-12-11/v014_checks.py`). No registered result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.

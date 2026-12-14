@@ -5,6 +5,8 @@
 \setmonofont{lmmono10-regular}[Extension=.otf,Scale=0.92]
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{flafter}
 \usepackage{colortbl}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
@@ -44,7 +46,7 @@
 
 
 \title{\LARGE\bfseries Domain Models from Three Fields under One Aggregator:\\ A Registered Comparison with the Aggregator\\ Role-Prompted for Each Field}
-\author{\textbf{Sam Bobo}\\ \small Draft v0.14.1, December 2026. Supersedes v0.14.}
+\author{\textbf{Sam Bobo}\\ \small Draft v0.14.28, December 2026. Supersedes v0.14.27.}
 \date{}
 
 \begin{document}
@@ -70,26 +72,22 @@ them with \texttt{gpt-oss:20b} playing each seat under the same role
 prompt, on 136 public multiple-choice questions from the law, health
 and business sections of MMLU-Pro.
 Before the comparison we tested what the aggregator does with its
-seats' text and found four behaviors that shaped the harness: given two seats that disagree,
+seats' text and found four behaviors that shaped a harness: given two seats that disagree,
 it follows the first listed and seldom shows both figures; it rewrites the seats' caveats in its own
 words; told to mark estimates, it adds the phrase it is told to use;
 and a seat asked a follow-up sometimes invents legal authority. We
-built a harness with a part answering each, and made the comparison
-both in a plain pipeline and inside that harness.
+built the harness with a part answering each, and made the comparison
+with and without it.
 Four findings follow. First, in two registered tests the domain seats
 were not shown to differ in accuracy from the aggregator playing each
 field, with or without the harness, and no field showed an advantage
 for them. Second, the aggregator often set the domain seats' drafts
 aside, giving an answer none of them gave in about a fifth of
-pipeline runs. Third, the domain seats cost fewer tokens; a word
-count made after the results found they also brought less field
-vocabulary. Fourth, with either kind of seat the harness
-scored about ten points below the plain pipeline with role-prompted
-seats, and a vote of four answers gained about as much as that
-pipeline.
-Each question belongs to one field, one aggregator was used
-throughout, and all accuracy is scored against the benchmark's public
-key.
+runs without the harness. Third, the domain seats cost fewer tokens
+and brought less field vocabulary. Fourth, with either kind of seat
+the harness scored about ten points below role-prompted seats without
+it, and a vote of four answers gained about as much over one answer
+as those seats did.
 \end{minipage}
 \end{center}
 \vspace{1.2em}
@@ -124,10 +122,9 @@ classifier picks \cite{simonds2024modem}; MMA pairs one general model
 with one domain model and merges their outputs by a tree search
 \cite{jia2025mma}. Neither puts domain models from several fields
 under one aggregator, and neither compares them with the aggregator
-model role-prompted for each field. This paper makes that comparison,
-because it is the one a builder of an industry council needs. In the
+model role-prompted for each field. This paper makes that comparison. In the
 control, each seat keeps its prompt and its place in the council, but
-the aggregator model plays it, told to act as a healthcare, legal or
+the aggregator model plays it through role-based prompting, told to act as a healthcare, legal or
 finance analyst. If the control does as well, the fine-tuned models
 add components to run and maintain, and nothing to the answer.
 
@@ -136,13 +133,8 @@ medical adaptations rarely beat their own base models
 \cite{jeong2024medical}, let alone a larger general model. Second, the
 aggregator may not use what the seats give it well: models adopt
 supplied content readily \cite{wu2024clasheval,xie2024chameleon}, and
-an aggregator that quietly picks one of two conflicting seats, or
-rewrites away a seat's caveat, hides exactly what a council is for.
-Our tests of the aggregator found both (Table~\ref{tab:behaviors}): it picked
-between conflicting seats, and it wrote the seats' caveats in its own
-words, so their wording need not survive. The harness was built in response
-(Section~\ref{sec:aggregator}).
-Third, the gain of several calls may come from sampling several times,
+an aggregator may prefer the opinion of one seat rather than weigh the
+tensions that two seats bring to the surface. Third, the gain of several calls may come from sampling several times,
 not from the specialists: a vote over repeated samples of one model is
 a strong baseline \cite{wang2023selfconsistency,li2024moreagents}, and
 aggregating samples of the single best model can beat mixing different
@@ -174,7 +166,8 @@ registered test on 136 public multiple-choice questions, with
 made the comparison twice: in a \emph{plain pipeline}, where the three
 seats write drafts and the aggregator reads them and answers, and
 inside a \emph{harness}: software and prompts around the council,
-built in response to those behaviors of the aggregator. To place the comparison, the same
+built in response to how the aggregator handled conflicting seats in
+our tests (Section~\ref{sec:aggregator}). To place the comparison, the same
 questions were also answered by the aggregator alone.
 
 \medskip\noindent\textbf{Findings.}
@@ -196,11 +189,8 @@ when answering alone.
 \item \emph{They cost fewer tokens than the aggregator playing their field.} The
 domain seats cut the harness's tokens by 40\% and its time per
 question by 27\%, and gave a readable answer more often; in the plain
-pipeline they cut tokens by 22\% but not time. A word count made
-after the results, not registered, found that they also introduced
-fewer field terms than role-prompted seats in both forms; it counts
-words from a fixed list, not knowledge, and the benchmark's one-line
-answers cannot show whether any terms reached the answer.
+pipeline they cut tokens by 22\% but not time. They also brought
+less field vocabulary to the aggregator than role-prompted seats.
 \item \emph{The harness cost accuracy with either kind of seat.} The
 harness, where the larger savings were measured, was about ten points
 below the plain pipeline with role-prompted seats with either kind of
@@ -338,13 +328,14 @@ over several layers.
 To separate what the
 industry models contribute from what the council's form contributes,
 every seat is instead played by the aggregator model under the same
-role prompt. Role-prompted seats keep the structure and the prompts;
-what they replace is the whole domain model, its fine-tuning together
-with its base model and size: a 20B mixture of experts (about 21B
-parameters in all and about 3.6B active per token) takes the place of
-a dense 7 to 8B model. The comparison therefore tests these domain
-models against the aggregator model, not fine-tuning against no
-fine-tuning. Because their inputs and outputs are
+role prompt. This swaps the whole model, not only its fine-tuning: a
+20B mixture of experts replaces a dense 7 to 8B model;
+\texttt{gpt-oss:20b} receives the role prompt as a system message,
+the industry models in the user message; and its reasoning stays
+hidden from the aggregator, while Med42 and Saul write theirs into the
+reply (Appendix~\ref{app:prompts}). So the comparison tests these
+domain models against the aggregator model, not their fine-tuning.
+Because their inputs and outputs are
 easier to control, the tests of the aggregator
 (Section~\ref{sec:aggregator}) used role-prompted seats; the benchmark
 comparison of Section~\ref{sec:results} uses both.
@@ -369,14 +360,14 @@ measured in Section~\ref{sec:vocab}.
 \begin{table*}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{0.36\textwidth}p{0.25\textwidth}p{0.31\textwidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}}
 \toprule
 Behavior of the aggregator & Evidence & Harness response \\
 \midrule
-Given two seats that give different figures, it follows one, usually the first listed, and shows both figures in about one reply in six & first-listed in 75\% of runs that followed either ($170$ of $226$; computed after the data were seen); both figures shown in 17\% ($41$ of $244$) (Appendix~\ref{sec:conflict}) & give each key quantity to two seats; require a list of disagreements before the answer; ask a seat again \\
-Given a seat that misquotes a figure the question states, it follows the question, without mentioning the misquote & misquote followed in 0\% of runs ($0$ of $122$) against 92\% ($112$ of $122$) when the seat is the only source (Appendix~\ref{sec:misquote}) & none needed; state checkable figures in the question \\
-Told to mark estimates, it adds the phrase it is told to use & each phrase in 67\% and 70\% of answers, never the other's (Appendix~\ref{sec:phrase}) & give the aggregator no instruction about caution \\
-It writes in its own words, so a seat's wording of a caveat need not survive & 44\% to 59\% of the content words of its list of disagreements come from the seats' text; caveat survival not measured without model labels (Appendix~\ref{sec:caveats}) & append the seats' caveats as a list the aggregator does not rewrite \\
+Given two seats that give different figures, it follows one, usually the first listed, and shows both figures in about one reply in six & first-listed in 75\% of runs that followed either ($170$ of $226$; computed after the data were seen); both figures shown in 17\% ($41$ of $244$) (Appendix~\ref{sec:conflict}) & give each key quantity to two seats; require a list of disagreements before the answer; ask a seat again \\\addlinespace[4pt]
+Given a seat that misquotes a figure the question states, it follows the question, without mentioning the misquote & misquote followed in 0\% of runs ($0$ of $122$) against 92\% ($112$ of $122$) when the seat is the only source (Appendix~\ref{sec:misquote}) & none needed; state checkable figures in the question \\\addlinespace[4pt]
+Told to mark estimates, it adds the phrase it is told to use & each phrase in 67\% and 70\% of answers, never the other's (Appendix~\ref{sec:phrase}) & give the aggregator no instruction about caution \\\addlinespace[4pt]
+It writes in its own words, so a seat's wording of a caveat need not survive & 44\% to 59\% of the content words of its list of disagreements come from the seats' text; caveat survival not measured without model labels (Appendix~\ref{sec:caveats}) & append the seats' caveats as a list the aggregator does not rewrite \\\addlinespace[4pt]
 A seat asked again conveys a fact it holds, and sometimes invents authority for it & fact in 100\% of replies ($21$ of $21$); invented citations in $10$ to $15\%$ of all replies, every case on one legal item (Appendix~\ref{sec:reask}) & send one follow-up; withhold replies that contain known invented citations \\
 \bottomrule
 \end{tabular}
@@ -500,22 +491,20 @@ plain pipeline they write the three drafts. In the harness they write
 the seats' contributions and the replies to the follow-up (the three
 seat boxes of Figure~\ref{fig:arch}), while the planning step, the list
 of disagreements and the final answer stay with \texttt{gpt-oss:20b}.
-Not every part of the harness ran on each benchmark question. Parts 2
-to 4 did; the screen ran before each experiment rather than on each
-question; and the caveat list was not built, because it is attached
-after the answer and cannot change the letter. The reply filter never
-acted: it matched none of the 543 stored follow-up replies. Two fixed
-rules also shaped every run: the seats' contributions reached the
-aggregator in the order healthcare, legal, finance, and when the line
-that named a seat named several, the follow-up went to healthcare.
+Not every part of the harness acted on each benchmark question. The
+screen ran before each session, the caveat list was left out because
+it cannot change a multiple-choice letter, and the reply filter had
+nothing to withhold (Figure~\ref{fig:arch} and
+Appendix~\ref{app:harnessparts}). The fixed order in which the seats
+were listed, which favoured the healthcare seat, is discussed in
+Section~\ref{sec:shortfall}.
 
 \section{Experimental Setup}
 \label{sec:setup}
 
 The paper's question is whether domain models from three fields,
 seated under one aggregator, answer better than the aggregator model
-role-prompted for each field. That needs questions written by others,
-in the seats' fields, with a fixed key.
+role-prompted for each field.
 
 \textbf{Questions.} The law, health and business questions of the
 MMLU-Pro test split \cite{wang2024mmlupro}: 2{,}708 multiple-choice
@@ -536,51 +525,30 @@ seat.
 \textbf{Setups.} Two pairs of setups make the comparison, and three
 more are reference points (Table~\ref{tab:accuracy}):
 \begin{itemize}\itemsep0pt
-\item \emph{Pipeline, industry seats}: Med42, Saul and
-Qwen-Open-Finance-R each write a draft under their field's role
-prompt, and \texttt{gpt-oss:20b}, the aggregator, reads the three and
-writes the final answer: the council of Section~\ref{sec:council}
-without the harness. Four calls.
+\item \emph{Pipeline, industry seats}: the council of
+Section~\ref{sec:council} without the harness. Med42, Saul and
+Qwen-Open-Finance-R each answer the question under their field's role
+prompt. \texttt{gpt-oss:20b}, the aggregator, reads the three drafts
+and gives the final answer. Four model calls per question.
 \item \emph{Pipeline, role-prompted seats}: the same with
 \texttt{gpt-oss:20b} writing every draft under the same role prompts.
-\item \emph{Harness, industry seats}: the harness of
-Section~\ref{sec:harness} (planning step, three seats with
-sub-questions and a roster, list of disagreements, one routed
-follow-up with the reply filter, final answer) with Med42, Saul and
-Qwen-Open-Finance-R writing the seats' contributions and follow-up
-replies. Planning, the list and the final answer stay with
-\texttt{gpt-oss:20b}. Seven to eleven calls.
-\item \emph{Harness, role-prompted seats}: the same, line for line,
-with \texttt{gpt-oss:20b} in every seat under the same role prompts.
-The control for the harness. Four to twelve calls.
+\item \emph{Harness, industry seats}: the council inside the harness
+of Section~\ref{sec:harness}. \texttt{gpt-oss:20b} plans the answer
+and writes a sub-question for each seat. Med42, Saul and
+Qwen-Open-Finance-R answer their sub-questions. \texttt{gpt-oss:20b}
+then lists the disagreements, the seat named in that list answers one
+follow-up question, which passes the reply filter, and
+\texttt{gpt-oss:20b} gives the final answer. Seven to eleven model
+calls per question.
+\item \emph{Harness, role-prompted seats}: the same harness, step for
+step, with \texttt{gpt-oss:20b} in every seat under the same role
+prompts. This is the control for the harness. Four to twelve model
+calls per question.
 \item Reference points: \emph{one answer}, \texttt{gpt-oss:20b}
 answering the question directly (one call); a \emph{vote} of four
 direct answers; and \emph{plain drafts}, three direct answers given to
 the aggregator. The last two cost four calls each.
 \end{itemize}
-The harness's intermediate steps had a
-$4{,}096$-token allowance, against $16{,}384$ for the pipeline's
-contributions. A step that reaches its allowance passes on text cut
-short, so this difference could account for part of any shortfall of
-the harness; Section~\ref{sec:shortfall} checks it. Swapping the seats therefore changes more than the fine-tuning. Each
-industry model differs from \texttt{gpt-oss:20b} in several ways at
-once. Its training, base model and size differ: a dense 7 to 8B model
-against a 20B mixture of experts. It receives the role prompt
-differently: \texttt{gpt-oss:20b} as a system message, each industry
-model at the start of the user message (Saul's format has no system
-role, and the local chat formats of Med42 and the finance model place
-it there). And its working is handled differently:
-\texttt{gpt-oss:20b} reasons in a separate output that the aggregator
-does not see, the finance model's reasoning section is removed before
-the aggregator reads its text, and Med42 and Saul write their working
-in the reply. All the models run with 4-bit weights; the industry
-models' local files (\texttt{med42-repro}, \texttt{saul-repro} and
-\texttt{qwen-finance-repro}) are 4-bit conversions of the published
-weights, not further fine-tunes, and their base revisions, conversion
-scripts and checksums are in the repository (Data and Code). The comparison is
-therefore between whole models, not between one model with and without
-its fine-tuning.
-
 \textbf{Runs.} Every setup answered every question three times, over
 three sessions. The setups with \texttt{gpt-oss:20b} in every part ran
 first, the industry harness next and the industry pipeline last. Each
@@ -589,7 +557,11 @@ question by question alongside the industry runs, to check that
 \texttt{gpt-oss:20b} had not drifted. The industry runs reused the
 earlier prompts, temperatures, token allowances and answer reader
 unchanged (Appendix~\ref{app:prompts}), and the industry models passed the screen again before each
-of their sessions.
+of their sessions. The harness's intermediate steps had a
+$4{,}096$-token allowance, against $16{,}384$ for the pipeline's drafts.
+A step that reaches its allowance passes on text cut short;
+Section~\ref{sec:shortfall} checks whether this explains the harness's
+shortfall.
 
 \textbf{Scoring.} Each reply is read for the letter on its last line
 that begins with ``ANSWER'', and is right if that letter matches the
@@ -600,24 +572,10 @@ average over questions of the share of its runs on that question that
 were right. Guessing among ten options would be right one time in
 ten.
 
-\textbf{Registration.} Each comparison was written down in a dated
-entry before it ran: the question it asks, the one comparison that
-answers it (its primary), the checks around it, the analysis, and the
-result that would count as failure. The project has registered its
-experiments this way since July 2026; since October 2026 each run
-record also carries its time, the model's version and the commit of
-its registration, so a reader can check that the entry came first. We
-did this because the study
-offers many setups, fields and measures, and a result chosen after the
-data are seen can look stronger than it is; fixing the test in advance
-means that each reported success or failure was decided by the rule,
-not by us. Three entries cover the benchmark: the \emph{equal-cost}
-entry, for the setups with \texttt{gpt-oss:20b} in every part; the
-\emph{seat swap}, for industry against role-prompted seats in the
-harness; and the \emph{pipeline swap}, for the same comparison in the
-plain pipeline, written after the first two had been read. Each
-entry's predictions, outcomes and deviations are recorded in the
-project's repository (Data and Code).
+\textbf{Registration.} Each prediction was registered before its test ran:
+a dated entry gave its question, its primary comparison, the analysis
+and the result that would count as failure, so that no result could be
+chosen after the data were seen.
 
 \textbf{Statistics.} The unit is the question (for the controlled
 tests, the item or scenario). We average within the unit, take paired
@@ -641,6 +599,31 @@ equal.
 
 \section{Results}
 \label{sec:results}
+
+
+\subsection{Industry Seats against the Aggregator Playing Each Field}
+
+\textbf{In the plain pipeline.} The industry seats did not make the
+plain pipeline more accurate than \texttt{gpt-oss:20b} playing each
+field: the estimate points the other way, about five points lower, but
+no difference was shown. With the industry models writing the three
+drafts, the pipeline was right in 51.2\% of runs; with
+\texttt{gpt-oss:20b} writing them, in 56.6\%. This difference,
+$-0.054$ \ci{-0.125}{+0.017} ($p=0.15$; $0.36$ after Holm adjustment
+across that experiment's three predictions), is the registered
+primary, and it is not shown (Figure~\ref{fig:accuracy}). Its interval
+runs from a loss of twelve points to a gain of under two: the test
+gives no sign that the industry seats help, but it does not show that
+the two setups are equal either. The industry pipeline was also not
+shown to differ from one answer ($+0.017$ \ci{-0.044}{+0.078}) or
+from the industry harness ($+0.049$ \ci{-0.009}{+0.107}). To check
+that \texttt{gpt-oss:20b} had not drifted between sessions, the
+role-prompted pipeline was run once more alongside the industry runs;
+it was right in 57.4\%, $+0.007$ \ci{-0.075}{+0.090} from the earlier
+runs, and against it, in a comparison that was not registered, the
+industry pipeline was $-0.061$ \ci{-0.155}{+0.032}. By
+field, the industry pipeline was below the role-prompted pipeline in
+all three, most in law (Table~\ref{tab:bysection}).
 
 \begin{table}[t]
 \centering\footnotesize
@@ -703,57 +686,28 @@ the industry seats against role-prompted seats in the plain pipeline
 \label{fig:accuracy}
 \end{figure}
 
-\subsection{Industry Seats against the Aggregator Playing Each Field}
+\textbf{How the aggregator used the industry drafts.} Given industry
+drafts, the aggregator acted less as an editor of its seats and more as
+a solver working alone. It followed an agreeing majority of the drafts
+less often than with role-prompted drafts, chose an answer none of the
+drafts gave about eight times as often, and in those runs was right
+about as often as when it answered alone. In those runs the industry
+seats added nothing that reached the answer, which is one reason,
+though not shown to be the only one, that they did not raise the
+pipeline's accuracy. Why the aggregator set these drafts aside,
+whether for their form, their content or their errors, was not tested.
 
-\textbf{In the plain pipeline.} The industry seats did not make the
-plain pipeline more accurate than \texttt{gpt-oss:20b} playing each
-field: the estimate points the other way, about five points lower, but
-no difference was shown. With the industry models writing the three
-drafts, the pipeline was right in 51.2\% of runs; with
-\texttt{gpt-oss:20b} writing them, in 56.6\%. This difference,
-$-0.054$ \ci{-0.125}{+0.017} ($p=0.15$; $0.36$ after Holm adjustment
-across that experiment's three predictions), is the registered
-primary, and it is not shown (Figure~\ref{fig:accuracy}). Its interval
-runs from a loss of twelve points to a gain of under two: the test
-gives no sign that the industry seats help, but it does not show that
-the two setups are equal either. The industry pipeline was also not
-shown to differ from one answer ($+0.017$ \ci{-0.044}{+0.078}) or
-from the industry harness ($+0.049$ \ci{-0.009}{+0.107}). To check
-that \texttt{gpt-oss:20b} had not drifted between sessions, the
-role-prompted pipeline was run once more alongside the industry runs;
-it was right in 57.4\%, $+0.007$ \ci{-0.075}{+0.090} from the earlier
-runs, and against it, in a comparison that was not registered, the
-industry pipeline was $-0.061$ \ci{-0.155}{+0.032}. By
-field, the industry pipeline was below the role-prompted pipeline in
-all three, most in law (Table~\ref{tab:bysection}).
-
-\textbf{How the aggregator used the industry drafts.} Computed after
-the results were seen. The industry drafts often wrote their answer
-line in a form the registered reader does not accept, such as
-``Final line: ANSWER: C'' or a letter in tags: the reader finds a
-letter in 80\% of Med42's drafts, 64\% of Saul's and 68\% of the
-finance seat's, and the lenient reading fixed before the harness
-comparison ran finds one in 82\%, 72\% and 94\%. The aggregator
-reads such lines as letters, so we count the drafts' letters with the
-lenient reading. Where two or more drafts agreed, the aggregator gave
-their letter in 124 of 177 industry runs ($70\%$) against 287 of 357
-role-prompted runs ($80\%$). It gave a letter that none of the drafts
-gave in 90 of 408 industry runs ($22\%$; 129 with the registered
-reader) against 11 of 408 role-prompted runs. In those 90 runs it was
-right in 49\%, close to its accuracy answering once (49.6\%); where
-its letter was one of the drafts', 54\%. With industry drafts, then,
-the aggregator set the drafts aside in about a fifth of runs and
-answered much as it would alone; otherwise it mostly followed them.
-In other words, given industry drafts the aggregator acted less as an
-editor of its seats and more as a solver working alone: it followed an
-agreeing majority less often than with role-prompted drafts, overrode
-all the drafts about eight times as often, and when it did, was right
-about as often as when answering by itself. In those runs the
-industry seats added nothing that reached the answer, which is one
-reason, though not shown to be the only one, that they did not raise
-the pipeline's accuracy. Why the aggregator discounted these drafts,
-whether for their form, their content or their errors, was not
-tested.
+The figures were computed after the results were seen. When two or
+more drafts gave the same letter, the aggregator gave that letter in
+70\% of industry runs (124 of 177) and 80\% of role-prompted runs (287
+of 357). It gave a letter that no draft gave in 22\% of industry runs
+(90 of 408) and 3\% of role-prompted runs (11 of 408). In those 90
+runs it was right 49\% of the time, about its accuracy when answering
+alone (49.6\%); when it gave one of the drafts' letters, 54\%. Draft
+letters are read as the aggregator reads them, accepting answer lines
+such as ``Final line: ANSWER: C''; a stricter reading, which rejects
+these, puts the aggregator outside the drafts in 129 runs rather than
+90.
 
 \textbf{In the harness.} Inside the harness, too, the industry seats
 were not shown to be more or less accurate than \texttt{gpt-oss:20b}
@@ -763,9 +717,7 @@ in 45.6\%. This difference, $+0.007$ \ci{-0.052}{+0.067} ($p=0.87$),
 is the registered primary, and it is not shown
 (Figure~\ref{fig:accuracy}). Its interval runs from a loss of five
 points to a gain of seven, so the test can neither tell the two apart
-nor show them equal within five points. We had expected the industry
-seats to be no better and possibly worse; they were not shown to be
-either. No field showed an advantage for them either: industry minus
+nor show them equal within five points. No field showed an advantage for them either: industry minus
 role-prompted was $-0.007$ \ci{-0.105}{+0.091} on law, $-0.013$
 \ci{-0.126}{+0.099} on health and $+0.056$ \ci{-0.042}{+0.153} on
 business, each from 36 to 50 questions (Table~\ref{tab:bysection}).
@@ -787,10 +739,8 @@ simplest reading is that the answer is set mainly by the steps
 \texttt{gpt-oss:20b} plays (planning, the list of disagreements and the
 final answer) and that the seats' text matters little to it. This was
 not tested directly; it would need a harness with the seats' text
-removed. The plain pipeline suggests the picture is not that simple:
-there the aggregator set the industry drafts aside in about a fifth of
-runs but otherwise mostly followed them, and the estimate was five
-points lower, within the uncertainty.
+removed. The plain pipeline, where the estimate was five points lower,
+suggests the picture is not that simple.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -861,27 +811,34 @@ model and to bring its field's knowledge and language. Cost was
 measured directly. Knowledge and language could only be checked
 indirectly, by counting field terms, and that check was not registered.
 
-\textbf{Cost and reliability.} The industry seats are where the
-council saves. In the harness they cut tokens by 40\% and median time
-per run by 27\%, because the 7 to 8B seats write shorter texts than a
-20B model, and the harness gave a readable letter more often (98.0\%
-of runs against 94.6\%). The finance seat was the slowest call (median
-86 seconds, against 22 to 25 for the other two). In the plain pipeline
-the industry seats cut tokens by 22\% but not time: a median of 186
-seconds per run against 187 for the role-prompted run of the same
-session. Tokens do not measure computing across these models, since a
-dense 7 to 8B model does more work per token than \texttt{gpt-oss:20b}
-with its 3.6B active parameters. These figures are descriptive; the
-token comparisons are across sessions and the time comparisons within
-one.
+\textbf{Cost.} The industry seats are where the council saves. Every
+call to a language model is paid for in tokens, the units of text it
+reads (input) and writes (output). Hosted models charge by the token,
+usually more for output; output tokens are generated one at a time, so
+they set how long an answer takes; and on one local machine they limit
+how many questions can be run. For a reasoning model such as
+\texttt{gpt-oss:20b}, the output includes its hidden reasoning as well
+as the visible reply, so a short answer can still cost many tokens.
+
+In the harness the industry seats cut the tokens per run by 40\%
+($13{,}817$ against $23{,}204$) and the median time per run by 27\%.
+The saving came from two places in about equal parts. The seats wrote
+less: $2{,}982$ output tokens per run against $7{,}496$ for
+\texttt{gpt-oss:20b} playing them, reasoning included. And because
+their texts were shorter, the aggregator's steps had less to read:
+$5{,}266$ input tokens against $10{,}033$. In the plain pipeline the
+saving was smaller, 22\%, almost all in the seats' output, and time
+did not fall: a median of 186 seconds per run against 187 for the
+role-prompted run of the same session.
+Token counts are not a measure of computing across these models: a
+dense 7 to 8B model does more work per token than
+\texttt{gpt-oss:20b}, which uses about 3.6B parameters per token.
 
 \textbf{A check on field vocabulary.} The industry seats did not show
 more of their field than \texttt{gpt-oss:20b} playing it: in both forms
 they introduced fewer field terms. The check was defined after the
 results were known and computed from stored texts, with no model
-called. It matches each seat's text, as whole words, against a fixed
-list of its field's terms, written in August 2026 for advisory
-scenarios and not changed since. It counts terms, not knowledge, and
+called. It counts terms, not knowledge, and
 the counts are small: only 12\% of industry seat texts (146 of
 1{,}221) and 47\% of role-prompted ones (192 of 408) contain any term
 from the list. In the harness the industry seats wrote less than half
@@ -890,11 +847,9 @@ used fewer field terms per 1{,}000 characters in every field
 (Table~\ref{tab:verdict}); counting only terms not in the question,
 they introduced about one per run against three and a half. In the
 plain pipeline their drafts introduced $0.26$ such terms per run
-against $0.48$ ($-0.21$ \ci{-0.31}{-0.11}). Whether any of these
-terms reach the answer cannot be read on this benchmark, whose visible
-answer is a line and a letter. Where the answer was a written report,
-in the project's earliest runs on six advisory scenarios, the
-aggregator carried about half of the seats' field terms with either
+against $0.48$ ($-0.21$ \ci{-0.31}{-0.11}). In the project's
+earliest runs on six advisory scenarios, where the answer was a
+written report, the aggregator carried about half of the seats' field terms with either
 kind of seat (53\% from industry seats, 49\% from role-prompted ones),
 so fewer arrived from the industry seats because they brought fewer;
 those figures rest on few scenarios and on runs made under different
@@ -909,39 +864,44 @@ industry models wrote short contributions with fewer field terms than
 a word count defined afterwards, it supports the accuracy result
 rather than standing as a finding of its own.
 
-\subsection{The Harness against Simpler Setups}
+\subsection{Against Simpler Setups}
 
-The harness cost accuracy, and that bounds what the comparison inside
-it can show. With either kind of seat it was about ten points below
-the plain pipeline with role-prompted seats, and no better than one
-answer. Against that pipeline the industry harness was $-0.103$
-\ci{-0.173}{-0.033} ($p=0.006$; $0.017$ after Holm adjustment across
-that experiment's three predictions) and the role-prompted harness
-$-0.110$ \ci{-0.176}{-0.044} ($p=0.002$), so both registered
-predictions that the harness would hold its own against the pipeline
-fail. Against one answer the industry harness was $-0.032$
-\ci{-0.089}{+0.024} and the role-prompted one $-0.040$
-\ci{-0.094}{+0.014}, neither shown to differ. The harness was below
-the pipeline in every field.
+\textbf{The harness against the pipeline.} The harness cost accuracy
+with either kind of seat. With industry seats it was right in 46.3\% of
+runs and with role-prompted seats in 45.6\%, against 56.6\% for the
+plain pipeline with role-prompted seats. These registered differences
+are $-0.103$ \ci{-0.173}{-0.033} ($p=0.006$; $0.017$ after Holm
+adjustment across that experiment's three predictions) and $-0.110$
+\ci{-0.176}{-0.044} ($p=0.002$), so both predictions that the harness
+would hold its own against the pipeline fail. The harness was below
+the pipeline in every field. Against one answer (49.6\%), neither
+harness was shown to differ: $-0.032$ \ci{-0.089}{+0.024} and $-0.040$
+\ci{-0.094}{+0.014}. What this means: on these questions the harness
+does worse than a plain pipeline, and that bounds what the comparison
+of seats inside it can show.
 
-The cost was not shown to depend on the seats. Against the pipeline
-with the same seats, the harness cost the role-prompted seats $11.0$
-points ($-0.110$, above) and the industry seats $4.9$ ($-0.049$
-\ci{-0.107}{+0.009}, the registered comparison, not shown): the
+\textbf{Whether the cost depends on the seats.} It was not shown to.
+Against the pipeline with the same seats, the harness cost the
+role-prompted seats 11.0 points and the industry seats 4.9 ($-0.049$
+\ci{-0.107}{+0.009}, registered, not shown). The difference between
+the two costs, $0.061$ \ci{-0.019}{+0.141} ($p=0.15$, computed after
+the results were seen), is not shown either. What this means: the
 industry drafts lifted the pipeline less, so the harness had less to
-lose. The difference between the two costs is $0.061$
-\ci{-0.019}{+0.141} ($p=0.15$, computed after the results were seen),
-not shown.
+take away; the data do not show that the harness treats the two kinds
+of seat differently.
 
-Where the plain pipeline gains, the gain comes mostly from asking the
-model several times, not from the council's form. The role-prompted
-pipeline beat one answer by $+0.070$ \ci{+0.018}{+0.123} ($p=0.009$),
-as registered. A vote of four direct answers gained about as much,
-$+0.066$ \ci{+0.031}{+0.100}, and the pipeline minus the vote is
-$+0.005$ \ci{-0.061}{+0.071}, so the two cannot be ranked. Against
-plain drafts given the same aggregator, the role prompts added $+0.022$
-\ci{-0.034}{+0.078} (registered, not shown), an interval that allows a
-gain of up to about eight points or a loss of three.
+\textbf{Sampling against the council.} Where the plain pipeline gains,
+the gain comes mostly from asking the model several times, not from
+the council's form. The role-prompted pipeline beat one answer by
+$+0.070$ \ci{+0.018}{+0.123} ($p=0.009$), as registered, and a vote of
+four direct answers gained about as much, $+0.066$
+\ci{+0.031}{+0.100}. The two cannot be ranked: the pipeline minus the
+vote is $+0.005$ \ci{-0.061}{+0.071}. Against plain drafts given the
+same aggregator, the role prompts added $+0.022$ \ci{-0.034}{+0.078}
+(registered, not shown), an interval that allows a gain of up to about
+eight points or a loss of three. What this means: on these questions,
+four answers from the aggregator do about as well as the council, so a
+council has to beat a vote of the same cost to show what it adds.
 
 \subsection{Why the Harness Falls Short Here}
 \label{sec:shortfall}
@@ -1092,12 +1052,8 @@ estimated 6.5\% of questions contain errors \cite{gema2025mmlu}, and 46
 are professional law, where the rate is higher; the questions were not
 checked against those annotations.
 
-\textbf{The swap changes more than fine-tuning.} The industry models
-were run as 4-bit conversions of dense 7 to 8B models in place of a
-20B mixture of experts with about 3.6B parameters active per token, so
-training, base model, size, architecture, the way the role prompt
-arrives and whether the aggregator sees the model's working all change
-together (Section~\ref{sec:setup}). Isolating fine-tuning would need
+\textbf{The swap changes more than fine-tuning.} It replaces the
+whole model (Section~\ref{sec:council}); isolating fine-tuning would need
 the base models in the seats.
 
 \textbf{The local files were not checked against published scores.}
@@ -1182,11 +1138,10 @@ the time and the plain pipeline at 78\% of the tokens and the same
 time, with no loss of accuracy detected; but in the pipeline the estimate was five points
 lower and a loss of up to twelve is not ruled out.
 \item \textbf{Do not assume field vocabulary transfers.} Measure it in
-the seat's text under the council's own prompts, as whole words, and
-in an answer long enough to hold it. Here the industry seats introduced fewer field
-terms than the role-prompted aggregator model. On open questions the
-report carried about half of what either kind of seat introduced; a
-one-line answer carries almost none.
+the seat's text under the council's own prompts, as whole words. Here
+the industry seats introduced fewer field terms than the role-prompted
+aggregator model. On open questions the report carried about half of
+what either kind of seat introduced.
 \item \textbf{Keep conflicts visible and decide them outside the
 aggregator.} Given two conflicting seats, the aggregator follows the
 first listed and rarely says so. Give each key quantity to two seats,
@@ -1212,9 +1167,9 @@ vote.} The harness was designed for advisory reports; on knowledge
 questions with one key it cost ten points.
 \item \textbf{Store every intermediate text, including the
 aggregator's reasoning.} Without the seats' text, plan and list, the
-part of a council that costs accuracy cannot be traced; without the
-reasoning output of a reasoning model, what it took from the seats
-cannot be read when the answer is short.
+part of a council that costs accuracy cannot be traced, and without a
+reasoning model's reasoning output, neither can what it took from the
+seats.
 \end{enumerate}
 
 Several questions remain open: questions that need more than one
@@ -1591,7 +1546,9 @@ intermediate steps at $4{,}096$ tokens. Industry session: seats
 \texttt{med42-repro:coe}, \texttt{saul-repro:coe} and
 \texttt{qwen-finance-repro:coe}; 543 runs in 62.6 hours; steps that
 stopped at their allowance: 86 of $3{,}279$ (20 with an empty reply,
-drawn again; 66 cut short and passed on).
+drawn again; 66 cut short and passed on); finance seat's reasoning left unfinished and
+read by the aggregator: 59 of 407 harness runs (57 at the allowance)
+and 2 of 408 pipeline runs.
 
 Every model call sends a system prompt and a user message. The prompts
 below are quoted from the benchmark scripts
@@ -1604,7 +1561,11 @@ behind the seat changes. None of the industry models receives a
 separate system turn: Saul's chat format has none, and the local
 formats of Med42 and the finance model put the system text in the user
 turn, so each receives its role prompt at the start of the user message
-(\url{docs/models/modelfiles/}). The prompts of the earlier advisory
+(\url{docs/models/modelfiles/}). The finance model's reasoning section
+is removed before the aggregator reads its text unless it was left
+unfinished (counts under Settings above). All the models run with
+4-bit weights; the industry models' files are 4-bit conversions of the
+published weights (Table~\ref{tab:council}). The prompts of the earlier advisory
 tests are in the project's repository (Data and Code).
 
 \textbf{Answer line.} Appended to the user message of every direct
