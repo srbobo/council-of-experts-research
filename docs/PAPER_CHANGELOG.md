@@ -2,6 +2,14 @@
 
 History of `docs/paper_combined.tex`. The paper itself keeps the corrections to draft v0.2 (Appendix A) and a short list of changed statements (Appendix B); the full lists are here.
 
+## Draft v0.17.1 (15 December 2026)
+
+One sentence corrected before publication, after an audit of the repository. No result changed.
+
+- **Data and Code**: v0.17 said that the registration commit of each experiment is listed in `docs/REGISTRATION_COMMITS.json`. The file lists the experiments run since October 2026 (Cells 62 to 70), which include the paper's comparison. The text now says so.
+- **Script added**: `bench/analysis/cell70/drafts_set_aside.py` prints the counts of Section 6.1 (90 of 408 runs; right in 44; a draft right in 21), which no script in the repository printed before. The counts are unchanged.
+- **Title block**: "Draft v0.17.1, December 2026. Supersedes v0.17."
+
 ## Draft v0.17 (15 December 2026)
 
 At the author's request: Appendix C (Additional Benchmark Results, added in v0.16.22) is removed, and the draft becomes v0.17, closing the v0.16.x round. No result changed. 12 pages (was 13), 0 unresolved references.
