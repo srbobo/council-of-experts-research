@@ -1,15 +1,14 @@
 # Netlify config for the Council of Experts public site.
 #
-# The site is the Paper-Hardening Cell Ledger: every cell in the research
+# The site is the Council of Experts website: every cell in the research
 # notebook in plain language, plus the claims page, glossary, the harness and
 # the saved run data. It is pre-built into ./site_v3 and committed, so there is
 # no build step on Netlify. Regenerate locally with:
 #
 #     .venv/bin/python docs/ledger_explorer/build.py
 #
-# then commit the updated site_v3/ directory. The previous sites are kept in
-# archive/sites/ (site/ was the live site until 2026-09-24; site_v2/ was a
-# local draft that was never deployed).
+# then commit the updated site_v3/ directory. The previous sites were removed on
+# 2026-12-15 and are in git history at commit 049ca79, under archive/sites/.
 
 [build]
   publish = "site_v3"

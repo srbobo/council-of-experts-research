@@ -18,7 +18,7 @@ import os
 import re
 import sys
 
-ROOT = "/Users/sambobo/Documents/Claude Projects/CoE"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(HERE, "data")
 LONG = 160  # strings at least this long go to the shared string table

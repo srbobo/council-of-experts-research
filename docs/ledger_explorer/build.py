@@ -9,7 +9,7 @@ import os
 import re
 import sys
 
-ROOT = "/Users/sambobo/Documents/Claude Projects/CoE"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, "RUNBOOK_PAPER_HARDENING.md")
 STATUS = os.path.join(ROOT, "docs", "STATUS.md")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -730,11 +730,11 @@ CELL_OUTCOMES = {"held", "mixed", "failed", "unclear", "stopped", "not-run", "me
 EXP_OUTCOMES = {"held", "partly", "failed", "reversed", "unclear", "not-graded", "not-tested"}
 ENTRY_LABELS = {"Plan", "Change to the plan", "Pilot", "Result", "Correction", "Mistake caught", "Stopped", "Note"}
 plain_cells, plain_studies, plain_status = {}, {}, {}
-glossary, site_copy, harness_page = [], {}, {}
+glossary, site_copy, harness_page, paper_page = [], {}, {}, {}
 if os.path.isdir(PLAIN_DIR):
     for f in sorted(glob.glob(os.path.join(PLAIN_DIR, "*.json"))):
         name = os.path.basename(f)
-        if not (name.startswith("batch_") or name in ("status.json", "extra.json", "glossary.json", "site.json", "harness.json")):
+        if not (name.startswith("batch_") or name in ("status.json", "extra.json", "glossary.json", "site.json", "harness.json", "paper.json")):
             continue
         try:
             pj = json.load(open(f, encoding="utf-8"))
@@ -751,6 +751,12 @@ if os.path.isdir(PLAIN_DIR):
             harness_page = pj
             src_doc = os.path.join(ROOT, pj.get("source", ""))
             harness_page["source_text"] = open(src_doc, encoding="utf-8").read() if os.path.isfile(src_doc) else ""
+            continue
+        if name == "paper.json":
+            paper_page = pj
+            # the draft label comes from the paper itself, so the page cannot fall behind it
+            m = re.search(r"Draft (v[\d.]+), (\w+ \d{4})", open(os.path.join(ROOT, pj["source"]), encoding="utf-8").read())
+            paper_page["draft"] = "Draft %s, %s" % m.groups() if m else "Draft"
             continue
         plain_cells.update(pj.get("cells", {}))
         plain_studies.update(pj.get("studies", {}))
@@ -800,6 +806,7 @@ for c in out_cells:
 data["glossary"] = glossary
 data["site"] = site_copy
 data["harness"] = harness_page
+data["paper"] = paper_page
 data["plain_problems"] = problems
 print("plain layer: %d cells, %d studies, %d claims, %d glossary terms; %d problems" % (
     sum(1 for c in out_cells if c["plain"]), sum(1 for x in studies if x["plain"]),
@@ -861,7 +868,7 @@ page = open(HTML_OUT, encoding="utf-8").read()
 split_at = page.index('<div class="wrap" id="app"')
 head_part, body_part = page[:split_at], page[split_at:]
 head_part = head_part.replace('<meta charset="utf-8">\n', "", 1).replace('<meta name="viewport" content="width=device-width, initial-scale=1">\n', "", 1)
-title = "Paper-Hardening Cell Ledger"
+title = "Council of Experts"
 desc = ("Every experiment in the Council of Experts research program, in plain language: what each one asked, "
         "what we expected, what happened, what we claim today, and the rebuilt system we call the harness.")
 icon = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%92%3C/text%3E%3C/svg%3E"

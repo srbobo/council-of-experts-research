@@ -1,9 +1,9 @@
 # Plain-language rewrite: style guide
 
-This guide governs the plain-language edition of the Paper-Hardening Cell Ledger
-explorer. The source of truth is `RUNBOOK_PAPER_HARDENING.md` (the lab notebook,
+This guide governs the Council of Experts website, the plain-language
+edition of the project log. The source of truth is `RUNBOOK_PAPER_HARDENING.md` (the lab notebook,
 "the ledger") in the repository root, cross-checked against `docs/STATUS.md` (the
-list of current claims). Do not use anything under `site_v2/`. It is out of scope.
+list of current claims).
 
 ## Who the reader is
 
@@ -295,5 +295,4 @@ Before finishing, run the checker and fix everything it reports:
 python3 docs/ledger_explorer/plain/lint.py docs/ledger_explorer/plain/batch_<letter>.json
 ```
 
-Do not edit any other file. Do not run the build, git, or anything under
-`site_v2/`.
+Do not edit any other file. Do not run the build or git.

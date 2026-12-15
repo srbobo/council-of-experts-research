@@ -1,158 +1,177 @@
 # Council of Experts
 
-A research program asking whether a *council* of specialist LLMs, whose answers
-an editor model combines into one report (a Mixture-of-Agents design), gives
-better answers than one model answering directly. Everything runs locally on
-Apple Silicon with Ollama, and no paid API is used.
+Fine-tuned language models are published for many fields. One way to use
+several together is to give each field a seat and let a stronger general model
+read what the seats write and decide: an industry council. This repository holds
+a research program that tests whether such a council is worth having, with the
+plans written down before the experiments ran, and the paper that came out of it.
 
-It started in May 2026 as a prototype. From July it became a series of
-experiments ("cells"), each with its expectations written down before it ran:
-61 through September 2026, and six more run between 1 and 5 October 2026 (Cells
-62 to 67), and Cell 68 between 9 and 18 October 2026. The result so far is one
-paper draft and a redesigned system (the harness).
+Everything runs on one laptop (Apple M5, 32 GB) with open-weight models through
+Ollama. The numbered experiments use no paid API.
 
-**October 2026 review.** A review of the whole program
-([docs/BOARD_REVIEW_2026-10-01.md](docs/BOARD_REVIEW_2026-10-01.md)) did not
-accept the paper as drafted. One widely quoted number came from a scoring bug,
-several ranges were too narrow, and in most experiments the three "specialists"
-were the editor model in three roles. The corrections are in STATUS.md and the
-runbook, and the paper was rewritten with a new title and scope. Cells 62 to 67
-then tested what recomputing could not fix. Two of them added to what the
-program claims: the editor's answer follows a figure the question states over a
-note that misquotes it, and a caveat appended to a report changes the decision
-of six different reader models. One showed that when two sources disagree, the
-one listed first usually wins and the reader is rarely told. Three could not
-answer their question with one person and local models (whether the AI judges'
-labels match a person's, whether caveats are lost more than other content, and
-whether judges from other model families share the two judges' preferences).
-The author could not provide the blind labels two experiments needed, so both
-were changed before any result was read; one experiment was scored a second
-time after a counting fault was repaired. All of this is in the runbook, with
-the paper now at draft v0.13.
+- **Paper (draft):** [docs/paper_combined.pdf](docs/paper_combined.pdf), *Domain
+  Models from Three Fields under One Aggregator: A Registered Comparison with the
+  Aggregator Role-Prompted for Each Field*
+- **Website:** <https://councilofexperts.netlify.app>, every experiment in plain
+  language, with its saved inputs and outputs
 
-**Cell 68 (9 to 18 October 2026)** put the founding question to a test with room
-to improve and equal cost: 136 public questions (MMLU-Pro law, health and
-business) on which the model alone is right about half the time. Four calls
-beat one, by 7 points for the role-prompted pipeline and about as much for a
-vote of four plain answers; the two cannot be told apart, and the roles are not
-shown to add accuracy over sampling the same model. The full rebuilt system was 11 points less accurate than the
-plain pipeline on these questions. A second internal review
-(`docs/BOARD_REVIEW_2026-11-08.md`) followed.
+## What the paper asks and finds
 
-**Cell 69 (29 November to 2 December 2026)** put the original industry models
-(Med42, Saul, Qwen-Open-Finance-R) into the seats of the full system on the
-same 136 questions. It was right in 0.463 of runs against 0.456 with
-role-prompted gpt-oss seats (+0.007 [-0.052, +0.067]): the two cannot be told
-apart, and both were about 10 points below the plain pipeline. The industry
-models alone were right in 0.14 to 0.25 (0.17 to 0.31 read leniently). Paper draft v0.13 is centred on one
-comparison: domain models from several fields under one aggregator against
-the aggregator role-prompted for each field. It leaves out results scored by AI
-judges.
+We seated Med42 (healthcare), Saul (law) and Qwen-Open-Finance-R (finance) under
+`gpt-oss:20b`, and compared them with `gpt-oss:20b` playing each of the three
+seats under the same role prompt. The test is 136 public multiple-choice
+questions from the law, health and business sections of MMLU-Pro, answered three
+times by every setup. The comparison was made twice: in a plain pipeline (three
+drafts, one aggregator) and inside a harness we built around the council.
 
-**Cell 70 (4 to 6 December 2026)** made the same comparison without the
-harness: the plain pipeline with the industry models as seats, against Cell
-68's role-prompted pipeline, on the same 136 questions. It was right in 0.512
-of runs against 0.566 (−0.054 [−0.125, +0.017]): not shown to differ, with no
-sign of a gain. Given the industry drafts, the editor gave a letter none of them
-gave in about a fifth of runs (a third if drafts written in other answer
-formats count as giving no letter).
+| Setup | Right | Tokens, one answer = 1 |
+|---|---|---|
+| Pipeline, role-prompted seats | 56.6% | 4.0 |
+| Vote of four answers from one model | 56.1% | 4.0 |
+| Pipeline, industry seats | 51.2% | 3.1 |
+| One answer | 49.6% | 1.0 |
+| Harness, industry seats | 46.3% | 7.0 |
+| Harness, role-prompted seats | 45.6% | 11.8 |
 
-**Public site:** <https://councilofexperts.netlify.app> shows every cell in plain
-language, the claims, a glossary, the harness, and the saved run data.
+1. **The industry models were not shown to improve accuracy.** The difference is
+   −0.054 [−0.125, +0.017] in the pipeline and +0.007 [−0.052, +0.067] in the
+   harness. The test shows neither a difference nor that the two are equal.
+2. **The aggregator often set the industry drafts aside.** It gave an answer none
+   of them gave in 22% of pipeline runs, against 3% with role-prompted drafts.
+3. **The industry models cost fewer tokens**, 22% fewer in the pipeline and 40%
+   fewer in the harness, and brought less of their field's vocabulary.
+4. **The harness hurt accuracy instead of helping.** With either kind of seat it
+   scored about ten points below the pipeline with role-prompted seats.
+
+With 136 questions, a true difference had to be about ten points in the pipeline,
+or eight in the harness, to be found four times in five. The results are for
+these three models in these three seats, on one benchmark whose questions each
+belong to a single field.
 
 ## Where to start
 
 | If you want… | Read |
 |---|---|
-| The findings, in plain language | [docs/PLAIN_LANGUAGE_COMPANION.md](docs/PLAIN_LANGUAGE_COMPANION.md) or the public site |
-| The paper (draft v0.13: domain models from three fields under one aggregator against the aggregator role-prompted for each field, in a plain pipeline and in a harness; recommendations; no AI-judge results) | [docs/paper_combined.pdf](docs/paper_combined.pdf) (source: [paper_combined.tex](docs/paper_combined.tex)) |
-| The review and what it changed | [docs/BOARD_REVIEW_2026-10-01.md](docs/BOARD_REVIEW_2026-10-01.md); corrected figures in [bench/analysis/stage0/report.txt](bench/analysis/stage0/report.txt) |
-| What the program claims today, and how sure it is | [docs/STATUS.md](docs/STATUS.md), the authoritative claims record |
-| Every experiment, in order, with its full reasoning | [RUNBOOK_PAPER_HARDENING.md](RUNBOOK_PAPER_HARDENING.md), the lab notebook the site is built from |
-| The redesigned system | [docs/HARNESS_SEAT_ARCHITECTURE.md](docs/HARNESS_SEAT_ARCHITECTURE.md) |
-| Which local models are used, and how to rebuild them | [docs/MODEL_INVENTORY.md](docs/MODEL_INVENTORY.md) |
+| The argument and the evidence | [The paper](docs/paper_combined.pdf) ([source](docs/paper_combined.tex), [history of its drafts](docs/PAPER_CHANGELOG.md)) |
+| The same in plain language | [The website](https://councilofexperts.netlify.app) |
+| What the program claims today, and how sure it is | [docs/STATUS.md](docs/STATUS.md) |
+| Every plan, result, mistake and change, in order | [RUNBOOK_PAPER_HARDENING.md](RUNBOOK_PAPER_HARDENING.md), the project log |
+| How the harness works | [docs/HARNESS_SEAT_ARCHITECTURE.md](docs/HARNESS_SEAT_ARCHITECTURE.md) |
+| The models, their sources and checksums | [docs/models/](docs/models/) and [docs/MODEL_INVENTORY.md](docs/MODEL_INVENTORY.md) |
+| The internal reviews and what they changed | [October](docs/BOARD_REVIEW_2026-10-01.md), [November](docs/BOARD_REVIEW_2026-11-08.md) and [December 2026](docs/BOARD_REVIEW_2026-12-07.md) |
+
+The experiments are numbered, and the project log, the file names and the website
+call them *cells*. The ones behind the paper's benchmark are:
+
+| Cell | What it ran | Script |
+|---|---|---|
+| 68 | Role-prompted pipeline and harness, one answer, vote, plain drafts | [run_cell68_equalcost.py](train/run_cell68_equalcost.py) |
+| 69 | The harness with the industry models as seats | [run_cell69_industry.py](train/run_cell69_industry.py) |
+| 70 | The pipeline with the industry models as seats | [run_cell70_industry_pipeline.py](train/run_cell70_industry_pipeline.py) |
+
+The project log and the website say *editor* and *specialists* where the paper
+says *aggregator* and *seats*.
+
+## Reproduce the paper's figures
+
+These steps read the saved runs and call no model. They need Python 3.12 or later
+and [uv](https://docs.astral.sh/uv/).
+
+```bash
+git clone --depth 1 https://github.com/srbobo/council-of-experts-research.git
+cd council-of-experts-research
+uv sync
+uv pip install -e ./gst numpy pyarrow pytest
+```
+
+`--depth 1` skips the history. Leave it out to check when each plan was committed.
+
+The benchmark questions are downloaded separately (MMLU-Pro, 4 MB, MIT licence):
+
+```bash
+mkdir -p bench/external/mmlu_pro
+curl -sL -o bench/external/mmlu_pro/test-00000-of-00001.parquet https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/main/data/test-00000-of-00001.parquet
+```
+
+Then, from the top of the repository:
+
+```bash
+.venv/bin/python train/run_cell70_industry_pipeline.py measure   # the main comparison, plain pipeline
+.venv/bin/python train/run_cell69_industry.py measure            # the main comparison, harness
+.venv/bin/python train/run_cell68_equalcost.py measure           # role-prompted setups and reference points
+.venv/bin/python bench/analysis/cell70/four_way.py               # cost and field vocabulary
+.venv/bin/python bench/analysis/cell70/drafts_set_aside.py       # when the aggregator left every draft
+.venv/bin/python train/run_cell63_checkable.py measure           # the aggregator and a wrong figure
+.venv/bin/python -m pytest gst/tests                             # tests of the statistics code
+```
+
+The checksums of every external dataset are in
+[docs/EXTERNAL_DATA.md](docs/EXTERNAL_DATA.md). Running the experiments again,
+rather than their analysis, needs Ollama and the models in
+[docs/models/](docs/models/); each script lists its stages at the top of the file.
+
+## How the record works
+
+Before each experiment ran, its question, its main comparison and the result that
+would count as failure were written in the project log and committed. The commits
+for Cells 62 to 70 are listed in
+[docs/REGISTRATION_COMMITS.json](docs/REGISTRATION_COMMITS.json); since October
+2026 every run record also carries the time, the model's digest, the seed and the
+commit it ran from. Earlier records are weaker: the saved runs of Cells 25 to 60
+were added to git on 24 September 2026, after their results were written up, and
+carry no timestamps.
+
+Failed predictions stay in the project log, withdrawn claims are listed in
+[docs/STATUS.md](docs/STATUS.md), and superseded papers are kept in
+[archive/](archive/README.md).
 
 ## Repository map
 
-| Path | What's in it |
+| Path | What is in it |
 |---|---|
-| `train/` | One script per cell (`run_cellNN_*.py`), training data, Modelfiles and adapter configs |
-| `bench/runs/`, `bench/analysis/` | Saved run records and per-cell analysis: the evidence behind every result |
-| `bench/*.py` | The prototype's comparison runner; older cells still import it |
-| `council/` | The original council: cabinet, orchestrator, prompts |
-| `gst/` | Measurement kit (gates, statistics, dictation registry) used by later cells; since October 2026 also small-sample statistics (`smallcluster`) and logged model calls (`runlog`) |
-| `bench/labels/` | Blind labelling tasks for a person (Cells 62 and 66) and their labels |
-| `bench/queue/` | Status and logs of the unattended run queue (`train/run_queue.py`) |
-| `harness/` | Earlier measurement layer (Cells 19–20) |
-| `examples/` | The advisory test cases every cell draws from |
-| `docs/` | The paper, the claims record, design notes, audits, frozen test items |
-| `docs/ledger_explorer/` | Builds the public site from the runbook and STATUS.md |
-| `site_v3/` | The built public site (committed, and deployed as-is by Netlify) |
-| `archive/` | Retired material: the May prototype, earlier sites and paper drafts (see [archive/README.md](archive/README.md)) |
+| `docs/` | The paper, the claims record, reviews and audits, design notes, frozen test items |
+| `docs/ledger_explorer/`, `site_v3/` | The website's builder and its built copy, which Netlify serves as it is |
+| `train/` | One script per experiment (`run_cellNN_*.py`), training data, Modelfiles and adapters |
+| `bench/runs/`, `bench/analysis/` | Saved run records and analysis: the evidence behind every result |
+| `gst/` | Statistics, checks and logged model calls, used by the later experiments |
+| `council/`, `examples/` | The original council and its advisory test scenarios |
+| `harness/` | An earlier set of measuring tools (Cells 19 and 20), not the harness in the paper |
+| `bench/*.py`, `bench/queue/`, `bench/labels/` | The prototype's runner, the run queue's logs, and label tasks that were never labelled |
+| `archive/` | Retired material: the May 2026 prototype, earlier papers and notes |
 
-## Common tasks
+## Maintaining the repository
 
 ```bash
-# install
-uv sync
-
-# re-run one stage of a cell (each script lists its stages in its docstring)
-.venv/bin/python train/run_cell61_bundle_ab.py measure
-
-# rebuild the public site after editing the runbook or STATUS.md
-.venv/bin/python docs/ledger_explorer/build.py
-
-# reproduce the review's numbers and the corrected figures (no model calls)
-.venv/bin/python bench/analysis/board_review/checks.py
-.venv/bin/python train/run_stage0_corrections.py
-
-# see what the run queue for Cells 62 to 67 did (it finished on 5 October 2026)
-.venv/bin/python train/run_queue.py status
-
-# compile the paper and check for errors or unresolved references
-cd docs && ./checkpdf.sh paper_combined.tex
+.venv/bin/python docs/ledger_explorer/build.py    # rebuild the website after editing its sources
+cd docs && ./checkpdf.sh paper_combined.tex       # compile the paper and check its references (needs tectonic and poppler)
 ```
 
-**Editing the runbook:** the site's plain-language summaries are keyed by runbook
-line number, so edit existing lines in place rather than inserting or deleting
-lines above entries that already have summaries.
+- The website's summaries are keyed by line number in the project log, so edit
+  existing lines in place and add new entries at the end.
+- Netlify builds are paused by the `[build.ignore]` block in `netlify.toml`. To
+  publish, remove the block for one push, then put it back.
+- The rules for new experiments are in [docs/STATUS.md](docs/STATUS.md), section 6.
 
-**Deploying:** Netlify builds are paused (`[build.ignore]` in `netlify.toml`).
-To publish, remove that block for a single push, then put it back.
+## Models and data used
 
-**Blind labelling (optional):** two experiments were planned to compare AI judges
-with one person's labels. The labels could not be provided and both experiments
-were amended on 2 October 2026, so nothing waits on them. The tool and the tasks
-remain; labels made now would no longer be blind to the published results.
+| Name | Role | Licence given by its publisher |
+|---|---|---|
+| [gpt-oss-20b](https://huggingface.co/openai/gpt-oss-20b) | aggregator, and every role-prompted seat | Apache 2.0 |
+| [Llama3-Med42-8B](https://huggingface.co/m42-health/Llama3-Med42-8B) | healthcare seat | Llama 3 Community License |
+| [Saul-7B-Instruct-v1](https://huggingface.co/Equall/Saul-7B-Instruct-v1) | legal seat | MIT |
+| [Qwen-Open-Finance-R-8B](https://huggingface.co/OVHaiLLM/Qwen-Open-Finance-R-8B) | finance seat | Apache 2.0 |
+| [MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro) | benchmark questions | MIT |
 
-```bash
-.venv/bin/python train/label_blind.py bench/labels/cell62_sentences --practice   # 20 practice sentences
-.venv/bin/python train/label_blind.py bench/labels/cell62_sentences              # pass 1 (404 sentences)
-.venv/bin/python train/label_blind.py bench/labels/cell62_sentences --pass 2     # at least 7 days later
-.venv/bin/python train/label_blind.py bench/labels/cell66_conveyed               # 120 pairs, once the queue has drawn them
-```
+## Licence
 
-Commit each finished labels file before any scoring (the tool prints the command).
+The code, documents and run records written for this project are under the
+[MIT licence](LICENSE). Some model weights and dataset excerpts keep their own
+terms, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Built with Meta Llama 3.
 
-## House rules for new experiments
+## About
 
-- Local models only, $0 API spend.
-- Write down what you expect, and what would prove it wrong, before running.
-- Change one thing per comparison.
-- No keyword-counting (regex) measurements (since 2026-08-09).
-- Run the pre-recommendation checklist before proposing a cell (STATUS.md §6).
-- With few scenarios or items, analyse at the scenario or item level and print
-  how many there are; count every pair in a preference comparison (since
-  2026-10-01, STATUS.md §6 items 10 to 15).
-- Every model call goes through `gst.runlog` so the record carries its time,
-  model digest, seed and settings.
-- Try a text-matching check on the output habits of the model it will read
-  before registering a pass mark that depends on it (STATUS.md §4, finding 22).
-- Say the editor's answer "follows" a figure; do not say it "catches" or
-  "verifies" one (STATUS.md §6 item 16).
-
-## Status
-
-Personal research, not a product. Current paper draft: v0.13, December 2026
-(the industry-model council and its harness on a public benchmark; results
-scored by AI judges left out and listed).
+Council of Experts is independent research by Sam Bobo. A language-model
+assistant was used to write code, run analyses and draft text; the author
+directed the work and takes responsibility for it. It is research, not a product,
+and not a basis for real medical, legal or financial advice.

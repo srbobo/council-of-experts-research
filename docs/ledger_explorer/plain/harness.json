@@ -1,10 +1,10 @@
 {
  "eyebrow": "The rebuilt system",
  "title": "The harness: a council rebuilt from the parts that held up",
- "standfirst": "After 46 cells had tested the original council piece by piece, we redesigned it using only what the evidence supported. Every part below names the cell behind it, and everything the evidence ruled out is listed as deliberately missing. We call the result the harness. A review in October 2026 found several of these results smaller or narrower than first reported, and this page now gives the corrected versions.",
+ "standfirst": "After 46 cells had tested the original council piece by piece, we redesigned it using only what the evidence supported. Every part below names the cell behind it, and everything the evidence ruled out is listed as deliberately missing. We call the result the harness. A review in October 2026 found several of these results smaller or narrower than first reported, and this page gives the corrected versions. Tested as a whole on public questions, the harness made answers less accurate than the plain pipeline it was meant to improve.",
  "name_note": "In early August the notebook also used the word harness for a package of measuring and checking tools. That package is a different thing. This page is about the rebuilt council, designed on 21 August 2026 and tested part by part in Cells 47 to 61.",
  "purpose_title": "What it is for, and what it is not for",
- "purpose": "The harness is not a way to get more correct answers. On well-specified questions, one editor model answering alone already scored about 98% (Cells 36 and 60), so there was no room for a council to add accuracy. If correctness on well-specified questions is what matters, a single model already delivers it.\n\nThe harness rests on three measured results and nothing else. Each is given below as corrected in October 2026.",
+ "purpose": "The harness is not a way to get more correct answers. On well-specified questions, one editor model answering alone already scored about 98% (Cells 36 and 60), so there was no room for a council to add accuracy. On harder public questions, where one answer is right about half the time, the harness scored about 10 points below the plain pipeline and was not shown to beat one answer (Cells 68 and 69).\n\nThe harness rests on three measured results and nothing else. Each is given below as corrected in October 2026.",
  "gains": [
   {
    "title": "AI judges prefer the combined answer",

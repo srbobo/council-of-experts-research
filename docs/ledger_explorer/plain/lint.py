@@ -181,18 +181,18 @@ def main(path):
             check_text("status.%s.claim" % sid, it.get("claim"))
             check_len("status.%s.detail" % sid, it.get("detail"), 40, 700)
             check_text("status.%s.detail" % sid, it.get("detail"))
-    elif name == "harness.json":
+    elif name in ("harness.json", "paper.json"):
         def walk(o, where):
             if isinstance(o, dict):
                 for k, v in o.items():
-                    if k not in ("cells", "kind", "source", "study"):
+                    if k not in ("cells", "kind", "source", "study", "pdf", "tex", "table", "terms"):  # terms explains the paper's own words
                         walk(v, where + "." + k)
             elif isinstance(o, list):
                 for i, v in enumerate(o):
                     walk(v, "%s[%d]" % (where, i))
             elif isinstance(o, str):
                 check_text(where, o)
-        walk(doc, "harness")
+        walk(doc, name[:-5])
     elif name == "glossary.json":
         for i, t in enumerate(doc.get("terms", [])):
             check_text("glossary[%s].definition" % t.get("term", i), t.get("definition"))

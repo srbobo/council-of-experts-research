@@ -849,7 +849,7 @@
    ]
   },
   "S1-30": {
-   "claim": "With industry models as specialists, the rebuilt system is no more and no less accurate than with the editor model in every role, within about 6 points, and it stays below the plain pipeline.",
+   "claim": "With industry models as specialists, the rebuilt system is not shown to be more or less accurate than with the editor model in every role, and it stays below the plain pipeline.",
    "detail": "In Cell 69, Med42, Saul and Qwen-Open-Finance-R played the healthcare, legal and finance specialists, and gpt-oss-20B planned the work and gave the final answer. On Cell 68's 136 public questions, three runs each, the rebuilt system was right in 46.3% of runs with industry specialists and 45.6% with gpt-oss in every role. That is 0.7 points higher, plausibly 5 lower to 7 higher, so the test cannot tell them apart or call them equal. With either kind of specialist the rebuilt system was about 10 points below the plain pipeline (56.6%). The swap also changes model size and format, and the result holds only for multiple-choice questions the editor model gets right about half the time.",
    "cells": [
     "68",

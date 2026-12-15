@@ -4,7 +4,7 @@
 # paper.tex and silently ignored its argument, so a caller could "check"
 # an edit to a different paper and get a clean verdict on an unrelated file
 # (2026-08-05 audit). It now fails loudly if the target does not exist.
-cd "/Users/sambobo/Documents/Claude Projects/CoE/docs"
+cd "$(dirname "$0")" || exit 1
 TEX="${1:-paper_combined.tex}"
 [ -f "$TEX" ] || { echo "*** FAIL: no such file $TEX ***"; exit 1; }
 PDF="${TEX%.tex}.pdf"

@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paper-Hardening Cell Ledger</title>
+<title>Council of Experts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -332,6 +332,14 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
 .hlist .w{font-weight:600;font-size:14.5px;line-height:1.45}
 .hlist .y{font-size:14.5px;color:var(--ink-2);line-height:1.5}
 .hlist .cellrefs{margin:0;padding:0;justify-content:flex-end}
+.paper-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ptable-scroll{overflow-x:auto;margin-top:16px;max-width:760px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.ptable{width:100%;border-collapse:collapse;font-size:14.5px}
+.ptable th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:left;padding:10px 14px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.ptable td{padding:11px 14px;border-bottom:1px solid var(--line)}
+.ptable tr:last-child td{border-bottom:0}
+.ptable .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ptable td:last-child{white-space:nowrap}
 .okline{margin-top:12px;font-size:14.5px;color:var(--ink-2);max-width:74ch;border-left:3px solid var(--accent);padding-left:12px}
 .rail .hsteplink a{text-decoration:none;color:var(--ink)}
 .rail .hsteplink a:hover{color:var(--accent)}
@@ -341,8 +349,8 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
 .hfig .scroll{overflow-x:auto}
 .hfig svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink);font-family:var(--sans)}
 .hfig figcaption{font-size:14px;color:var(--ink-2);line-height:1.55;margin-top:12px;max-width:90ch}
-.hfig .key{display:inline-flex;align-items:center;gap:6px;margin-right:14px;white-space:nowrap}
-.hfig .key i{display:inline-block;width:22px;height:0;border-top:2px solid currentColor}
+.hfig .key{display:inline-flex;align-items:center;gap:6px;margin-right:14px}
+.hfig .key i{display:inline-block;flex:none;width:22px;height:0;border-top:2px solid currentColor}
 .footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3);display:flex;flex-direction:column;gap:4px;max-width:90ch}
 
 @media (max-width:980px){
@@ -490,6 +498,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
     if (h.startsWith('entry/')) { const sid = studyOfEntry[decodeURIComponent(h.slice(6))]; return sid ? { view: 'study', id: sid, wantsData } : { view: 'index' }; }
     if (h === 'claims' || h.startsWith('claims/')) return { view: 'claims', id: h.split('/')[1] };
     if (h === 'glossary' || h.startsWith('glossary/')) return { view: 'glossary', id: h.split('/')[1] };
+    if (h === 'paper') return { view: 'paper' };
     if (h === 'harness' || h.startsWith('harness/')) return { view: 'harness', id: h.split('/')[1] };
     return { view: 'index' };
   }
@@ -497,9 +506,10 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
 
   function topbar(active){
     return `<header class="topbar">
-      <a class="brand" href="#"><span class="name">Paper-Hardening Cell Ledger</span><span class="sub">Council of Experts research notebook, in plain language</span></a>
+      <a class="brand" href="#"><span class="name">Council of Experts</span><span class="sub">The research notebook, in plain language</span></a>
       <nav class="nav" aria-label="Sections">
         <a href="#" ${active === 'index' ? 'aria-current="page"' : ''}>All cells</a>
+        <a href="#paper" ${active === 'paper' ? 'aria-current="page"' : ''}>The paper</a>
         <a href="#harness" ${active === 'harness' ? 'aria-current="page"' : ''}>The harness</a>
         <a href="#claims" ${active === 'claims' ? 'aria-current="page"' : ''}>What we claim today</a>
         <a href="#glossary" ${active === 'glossary' ? 'aria-current="page"' : ''}>Glossary</a>
@@ -543,11 +553,11 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
           <div class="eyebrow">The lab notebook, in plain words</div>
           <h1>Every experiment we ran, what we expected, and what actually happened</h1>
           <div class="intro">
-            <p>The Council of Experts project tested a popular idea: ask several specialist AI models a question, then have one more model combine their answers into a single report. We built a small version on one machine and put it through ${total} experiments between July and December 2026.</p>
-            <p>The paper now asks one question: do fine-tuned industry models in the specialist roles (Med42 for healthcare, Saul for law, Qwen-Open-Finance-R for finance) answer better than the editor model told to play each specialist? On 136 public multiple-choice questions, the latest experiments could not tell the two apart, in the <a href="#cell/70">plain pipeline</a> or in the <a href="#cell/69">rebuilt system</a>.</p>
+            <p>The Council of Experts project tested a popular idea: ask several specialist AI models a question, then have one more model combine their answers into a single report. We built a small version on one machine and planned ${total} experiments on it between July and December 2026, of which ${concluded} ran far enough to report.</p>
+            <p>The paper now asks one question: do fine-tuned industry models in the specialist roles (Med42 for healthcare, Saul for law, Qwen-Open-Finance-R for finance) answer better than the editor model told to play each specialist? On 136 public multiple-choice questions, the latest experiments could not tell the two apart, in the <a href="#cell/70">plain pipeline</a> or in the <a href="#cell/69">rebuilt system</a>. The <a href="#paper">paper page</a> gives the findings and what we recommend.</p>
             <p>Each experiment is a numbered cell. Before running it, we wrote down what we expected and what result would prove us wrong. Afterwards we wrote down what happened, mistakes and changes of plan included. Open any row to read it, see the original notebook entries, and browse the saved model inputs and outputs.</p>
           </div>
-          <div class="links"><a class="nav-btn" href="#harness">The harness we built</a><a class="nav-btn" href="#claims">What we claim today</a><a class="nav-btn" href="#glossary">Words we use</a><a class="nav-btn" href="#studies">Audits and side studies</a></div>
+          <div class="links"><a class="nav-btn" href="#paper">What the paper found</a><a class="nav-btn" href="#harness">The harness we built</a><a class="nav-btn" href="#claims">What we claim today</a><a class="nav-btn" href="#glossary">Words we use</a><a class="nav-btn" href="#studies">Audits and side studies</a></div>
         </div>
         <div class="panel">
           <div class="stats">
@@ -832,7 +842,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
     else window.scrollTo(0, 0);
   }
 
-  // ---------------- harness diagram (redrawn from the harness paper's architecture figure)
+  // ---------------- harness diagram (redrawn from the architecture figure of the superseded harness paper, archive/papers/)
   function harnessSvg(){
     const INK = 'var(--ink-2)', ACC = 'var(--accent)', AMB = 'var(--amber)', MUT = 'var(--ink-3)';
     const box = (x, y, w, h, title, lines, kind) => {
@@ -880,6 +890,39 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
     </svg>`;
   }
 
+  // ---------------- paper page
+  function renderPaper(){
+    const P = DATA.paper || {};
+    if (!P.findings) { app.innerHTML = topbar('paper') + '<p class="notice">The paper page has not been built yet.</p>'; return; }
+    const list = items => `<ul class="hlist">${items.map(o => `<li><span class="w">${inline(o.what)}</span><span class="y">${inline(o.why)}</span>${refs(o.cells)}</li>`).join('')}</ul>`;
+    const ref = id => `<a href="#cell/${encodeURIComponent(id)}">Cell ${esc(id)}</a>`;
+    app.innerHTML = topbar('paper') + `
+      <section class="page-head">
+        <div class="eyebrow">${esc(P.eyebrow)}, ${esc((P.draft || 'draft').replace(/^D/, 'd'))}</div>
+        <h1>${esc(P.title)}</h1>
+        <p class="standfirst">${inline(P.standfirst)}</p>
+        <div class="paper-links"><a class="nav-btn" href="${esc(P.pdf)}" rel="noopener">Read the paper (PDF)</a><a class="nav-btn" href="${esc(P.tex)}" rel="noopener">LaTeX source</a></div>
+        <p class="notice" style="background:var(--surface-2);color:var(--ink-2)">${inline(P.terms)}</p>
+      </section>
+      <section class="hsec" style="margin-top:32px">
+        <h2>${esc(P.setup_title)}</h2>
+        <div class="prose" style="margin-top:10px">${paras(P.setup)}</div>
+      </section>
+      <section class="hsec">
+        <h2>${esc(P.table_title)}</h2>
+        <div class="ptable-scroll"><table class="ptable">
+          <thead><tr><th>Setup</th><th>Right</th><th>Cost</th><th>Source</th></tr></thead>
+          <tbody>${P.table.map(([name, right, cost, cell]) => `<tr><td>${esc(name)}</td><td class="num">${esc(right)}</td><td class="num">${esc(cost)}</td><td>${ref(cell)}</td></tr>`).join('')}</tbody>
+        </table></div>
+        <p class="lead" style="font-size:14px">${inline(P.table_note)}</p>
+      </section>
+      <section class="hsec"><h2>${esc(P.findings_title)}</h2>${list(P.findings)}</section>
+      <section class="hsec"><h2>${esc(P.advice_title)}</h2>${list(P.advice)}</section>
+      <section class="hsec"><h2>${esc(P.limits_title)}</h2><div class="prose" style="margin-top:10px">${paras(P.limits)}</div></section>
+      <section class="hsec"><h2>${esc(P.check_title)}</h2><div class="prose" style="margin-top:10px">${paras(P.check)}</div></section>` + footer();
+    window.scrollTo(0, 0);
+  }
+
   // ---------------- harness page
   function refs(ids){ const ok = (ids || []).filter(x => cellsById[x]); return ok.length ? `<div class="cellrefs">${ok.map(x => `<a href="#cell/${encodeURIComponent(x)}" title="${esc(plainOf(cellsById[x]).title)}">Cell ${esc(x)}</a>`).join('')}</div>` : ''; }
   function renderHarness(focus){
@@ -904,7 +947,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
         <p class="lead">${inline(H.flow_intro)}</p>
         <figure class="hfig">
           <div class="scroll">${harnessSvg()}</div>
-          <figcaption>The assembled harness on one question, redrawn from the architecture figure in the harness paper. Each label gives the measured value and the cell behind it.
+          <figcaption>The assembled harness on one question, redrawn from an earlier paper draft. Each label gives the measured value and the cell behind it.
             <br><span class="key" style="color:var(--ink-2)"><i></i>main path</span><span class="key" style="color:var(--accent)"><i style="border-top-style:dashed"></i>caveats travel around the editor, which never sees them</span><span class="key" style="color:var(--amber)"><i></i>follow-up loop, limited by how often a disagreement is named</span><span class="key" style="color:var(--ink-3)"><i style="border-top-style:dashed"></i>checks outside the main path</span></figcaption>
         </figure>
         <ol class="flow" aria-label="Steps in order">${steps.map((s, i) => `<li><a href="#harness/step-${i + 1}"><span class="n">${i + 1}</span>${esc(s.short)}</a></li>`).join('')}</ol>
@@ -963,6 +1006,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
     else if (r.view === 'claims') renderClaims(r.id);
     else if (r.view === 'glossary') renderGlossary(r.id);
     else if (r.view === 'harness') renderHarness(r.id);
+    else if (r.view === 'paper') renderPaper();
     else { renderIndex(); if (location.hash === '#studies') { const el = app.querySelector('#studies'); if (el) el.scrollIntoView(); } }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
