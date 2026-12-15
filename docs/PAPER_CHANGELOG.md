@@ -2,6 +2,150 @@
 
 History of `docs/paper_combined.tex`. The paper itself keeps the corrections to draft v0.2 (Appendix A) and a short list of changed statements (Appendix B); the full lists are here.
 
+## Draft v0.16 (15 December 2026)
+
+At the author's request: v0.15.11 becomes v0.16, closing the v0.15.x round (the 14 December audit's 26 items, then the author's revisions of the Limitations, Discussion, Conclusion and Appendix A). The text is unchanged from v0.15.11; only the title block changes. 13 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Title block**: "Draft v0.16, December 2026. Supersedes v0.15.11."
+
+## Draft v0.15.11 (15 December 2026)
+
+At the author's request (Appendix A "should not take 2 pages ... simplify the appendix information to only what is critical for the reader to reference for additional context to the arguments made in the main paper"). Appendix A is cut to what the main text cites: the figures behind each row of Table 2, the harness parts that Section 4.1 says work on arranged inputs, the listing-order result Section 6.4 uses, and the harness-on-its-own-target test Section 6.4 summarizes. No result changed. About 940 words (was about 2,000 of prose plus Table 6); the paper is 13 pages (was 15), 0 LaTeX errors, 0 unresolved references. All six subsections and their labels are kept, so every cross-reference still resolves.
+
+- **Opening**: what the tests stand behind; inputs written for the test, role-prompted or scripted seats, exact-match scoring; run-level counts in the repository.
+- **A.1** keeps the checkable-figure test: design in two sentences; 52 right and 62 wrong with one right and one wrong seat; 42 of 61 against 10 of 61 by listing position; 170 of the 226 runs that followed either seat (74.5% [66.4%, 82.6%]); both figures in 41 of 244; "Analyst A" confound; phi4 and qwen3-vl. **Removed**: Table 6 (counts for all five layouts and three aggregators); the first, advisory-scenario conflict test (36 of 40; 18 and 20 of 40; 5 of 40 mentioned both); temperature, allowance and retry details; the reasons given when a conflict was acknowledged; the 18.6% interval.
+- **A.2** two sentences: 0 of 122 against 112 of 122, registered, p = 0.0001; follows the question's figure, not error-catching. Removed: the template-averaged difference and the note that the layout made 112 of 122 close to guaranteed.
+- **A.3** two sentences: about two thirds, never the other phrase, same length; measures compliance, not caution. Removed: the prompt wording, intervals, run counts and lengths.
+- **A.4** three sentences: why no survival figure (κ 0.19 to 0.41); 44 to 59% of content words from the seats. Removed: the description of advisory caveats and the closing design advice.
+- **A.5** fact in all 21 replies, 4 with invented authority; 10% and 15% in a second experiment, every case on one legal item (15 of 20); the same two invented decisions recurred. Removed: the 36 runs and 21 named disagreements; the closing sentence.
+- **A.6** one short paragraph per part. Screen: the two failing models had the most short contributions; a model that passed failed later; the industry models passed before the benchmark (removed: two prompts and six answers, p = 1/45, shortest answers). Two seats per quantity: 40 of 40; 63% of 42 (removed: 85 to 95% of private values passed on; missing against stated). List: 391 of 396 (removed: 46 of 54 follow-ups on advisory runs). Filter: 141 stored replies; none of 501 on the benchmark (the advisory flag stays in Section 4.1). Caveat list: 72.7% against 3.6%, 81.8% in prose, four other readers +0.515, nine caveats −0.118 (removed: design counts, temperature, p-values, how the loss split across readers, and the note that the planted sentence was a decisive fact while the harness's own lists hold hedges). Harness on its own target: 2 to 19 of 61; 31 to 24 (p = 0.055, failed the registered rule); list both 31, answer both 2; first-listed 35 of 43 (removed: 710 calls, shuffled roles, the +0.290 interval, where the follow-up went).
+- **Title block**: "Draft v0.15.11, December 2026. Supersedes v0.15.10."
+
+## Draft v0.15.10 (15 December 2026)
+
+At the author's request ("I personally like A and B. Rewrite the section 9 with those. For C, do not delve into specifics but allude back to the analogy of the CEO or president"). Section 9 is rewritten from options A ("The specialist has to earn its seat") and B ("Domain models are a cost decision") of the five offered, with C ("The aggregator decides") as a paragraph that returns to Section 3's executive analogy without the specific mechanisms. No result changed. 15 pages, 0 LaTeX errors, 0 unresolved references. About 500 words (v0.14.28: about 770).
+
+- **Opening** (A): a domain model is seated on the assumption that it knows its field better; here the three were not shown to do better than the aggregator told to play each field, in either form; a domain model has to earn its seat against the model it would replace, under the same prompts, on the council's questions.
+- **Cost** (B): what they offered was a cheaper council (shorter contributions, fewer tokens, less time in the harness); a small loss of accuracy is not ruled out; the choice of seat becomes a question of budget, with accuracy as the condition.
+- **The executive** (C): the aggregator often behaved like the executive Section 3's analogy warns against, one who settles the advisers' disagreements without hearing them out, or without saying so; what a council gains from its seats depends as much on the aggregator as on the seats.
+- **Recommendations**, six (were nine): compare every domain seat with the aggregator playing its field; compare the council with a vote of the same cost; treat a small domain model as a way to cut cost, keep it for what it measurably gives, accept it only if accuracy holds, check again on each swap; count tokens where they are spent; do not expect a small seat to bring its field's vocabulary; screen each model before each use.
+- **Open questions** paragraph unchanged.
+- Dropped recommendations and where their content still stands: keep conflicts visible and decide them outside the aggregator, vary seat order, do not route the follow-up by field (no longer stated; routing figures remain in Section 6.4); caveats as a short list, no caution instruction (Appendix A.6, Table 2); filter a re-asked seat's replies (Appendix A.6, Table 2); use the plain pipeline or a vote for multiple-choice recall (Section 6.3's results); store every intermediate text including the aggregator's reasoning (no longer stated; the paper no longer says the aggregator's reasoning was not stored).
+- **Title block**: "Draft v0.15.10, December 2026. Supersedes v0.15.9."
+
+## Draft v0.15.9 (15 December 2026)
+
+At the author's request: Section 8 (Limitations) drops five paragraphs: "A fixed seat order in the harness", "The swap changes more than fine-tuning", "Arranged inputs", "Vocabulary measure" and "Registration and the record". It keeps "A small test on single-field questions", "One benchmark", "The local files were not checked against published scores" and "No people, and no judges". Section 6.4's pointer to the removed seat-order paragraph ("The fixed order also limits the comparison of seats (Section 8).") is removed. No result changed.
+
+Where the removed points still stand:
+- Whole-model swap: Section 3 ("So the comparison tests these domain models against the aggregator model, not their fine-tuning").
+- Fixed seat order: Section 6.4 and the Figure 1 caption state the order.
+- Aggregator tests used role-prompted or scripted seats: Sections 3 and 4, Table 2 caption, Appendix A.
+- Aggregator's reasoning not stored: recommendation 9.
+- Registration history (July 2026; run records carry their registration commit since October 2026): Data and Code.
+
+No longer stated anywhere in the paper:
+- In the harness the legal and finance seats were never listed first, even on their own fields' questions; the pipeline shuffled the order.
+- The aggregator tests' items were written with a language model, and several outcomes were close to guaranteed by the design.
+- The benchmark's visible answer is a line and a letter, so whether field terms reached the answer cannot be measured.
+- The pipeline test was registered after the harness results were known.
+- Records before October 2026 cannot show the order of registration and data collection; early run records mislabelled the seats; the registrations are the author's own; no one outside the project has rerun the analysis.
+
+- **Title block**: "Draft v0.15.9, December 2026. Supersedes v0.15.8."
+
+## Draft v0.15.8 (15 December 2026)
+
+At the author's request ("Check the limitations section for redundancy", then "Yes, apply all"). No result changed. 15 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Vocabulary measure** becomes one sentence: "The benchmark's visible answer is a line and a letter, and the aggregator's reasoning output was not stored, so whether the seats' field terms reached the answer cannot be measured." Dropped as repeats: defined after the results (Section 6.2), lists written for advisory scenarios and the one stored role-prompted run per question (Table 5 caption), counts terms not knowledge (6.2). The one-line-answer point is restored: v0.14.25 cut it from 6.2 as "said elsewhere" and v0.14.26 said it stayed in this paragraph, but no version since v0.14 had it here.
+- **No people, and no judges** becomes two sentences: every reader is a model, no decision, label or preference from a person, caveat list's help to a person not measured; no figure uses labels or judgments from language models, and every result is scored against a public key, a computed answer, a planted value, a count, or a reader model's one-word decision. "Labels from language models ... enter no figure here" and "Evaluation of answers by LLM judges is outside the scope" were the same point.
+- **A small test on single-field questions**: the power sentence points to Section 5; "in the pipeline the interval leaves room for a loss of twelve" dropped (Section 6.1, recommendation 3).
+- **One aggregator, one benchmark** becomes **One benchmark**: "gpt-oss:20b plays the aggregator, the planning step and the list of disagreements throughout" dropped (Section 4.1); the one-aggregator scope moves to Section 7's "One council configuration", which now reads "... each held by one domain model (Med42, Saul and Qwen-Open-Finance-R), under one aggregator, gpt-oss:20b, in two forms ...".
+- **Arranged inputs**: "They used role-prompted or scripted seats" dropped (Sections 3 and 4, Table 2 caption, Appendix A); "None was repeated with the industry models." kept.
+- **Title block**: "Draft v0.15.8, December 2026. Supersedes v0.15.7."
+
+## Draft v0.15.7 (15 December 2026)
+
+At the author's request (the point "has been stated ad nauseam"): Section 7, "One machine, local open-weight models", drops "and the aggregator often set their drafts aside". The sentence is split: "The industry seats here were smaller than the aggregator they were compared with. Domain models as large as the aggregator or larger, or closed models offered through a paid service, might write drafts it weighs more, and would not need the 4-bit conversions used here." No result changed.
+
+- **Title block**: "Draft v0.15.7, December 2026. Supersedes v0.15.6."
+
+## Draft v0.15.6 (15 December 2026)
+
+At the author's request ("Remove the contents of section 7. Move the 'one council configuration' from the limitations into section 7. Add another paragraph that discusses the hardware configuration ... and how moving to close source models or higher parameter models could bolster the findings in the council's favor"). No result changed. 15 pages (was 16), 0 LaTeX errors, 0 unresolved references.
+
+- **Section 7 (Discussion)**: its four paragraphs are removed ("The answer to the paper's question", "What industry seats might still add", "The aggregator decides, at least inside the harness", "Sampling gives about the same gain as the council"). Most of their content is stated elsewhere. Points that were only there and are now gone: the pipeline, where the drafts have the most say, had the lowest estimate; two unmeasured benefits (a better-written report, fewer errors of fact within a field); across the aggregator tests, the aggregator rather than the seats settled what reached the answer; how much the seats matter depends on the council's form; the sampling result matches Self-MoA.
+- **Section 7** now holds **One council configuration** (moved unchanged from the Limitations) and a new paragraph, **One machine, local open-weight models**: every model ran on one MacBook Air (Apple M5, 32 GB) through Ollama, with 4-bit weights and no paid service; that limit chose 7 to 8B seats and a 20B aggregator (about 3.6B active) and set the pace (62.6 hours for the industry harness session); larger domain models or closed models through a paid service might write drafts the aggregator weighs more and would not need 4-bit conversions; none of this was tested, and it may not favour the council, because a larger aggregator would also play every seat in the control and aggregating samples of one strong model is a hard baseline (Self-MoA). The machine is given as the M5 the project records and the system report name; the request said "M7".
+- **Section 8 (Limitations)** now opens with "A small test on single-field questions".
+- **Title block**: "Draft v0.15.6, December 2026. Supersedes v0.15.5."
+
+## Draft v0.15.5 (15 December 2026)
+
+At the author's request ("Yes, add it"): the Conclusion's list of open questions adds the limit stated in the Limitations' "One council configuration": "other models in the same fields, other mixes of fields and councils of more than three seats", placed before "another aggregator". No result changed.
+
+- **Title block**: "Draft v0.15.5, December 2026. Supersedes v0.15.4."
+
+## Draft v0.15.4 (15 December 2026)
+
+At the author's request (the first Limitations paragraph "should focus on the fact that only one industry configuration was selected with one model for each, it was never expanded to other compositions of industries, under n number of seats on the council higher than 3, or even other models within those industries"). No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Section 8, first paragraph**, now **One council configuration**: one council of three seats (healthcare, law, finance), each held by one domain model, in two forms; not repeated with other models in those fields, with seats for other fields, or with more than three seats; another model, mix of fields or a larger council could give a different result, so the findings are for these three models in these three seats, not for industry councils in general.
+- The old paragraph's other disclosures are kept, each in its own place in the Limitations:
+  - detectable differences (about ten points in the pipeline, eight in the harness; room for a loss of twelve) and single-field questions: new paragraph **A small test on single-field questions**;
+  - the harness's fixed seat order: new paragraph **A fixed seat order in the harness** (Section 6.4's pointer to the Limitations still holds);
+  - the pipeline test registered after the harness results: moved to **Registration and the record**.
+- **Title block**: "Draft v0.15.4, December 2026. Supersedes v0.15.3."
+
+## Draft v0.15.3 (14 December 2026)
+
+At the author's request ("Go through 14–26"): the remaining items of `docs/PAPER_AUDIT_2026-12-14.md`. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+
+- **Item 14, Tables 3 and 4** give accuracies and readable-letter shares as percentages (51.2%, 97.5%, ...), as the text and Table 5 do; Table 3's caption says "guessing gives 10%".
+- **Item 15, finding 1** gives its differences in decimals, as the body and Figure 2 do: −0.054 [−0.125, +0.017] and +0.007 [−0.052, +0.067] (were −5.4 percentage points [−12.5, +1.7] and +0.7 [−5.2, +6.7]).
+- **Item 16, Appendix A** gives each share and its interval in one unit: 74.5% [66.4%, 82.6%], 18.6% [8.7%, 28.5%], 63.3% [50.6%, 75.8%].
+- **Item 17, Section 3**: the aggregator alone on the in-house sets, 97.7% and 98.3% (was 0.977 and 0.983).
+- **Item 18, finding 4** in three sentences: "With either kind of seat, the harness scored about ten points below the plain pipeline with role-prompted seats. It was not shown to differ from one answer. Asking the aggregator four times, as a vote or as that pipeline, gained about seven points over one answer." "where the larger savings were measured" dropped.
+- **Item 19, Section 4.1**: the five harness parts are a numbered list (screen, planning step, list of disagreements, reply filter, caveat list), one or two short sentences each, instead of one sentence.
+- **Item 20, Section 6.4 "Routing and order"**: the router sentence is split: the rule (healthcare first when the line names several); how often the line named several (96%, 386 of 404); how often the aggregator named healthcare first (66%, 268 of 404).
+- **Item 21, jargon**: "the registered primary" becomes "the main registered comparison" (6.1, twice; Figure 2 caption "main registered comparisons"; "the main comparison uses the earlier runs"; Registration "its main comparison"); "drifted" becomes "changed between sessions" and "The drift check does not change this" becomes "The repeat run does not change this" (twice); "answer reader" becomes "reading of replies"; "the live-chain figure test" becomes "the test of the harness on its own target" (its Appendix A.6 title); "parseable" becomes "readable"; "item-level drop" becomes "difference averaged over items"; "by template" becomes "averaged over templates" (three places).
+- **Item 22, readable letters**: "and gave a readable answer more often" dropped from finding 3 (true in the harness, reversed in the pipeline: 97.5% against 98.8%). Table 5's verdict for the row is "higher" (was "better"); the caption already calls the cost rows descriptive.
+- **Item 23, Section 6.4 errors**: "32% ... against 50 to 55%" becomes "About a third of its wrong letters (31% and 34% for the two harnesses) ... against about half (49 to 56%)".
+- **Item 24, Limitations**: the run-record note now says what it means for the paper: "Run records of several early tests named the industry models as seats that gpt-oss:20b in fact played; the figures here read the model from each reply, not from the label." (`RUNBOOK_PAPER_HARDENING.md`, seat label correction of 2026-12-02; `bench/analysis/open_vocabulary/measure.py` reads `raw_response.model`.)
+- **Item 25, Section 6.2**: "with no model called" dropped (Data and Code says no analysis script calls a model).
+- **Item 26, Appendix B Settings**: the industry seats are named once; then "Industry harness session: 543 runs in 62.6 hours; ... 59 of 407 industry runs (57 at the allowance)" and "Industry pipeline session: ... 2 of 408 runs".
+- **Title block**: "Draft v0.15.3, December 2026. Supersedes v0.15.2."
+
+## Draft v0.15.2 (14 December 2026)
+
+At the author's request ("Yes, go through 6–13"): the structure items of `docs/PAPER_AUDIT_2026-12-14.md`. No result changed; no figure added.
+
+- **Item 6, Section 6.1 pipeline.** One paragraph becomes three, as in the harness half: the registered comparison and the by-field note; "The drift check does not change this." with the fresh run (57.4%, +0.007) and the unregistered −0.061; and a new "What this means": with gpt-oss:20b in every seat the pipeline gained over one answer (Section 6.3), but with the domain models it was not shown to gain at all (+0.017 [−0.044, +0.078] against one answer), and the next paragraphs show one reason. The industry pipeline against the industry harness (+0.049) is removed from 6.1; it stays in 6.3 as the harness's cost for industry seats (−0.049). The +0.017 stays in 6.1, where it now carries the meaning, rather than moving to 6.3 as the audit suggested. Section 6.3 gets a label (`sec:simpler`) for the cross-reference.
+- **Item 7, Section 6.4 opening.** Split under two run-in headings: **Two explanations set aside** (unreadable replies; the token allowance) and **A different kind of error** (opens with the finding, then the 32% against 50 to 55%, then "This suggests that the harness changes the problem the aggregator answers"). The point is now made once.
+- **Item 8, "The task".** Ends with "What this means: given whole answers, the aggregator mostly follows their majority; the harness, by dividing the question, leaves it no majority to follow, which may be part of what it loses."
+- **Item 9, Conclusion.** The opening paragraph, which repeated the Discussion's intervals, vocabulary and "a fifth of runs", becomes: the question; "they did no detectably better, in a plain pipeline or inside a harness, but they cost fewer tokens"; and the lead-in to the recommendations.
+- **Item 10, Recommendations 3 and 4** merged: "Choose industry seats for cost, not accuracy, and check accuracy first." (60% of the tokens and 73% of the time in the harness, 78% and the same time in the pipeline; a loss of up to twelve not ruled out, so validate on the target questions first). "Set the industry drafts aside in about a fifth of runs" dropped from it. Nine recommendations (was ten).
+- **Item 11, "a word count made after the results".** Dropped from the Discussion's first paragraph ("They cost fewer tokens and brought less field vocabulary.") and from the Conclusion (with item 9). Section 6.2's "What this means" ends "The measure supports the accuracy result rather than standing as a finding of its own." It stays in 6.2 ("The check was defined after the results were known"), Discussion paragraph "What industry seats might still add", and the Limitations.
+- **Item 12, Holm.** "after Holm adjustment across that experiment's three predictions" becomes "after Holm adjustment" in 6.1 and 6.3; the Statistics paragraph says which family. The second part of item 12 (the whole-model caveat in the Discussion) is left for the author.
+- **Item 13, Discussion order.** The paragraphs now follow the introduction's three risks: "What industry seats might still add" (opens "The introduction named three things that could keep the council from helping. The first was that the seats would not know more than the aggregator. On these measures they did not"), "The aggregator decides, at least inside the harness" ("The second risk was that the aggregator would not use what the seats gave it."), and "Sampling gives about the same gain as the council" ("The third risk was that the gain of several calls would come from sampling, not from the specialists.").
+- **Title block**: "Draft v0.15.2, December 2026. Supersedes v0.15.1."
+
+## Draft v0.15.1 (14 December 2026)
+
+At the author's request ("Yes, apply 1–5"): the five fix-first items of `docs/PAPER_AUDIT_2026-12-14.md`. No result changed.
+
+- **Item 1, the harness's cost.** "The harness cost accuracy with either kind of seat" was shown only for role-prompted seats; against its own pipeline the industry harness was −0.049 [−0.107, +0.009], not shown. Finding 4's heading becomes "With either kind of seat, the harness scored below the role-prompted pipeline."; Contributions say "with either kind of seat, it scored below the plain pipeline with role-prompted seats"; Section 6.3 opens "With either kind of seat, the harness scored below the plain pipeline with role-prompted seats." and its "What this means" says "does worse than the plain pipeline with role-prompted seats". Recommendation 9 is unchanged (same-seat comparison, −0.110).
+- **Item 2, untested cause.** Discussion, "The aggregator decides": "it fails at the last step ... because that step hands the result back to the same aggregator. A design ... should therefore decide it outside the aggregator." becomes "a conflict is lost at the last step, where the same aggregator turns its list of disagreements into the answer. A design that needs a conflict resolved could decide it outside the aggregator; that was not tested here." Recommendation 6 ends "show the list to the reader, or decide the conflict outside the aggregator (neither was tested here)."
+- **Item 3, count.** Appendix A.6, part 4: "none of its 543 stored replies matched" becomes "none of its 501 follow-up replies matched" (543 was the number of runs; 42 runs sent no follow-up; 404 industry and 97 role-prompted replies).
+- **Item 4, sampling.** Section 6.3: "the gain comes mostly from asking the model several times, not from the council's form" becomes "asking the model several times gains about as much". Discussion heading "Sampling gives most of the gain" becomes "Sampling gives about the same gain as the council".
+- **Item 5, fixed seat order.** The sentence that the legal and finance seats were never listed first in the harness moves from Section 6.4 ("Routing and order") to the Limitations, which now also say the pipeline shuffled the order (`train/run_cell68_equalcost.py`, `pipeline()`); the Limitations paragraph is retitled "Two council forms, a fixed seat order, single-field questions". Section 6.4 keeps a pointer.
+- **Title block**: "Draft v0.15.1, December 2026. Supersedes v0.15."
+
+## Draft v0.15 (14 December 2026)
+
+At the author's request: v0.14.28 becomes v0.15, closing the v0.14.x revision round (v0.14.2 to v0.14.28, author's critique of 13 and 14 December 2026). The text is unchanged from v0.14.28; only the title block changes. An audit of v0.15 against the author's critique notes is in `docs/PAPER_AUDIT_2026-12-14.md`.
+
+- **Title block**: "Draft v0.15, December 2026. Supersedes v0.14.28."
+
 ## Draft v0.14.28 (14 December 2026)
 
 At the author's request ("Have section 6.3 follow the same formatting patterns as other paragraphs"): Section 6.3 is rewritten in the paper's results pattern. Each paragraph has a run-in heading like Section 6.1's (**The harness against the pipeline**, **Whether the cost depends on the seats**, **Sampling against the council**), opens with its finding in one plain sentence, gives the figures, and ends with "What this means". Accuracies are given as percentages (46.3%, 45.6%, 56.6%, 49.6%); differences and intervals stay decimals. Same figures and verdicts; no result changed. 0 LaTeX errors, 0 unresolved references.
