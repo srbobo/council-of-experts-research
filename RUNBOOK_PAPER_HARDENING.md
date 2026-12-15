@@ -149,7 +149,7 @@ is now the priority open question, ahead of cells 3-5.
   shaping disposition — distinct from the pretraining corpus, which
   shapes knowledge.
 - **CDS / ALR / seat density**: seat density = behavior occurrences per 1,000 chars in one seat's turn; CDS = density × √(fraction of the five behaviors exhibited per case); ALR = council density / matched single-shot density.
-  Originally defined in archive/dpo_2026-07/RUNBOOK_DPO_PROMPT_TRANSFER.md and archive/sites/site/results.html ("Aggregate Disposition Scores"); regexes in archive/design_2026-08/build_ledger.py.
+  Originally defined in archive/dpo_2026-07/RUNBOOK_DPO_PROMPT_TRANSFER.md and archive/sites/site/results.html ("Aggregate Disposition Scores"; removed 2026-12-15, in git history at commit 049ca79); regexes in archive/design_2026-08/build_ledger.py.
 
 ## P8 VERDICT — entanglement hypothesis FALSIFIED (2026-07-12, 102 runs)
 

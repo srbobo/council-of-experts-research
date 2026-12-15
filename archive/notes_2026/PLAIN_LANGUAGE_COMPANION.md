@@ -1,3 +1,5 @@
+> **Archived on 15 December 2026.** This companion describes the two September papers and results up to Cell 68, and parts of it are out of date. For the current findings, read the [paper](../../docs/paper_combined.pdf) or the [website](https://councilofexperts.netlify.app/#paper).
+
 # The Council That Mostly Didn't Work
 
 ## A plain-language companion to the two papers
