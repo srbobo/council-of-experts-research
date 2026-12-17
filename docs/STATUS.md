@@ -160,7 +160,7 @@ and its status.
 
 | artifact | status |
 |---|---|
-| `docs/paper_combined.tex` | **draft v0.17.1 (15 December 2026)**: compares three domain models under one aggregator with the aggregator role-prompted for each field, in a plain pipeline and in a harness (Cells 68 to 70). No registered result has changed since Cell 70. Every earlier draft and what changed in it is in `docs/PAPER_CHANGELOG.md` |
+| `docs/paper_combined.tex` | **v1 (17 December 2026)**: compares three domain models under one aggregator with the aggregator role-prompted for each field, in a plain pipeline and in a harness (Cells 68 to 70). No registered result has changed since Cell 70. Every earlier draft and what changed in it is in `docs/PAPER_CHANGELOG.md` |
 | `archive/notes_2026/PLAIN_LANGUAGE_COMPANION.md` | archived 2026-12-15; plain-language walk-through of the September papers, up to Cell 68. The website's paper page replaces it |
 | `docs/HARNESS_SEAT_ARCHITECTURE.md` | active; runtime architecture, and the source text for the ledger site's harness page |
 | `site_v3/` | **the public site** (Council of Experts; called the Paper-Hardening Cell Ledger until 2026-12-15), built by `docs/ledger_explorer/build.py` from the runbook and this file. Netlify builds stay paused between deliberate deploys |

@@ -12,7 +12,7 @@
 
 | File | What it is |
 |---|---|
-| [PAPER_CHANGELOG.md](PAPER_CHANGELOG.md) | What changed in each draft |
+| [PAPER_CHANGELOG.md](PAPER_CHANGELOG.md) | What changed in each version |
 | [REGISTRATION_COMMITS.json](REGISTRATION_COMMITS.json) | The commit that registered each experiment from Cell 62 on |
 | [EXTERNAL_DATA.md](EXTERNAL_DATA.md) | The public datasets used, with download commands and checksums |
 | [models/](models/) | The local models: their [inventory](models/MODEL_INVENTORY.md), settings and checksums |
