@@ -333,13 +333,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
 .hlist .y{font-size:14.5px;color:var(--ink-2);line-height:1.5}
 .hlist .cellrefs{margin:0;padding:0;justify-content:flex-end}
 .paper-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.ptable-scroll{overflow-x:auto;margin-top:16px;max-width:760px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-.ptable{width:100%;border-collapse:collapse;font-size:14.5px}
-.ptable th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600;text-align:left;padding:10px 14px;background:var(--surface-2);border-bottom:1px solid var(--line)}
-.ptable td{padding:11px 14px;border-bottom:1px solid var(--line)}
-.ptable tr:last-child td{border-bottom:0}
-.ptable .num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.ptable td:last-child{white-space:nowrap}
+.paper-pdf{display:block;width:100%;height:88vh;min-height:520px;margin-top:24px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .okline{margin-top:12px;font-size:14.5px;color:var(--ink-2);max-width:74ch;border-left:3px solid var(--accent);padding-left:12px}
 .rail .hsteplink a{text-decoration:none;color:var(--ink)}
 .rail .hsteplink a:hover{color:var(--accent)}
@@ -554,10 +548,10 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
           <h1>Every experiment we ran, what we expected, and what actually happened</h1>
           <div class="intro">
             <p>The Council of Experts project tested a popular idea: ask several specialist AI models a question, then have one more model combine their answers into a single report. We built a small version on one machine and planned ${total} experiments on it between July and December 2026, of which ${concluded} ran far enough to report.</p>
-            <p>The paper now asks one question: do fine-tuned industry models in the specialist roles (Med42 for healthcare, Saul for law, Qwen-Open-Finance-R for finance) answer better than the editor model told to play each specialist? On 136 public multiple-choice questions, the latest experiments could not tell the two apart, in the <a href="#cell/70">plain pipeline</a> or in the <a href="#cell/69">rebuilt system</a>. The <a href="#paper">paper page</a> gives the findings and what we recommend.</p>
+            <p>The paper now asks one question: do fine-tuned industry models in the specialist roles (Med42 for healthcare, Saul for law, Qwen-Open-Finance-R for finance) answer better than the editor model told to play each specialist? On 136 public multiple-choice questions, the latest experiments could not tell the two apart, in the <a href="#cell/70">plain pipeline</a> or in the <a href="#cell/69">rebuilt system</a>. The <a href="#paper">paper</a> gives the findings and what we recommend.</p>
             <p>Each experiment is a numbered cell. Before running it, we wrote down what we expected and what result would prove us wrong. Afterwards we wrote down what happened, mistakes and changes of plan included. Open any row to read it, see the original notebook entries, and browse the saved model inputs and outputs.</p>
           </div>
-          <div class="links"><a class="nav-btn" href="#paper">What the paper found</a><a class="nav-btn" href="#harness">The harness we built</a><a class="nav-btn" href="#claims">What we claim today</a><a class="nav-btn" href="#glossary">Words we use</a><a class="nav-btn" href="#studies">Audits and side studies</a></div>
+          <div class="links"><a class="nav-btn" href="#paper">Read the paper</a><a class="nav-btn" href="#harness">The harness we built</a><a class="nav-btn" href="#claims">What we claim today</a><a class="nav-btn" href="#glossary">Words we use</a><a class="nav-btn" href="#studies">Audits and side studies</a></div>
         </div>
         <div class="panel">
           <div class="stats">
@@ -893,33 +887,20 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
   // ---------------- paper page
   function renderPaper(){
     const P = DATA.paper || {};
-    if (!P.findings) { app.innerHTML = topbar('paper') + '<p class="notice">The paper page has not been built yet.</p>'; return; }
-    const list = items => `<ul class="hlist">${items.map(o => `<li><span class="w">${inline(o.what)}</span><span class="y">${inline(o.why)}</span>${refs(o.cells)}</li>`).join('')}</ul>`;
-    const ref = id => `<a href="#cell/${encodeURIComponent(id)}">Cell ${esc(id)}</a>`;
+    if (!P.pdf) { app.innerHTML = topbar('paper') + '<p class="notice">The paper page has not been built yet.</p>'; return; }
+    const file = 'council-of-experts-paper-' + P.version;
+    // phones and tablets have no usable PDF viewer inside a page, so they get a link instead
+    const inPage = navigator.pdfViewerEnabled !== false && !matchMedia('(hover: none) and (pointer: coarse)').matches;
     app.innerHTML = topbar('paper') + `
       <section class="page-head">
-        <div class="eyebrow">${esc(P.eyebrow)}, ${esc((P.draft || 'draft').replace(/^D/, 'd'))}</div>
+        <div class="eyebrow">${esc(P.eyebrow)}, ${esc(P.version)}, ${esc(P.date)}</div>
         <h1>${esc(P.title)}</h1>
         <p class="standfirst">${inline(P.standfirst)}</p>
-        <div class="paper-links"><a class="nav-btn" href="${esc(P.pdf)}" rel="noopener">Read the paper (PDF)</a><a class="nav-btn" href="${esc(P.tex)}" rel="noopener">LaTeX source</a></div>
-        <p class="notice" style="background:var(--surface-2);color:var(--ink-2)">${inline(P.terms)}</p>
+        <div class="paper-links"><a class="nav-btn" href="${esc(P.pdf)}" download="${esc(file)}.pdf">Download PDF</a><a class="nav-btn" href="${esc(P.tex)}" download="${esc(file)}.tex">LaTeX source</a></div>
       </section>
-      <section class="hsec" style="margin-top:32px">
-        <h2>${esc(P.setup_title)}</h2>
-        <div class="prose" style="margin-top:10px">${paras(P.setup)}</div>
-      </section>
-      <section class="hsec">
-        <h2>${esc(P.table_title)}</h2>
-        <div class="ptable-scroll"><table class="ptable">
-          <thead><tr><th>Setup</th><th>Right</th><th>Cost</th><th>Source</th></tr></thead>
-          <tbody>${P.table.map(([name, right, cost, cell]) => `<tr><td>${esc(name)}</td><td class="num">${esc(right)}</td><td class="num">${esc(cost)}</td><td>${ref(cell)}</td></tr>`).join('')}</tbody>
-        </table></div>
-        <p class="lead" style="font-size:14px">${inline(P.table_note)}</p>
-      </section>
-      <section class="hsec"><h2>${esc(P.findings_title)}</h2>${list(P.findings)}</section>
-      <section class="hsec"><h2>${esc(P.advice_title)}</h2>${list(P.advice)}</section>
-      <section class="hsec"><h2>${esc(P.limits_title)}</h2><div class="prose" style="margin-top:10px">${paras(P.limits)}</div></section>
-      <section class="hsec"><h2>${esc(P.check_title)}</h2><div class="prose" style="margin-top:10px">${paras(P.check)}</div></section>` + footer();
+      ${inPage
+        ? `<iframe class="paper-pdf" src="${esc(P.pdf)}#navpanes=0&view=FitH" title="The paper (PDF)"></iframe>`
+        : `<p class="notice">This browser cannot show the PDF inside the page. <a href="${esc(P.pdf)}">Open the paper</a>.</p>`}` + footer();
     window.scrollTo(0, 0);
   }
 

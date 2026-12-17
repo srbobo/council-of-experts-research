@@ -9,7 +9,7 @@ plans written down before the experiments ran, and the paper that came out of it
 Everything runs on one laptop (Apple M5, 32 GB) with open-weight models through
 Ollama. The numbered experiments use no paid API.
 
-- **Paper (draft):** [docs/paper_combined.pdf](docs/paper_combined.pdf), *Domain
+- **Paper (v1):** [docs/paper_combined.pdf](docs/paper_combined.pdf), *Domain
   Models from Three Fields under One Aggregator: A Registered Comparison with the
   Aggregator Role-Prompted for Each Field*
 - **Website:** <https://councilofexperts.netlify.app>, every experiment in plain
@@ -52,7 +52,7 @@ belong to a single field.
 
 | If you want… | Read |
 |---|---|
-| The argument and the evidence | [The paper](docs/paper_combined.pdf) ([source](docs/paper_combined.tex), [history of its drafts](docs/PAPER_CHANGELOG.md)) |
+| The argument and the evidence | [The paper](docs/paper_combined.pdf) ([source](docs/paper_combined.tex), [history of its versions](docs/PAPER_CHANGELOG.md)) |
 | The same in plain language | [The website](https://councilofexperts.netlify.app) |
 | What the program claims today, and how sure it is | [docs/STATUS.md](docs/STATUS.md) |
 | Every plan, result, mistake and change, in order | [RUNBOOK_PAPER_HARDENING.md](RUNBOOK_PAPER_HARDENING.md), the project log |

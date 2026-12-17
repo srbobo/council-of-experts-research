@@ -2,6 +2,13 @@
 
 History of `docs/paper_combined.tex`. The paper itself keeps the corrections to draft v0.2 (Appendix A) and a short list of changed statements (Appendix B); the full lists are here.
 
+## v1 (17 December 2026)
+
+First numbered release. The text is draft v0.17.1 with the draft wording removed. No result changed.
+
+- **Title block**: "v1, December 2026" (was "Draft v0.17.1, December 2026. Supersedes v0.17.").
+- **Data and Code**: "the history of this paper's drafts" is now "the history of this paper's versions".
+
 ## Draft v0.17.1 (15 December 2026)
 
 One sentence corrected before publication, after an audit of the repository. No result changed.

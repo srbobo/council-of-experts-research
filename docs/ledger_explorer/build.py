@@ -754,9 +754,11 @@ if os.path.isdir(PLAIN_DIR):
             continue
         if name == "paper.json":
             paper_page = pj
-            # the draft label comes from the paper itself, so the page cannot fall behind it
-            m = re.search(r"Draft (v[\d.]+), (\w+ \d{4})", open(os.path.join(ROOT, pj["source"]), encoding="utf-8").read())
-            paper_page["draft"] = "Draft %s, %s" % m.groups() if m else "Draft"
+            # the version and date come from the paper itself, so the page cannot fall behind it
+            m = re.search(r"\\small (v\d[\d.]*), (\w+ \d{4})", open(os.path.join(ROOT, pj["source"]), encoding="utf-8").read())
+            if not m:
+                sys.exit("no version line in the title block of " + pj["source"])
+            paper_page["version"], paper_page["date"] = m.groups()
             continue
         plain_cells.update(pj.get("cells", {}))
         plain_studies.update(pj.get("studies", {}))
@@ -885,4 +887,9 @@ site_data = os.path.join(SITE_DIR, "data")
 if os.path.isdir(site_data):
     shutil.rmtree(site_data)
 shutil.copytree(DATA_DIR if "DATA_DIR" in globals() else os.path.join(HERE, "data"), site_data)
+# the paper page shows these copies, so compile docs/paper_combined.tex before building
+site_paper = os.path.join(SITE_DIR, "paper")
+os.makedirs(site_paper, exist_ok=True)
+for ext in (".pdf", ".tex"):
+    shutil.copyfile(os.path.join(ROOT, "docs", "paper_combined" + ext), os.path.join(site_paper, "paper" + ext))
 print("wrote", SITE_DIR, "(%d data files)" % len(os.listdir(site_data)))
