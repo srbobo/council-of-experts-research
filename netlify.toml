@@ -14,18 +14,19 @@
   publish = "site_v3"
   command = ""
 
-# BUILDS PAUSED (re-applied 2026-12-15 after the one deploy, at commit e9fd8d2,
-# that published the paper page and renamed the site Council of Experts; the
-# previous deploys were 2026-09-24, 2026-10-05 and 2026-12-07). Netlify
-# runs `ignore` before every build; exit 0 = skip, so this
-# skips all deploys until lifted. To resume: delete this [build.ignore] block
-# and push.
+# BUILDS PAUSED (last deploy 2026-12-15, commit e9fd8d2; earlier ones 2026-09-24,
+# 2026-10-05 and 2026-12-07). Netlify runs `ignore` before every build: exit 0
+# skips it, exit 1 builds. To deploy the live site, delete the `ignore` line and
+# push, then put it back.
 #
 # One exception (2026-12-17): the pull request from branch paper-v1-page gets a
 # deploy preview. HEAD is the branch name Netlify sets for the build. Every other
-# build, including main after the merge, is still skipped.
-[build.ignore]
-  command = "test \"$HEAD\" != paper-v1-page"
+# build, including main after the merge, is skipped.
+#
+# `ignore` must be a string under [build]. Until 2026-12-17 it was written as a
+# [build.ignore] block, which Netlify rejects, so builds stopped with a
+# configuration error instead of being skipped.
+  ignore = "test \"$HEAD\" != paper-v1-page"
 
 [[headers]]
   for = "/data/*"
