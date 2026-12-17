@@ -1,6 +1,6 @@
 """Blind labelling at the terminal, for the one human in the loop.
 
-Built 2026-10-01 for the single-operator plan (docs/BOARD_REVIEW_2026-10-01.md,
+Built 2026-10-01 for the single-operator plan (docs/reviews/BOARD_REVIEW_2026-10-01.md,
 Addendum A). The person labelling sees one item at a time in a fixed random
 order and nothing else: no arm, no model, no case, no judge label. The answer
 key lives in a separate file this tool never opens.

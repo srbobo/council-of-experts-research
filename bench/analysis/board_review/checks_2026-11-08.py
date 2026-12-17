@@ -1,4 +1,4 @@
-"""Recomputations behind docs/BOARD_REVIEW_2026-11-08.md (review of paper draft v0.5).
+"""Recomputations behind docs/reviews/BOARD_REVIEW_2026-11-08.md (review of paper draft v0.5).
 
 Reads stored run records and analysis outputs only. Calls no model, writes nothing.
 

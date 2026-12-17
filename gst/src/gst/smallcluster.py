@@ -1,6 +1,6 @@
 """Inference with few clusters, and chance-corrected agreement.
 
-Added 2026-10-01 after the board review (docs/BOARD_REVIEW_2026-10-01.md),
+Added 2026-10-01 after the board review (docs/reviews/BOARD_REVIEW_2026-10-01.md),
 which found two measurement habits in this program that overstated what the
 data showed:
 

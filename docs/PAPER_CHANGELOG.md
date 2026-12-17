@@ -349,7 +349,7 @@ At the author's request (the first Limitations paragraph "should focus on the fa
 
 ## Draft v0.15.3 (14 December 2026)
 
-At the author's request ("Go through 14–26"): the remaining items of `docs/PAPER_AUDIT_2026-12-14.md`. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+At the author's request ("Go through 14–26"): the remaining items of `docs/reviews/PAPER_AUDIT_2026-12-14.md`. No result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
 
 - **Item 14, Tables 3 and 4** give accuracies and readable-letter shares as percentages (51.2%, 97.5%, ...), as the text and Table 5 do; Table 3's caption says "guessing gives 10%".
 - **Item 15, finding 1** gives its differences in decimals, as the body and Figure 2 do: −0.054 [−0.125, +0.017] and +0.007 [−0.052, +0.067] (were −5.4 percentage points [−12.5, +1.7] and +0.7 [−5.2, +6.7]).
@@ -368,7 +368,7 @@ At the author's request ("Go through 14–26"): the remaining items of `docs/PAP
 
 ## Draft v0.15.2 (14 December 2026)
 
-At the author's request ("Yes, go through 6–13"): the structure items of `docs/PAPER_AUDIT_2026-12-14.md`. No result changed; no figure added.
+At the author's request ("Yes, go through 6–13"): the structure items of `docs/reviews/PAPER_AUDIT_2026-12-14.md`. No result changed; no figure added.
 
 - **Item 6, Section 6.1 pipeline.** One paragraph becomes three, as in the harness half: the registered comparison and the by-field note; "The drift check does not change this." with the fresh run (57.4%, +0.007) and the unregistered −0.061; and a new "What this means": with gpt-oss:20b in every seat the pipeline gained over one answer (Section 6.3), but with the domain models it was not shown to gain at all (+0.017 [−0.044, +0.078] against one answer), and the next paragraphs show one reason. The industry pipeline against the industry harness (+0.049) is removed from 6.1; it stays in 6.3 as the harness's cost for industry seats (−0.049). The +0.017 stays in 6.1, where it now carries the meaning, rather than moving to 6.3 as the audit suggested. Section 6.3 gets a label (`sec:simpler`) for the cross-reference.
 - **Item 7, Section 6.4 opening.** Split under two run-in headings: **Two explanations set aside** (unreadable replies; the token allowance) and **A different kind of error** (opens with the finding, then the 32% against 50 to 55%, then "This suggests that the harness changes the problem the aggregator answers"). The point is now made once.
@@ -382,7 +382,7 @@ At the author's request ("Yes, go through 6–13"): the structure items of `docs
 
 ## Draft v0.15.1 (14 December 2026)
 
-At the author's request ("Yes, apply 1–5"): the five fix-first items of `docs/PAPER_AUDIT_2026-12-14.md`. No result changed.
+At the author's request ("Yes, apply 1–5"): the five fix-first items of `docs/reviews/PAPER_AUDIT_2026-12-14.md`. No result changed.
 
 - **Item 1, the harness's cost.** "The harness cost accuracy with either kind of seat" was shown only for role-prompted seats; against its own pipeline the industry harness was −0.049 [−0.107, +0.009], not shown. Finding 4's heading becomes "With either kind of seat, the harness scored below the role-prompted pipeline."; Contributions say "with either kind of seat, it scored below the plain pipeline with role-prompted seats"; Section 6.3 opens "With either kind of seat, the harness scored below the plain pipeline with role-prompted seats." and its "What this means" says "does worse than the plain pipeline with role-prompted seats". Recommendation 9 is unchanged (same-seat comparison, −0.110).
 - **Item 2, untested cause.** Discussion, "The aggregator decides": "it fails at the last step ... because that step hands the result back to the same aggregator. A design ... should therefore decide it outside the aggregator." becomes "a conflict is lost at the last step, where the same aggregator turns its list of disagreements into the answer. A design that needs a conflict resolved could decide it outside the aggregator; that was not tested here." Recommendation 6 ends "show the list to the reader, or decide the conflict outside the aggregator (neither was tested here)."
@@ -393,7 +393,7 @@ At the author's request ("Yes, apply 1–5"): the five fix-first items of `docs/
 
 ## Draft v0.15 (14 December 2026)
 
-At the author's request: v0.14.28 becomes v0.15, closing the v0.14.x revision round (v0.14.2 to v0.14.28, author's critique of 13 and 14 December 2026). The text is unchanged from v0.14.28; only the title block changes. An audit of v0.15 against the author's critique notes is in `docs/PAPER_AUDIT_2026-12-14.md`.
+At the author's request: v0.14.28 becomes v0.15, closing the v0.14.x revision round (v0.14.2 to v0.14.28, author's critique of 13 and 14 December 2026). The text is unchanged from v0.14.28; only the title block changes. An audit of v0.15 against the author's critique notes is in `docs/reviews/PAPER_AUDIT_2026-12-14.md`.
 
 - **Title block**: "Draft v0.15, December 2026. Supersedes v0.14.28."
 
@@ -583,7 +583,7 @@ At the author's request: abstract wording only. No result changed. 16 pages, 0 L
 
 ## Draft v0.14.1 (11 December 2026)
 
-At the author's request ("Yes, apply them"): the corrections from the review of v0.14 against the third review (`docs/PAPER_AUDIT_2026-12-11.md`, checks in `bench/analysis/board_review/2026-12-11/v014_checks.py`). No registered result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
+At the author's request ("Yes, apply them"): the corrections from the review of v0.14 against the third review (`docs/reviews/PAPER_AUDIT_2026-12-11.md`, checks in `bench/analysis/board_review/2026-12-11/v014_checks.py`). No registered result changed. 16 pages, 0 LaTeX errors, 0 unresolved references.
 
 - **Recommendation 1**: "separates what the fine-tuning adds" becomes "separates what the domain models add ... here they added no detectable accuracy". The swap changes the whole model (third review, B1); this was the one place that still said otherwise.
 - **Section 6.4, Routing and order**: adds the industry harness's split on law questions, 46.9% (96 runs) with the follow-up to the healthcare seat against 27.8% (54 runs) to the legal seat, beside the role-prompted 44.2% against 38.9%; says the split is observational (the router picks the legal seat only when the list names it first) and that routing to the question's field would not have helped on this evidence.
@@ -917,7 +917,7 @@ At the author's request: the abstract "has too much data and should be summarize
 
 ## Draft v0.13 (7 December 2026)
 
-At the author's request ("Yes, draft v0.13"), applying the third internal review (`docs/BOARD_REVIEW_2026-12-07.md`; checks in `bench/analysis/board_review/2026-12-07/`). No registered result changed. 18 pages.
+At the author's request ("Yes, draft v0.13"), applying the third internal review (`docs/reviews/BOARD_REVIEW_2026-12-07.md`; checks in `bench/analysis/board_review/2026-12-07/`). No registered result changed. 18 pages.
 
 - **Field-term matching** (5.2, Table 4, Limitations, Appendix F): the three vocabulary scripts tested `term in text`, which counted "IRR" in "irrelevant"/"irritation", "dicta" in "predictable", "reserve" in "preserve". They now use `field_terms()` (whole words, plurals allowed) in `train/run_probe_domain_signature.py`. Consequences: harness densities 0.069/0.114, 0.120/0.191, 0.042/0.079 (all still lower); new terms 0.91 vs 3.56; terms also in the list 0.19 vs 0.29, −0.10 [−0.21, +0.01], now **not shown** (was "worse"); share 0.192 vs 0.091; pipeline new terms 0.26 vs 0.48; Saul −0.062; **the finance seat's "used more" (+0.043) is withdrawn** (−0.006 [−0.014, +0.003]). Open-question shares 53% vs 49% (was 48%); Med42-vs-base unchanged.
 - **Aggregator against the industry drafts** (abstract, finding 1, 5.1, discussion, conclusion): drafts' letters read with Cell 69's lenient reader. Letter outside the drafts 90/408 (22%; 129 with the registered reader), comparator Cell 68's 11/408 (was the fresh replicate's 2/136); majority followed 124/177 vs 287/357.
@@ -987,7 +987,7 @@ At the author's request ("Remove references to running the experiment with the i
 
 ## Draft v0.9.1 (3 December 2026)
 
-At the author's request ("Yes, apply them"): the corrections of `docs/PAPER_AUDIT_2026-12-03.md`, an audit of v0.9 against the project log. No new model calls and no new analysis; every changed figure comes from an existing record or check script. 14 pages.
+At the author's request ("Yes, apply them"): the corrections of `docs/reviews/PAPER_AUDIT_2026-12-03.md`, an audit of v0.9 against the project log. No new model calls and no new analysis; every changed figure comes from an existing record or check script. 14 pages.
 
 - **Registration (Setup).** v0.9 said every comparison was pushed to the public repository before its first test question. True for the seat swap (push 2026-11-29T15:13:53Z, first call 15:14:03Z); not for equal cost (execution entry ddabf2a committed 9 s before the first call, pushed 2026-10-13T22:45:58Z, runs began 09:16:28Z that day). Setup and Appendix B now say so.
 - **"No industry model was best in its own field"** (abstract, findings, Section 7.2, Recommendation 2): false under the registered parser. Med42's 0.310 on health is its best section and the highest of the three seat models there. Now "only Med42 did best in its own field, and there it was right in under a third". Recommendation 2's "two were near chance" is now about Saul alone (the finance model's 0.21 is twice chance). The abstract's range is 0.14 to 0.25 (registered parser; it had mixed in the lenient 0.31).
@@ -1029,7 +1029,7 @@ At the author's request. No new runs and no figure changed.
 
 ## Draft v0.6 (8 November 2026)
 
-Made after the second internal review, `docs/BOARD_REVIEW_2026-11-08.md` (outcome: minor corrections). No new runs.
+Made after the second internal review, `docs/reviews/BOARD_REVIEW_2026-11-08.md` (outcome: minor corrections). No new runs.
 
 - **Title and order.** New title: *Role-Prompted Aggregation on One 20B Model: A Registered Study of Accuracy at Equal Cost, Component Behaviors and Measurement Failures*. The accuracy experiment (68) is now Section 3, ahead of the component behaviors; the assembled design is presented with its negative outcome first; a new Section 8 collects the measurement lessons. The overview figure of the design was dropped (the architecture figure shows the same parts).
 - **Abstract and introduction** rewritten around one question and the seven registered primaries (two supported, one failed, one not shown, three not evaluable). The three "What changed" paragraphs were replaced by one.
@@ -1047,7 +1047,7 @@ Results of experiments 62 to 67 (commit `881f5eb`).
 
 ## Draft v0.3 (1 October 2026)
 
-Rewrite after the first review, `docs/BOARD_REVIEW_2026-10-01.md`.
+Rewrite after the first review, `docs/reviews/BOARD_REVIEW_2026-10-01.md`.
 
 ## Changes from Draft v0.3 (draft v0.4 and v0.5 appendices, as published)
 

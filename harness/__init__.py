@@ -1,6 +1,6 @@
 """PROVENANCE — measurement and audit harness for multi-seat LLM pipelines.
 
-See docs/HARNESS_DESIGN.md. Not an orchestrator: wraps one.
+See harness/DESIGN.md. Not an orchestrator: wraps one.
 """
 from .lexicon import Lexicon, DEFAULT, FAMILIES
 from .audit import ProvenanceReport, audit, MIN_OUTPUT_CHARS

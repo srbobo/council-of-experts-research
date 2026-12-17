@@ -2,7 +2,7 @@
 
 Scope: every number and factual claim in `docs/paper_combined.tex` (v0.9, commit c39045b), checked against `RUNBOOK_PAPER_HARDENING.md` (RB), `docs/STATUS.md`, the run records in `bench/runs/`, and the outputs of the no-model check scripts (`bench/analysis/cell68/{chain,reading,section}_checks.py`, `bench/analysis/cell69/{checks,vocabulary}.py`, re-run today). No model was called and nothing in the paper was changed. Paper line numbers are given as L###.
 
-**Status:** sections A to C applied in paper draft v0.9.1 the same day (see `docs/PAPER_CHANGELOG.md`). Section D is not applied: `docs/MODEL_INVENTORY.md`'s heading, the finance model card's training mix and the MMLU key audit remain open.
+**Status:** sections A to C applied in paper draft v0.9.1 the same day (see `docs/PAPER_CHANGELOG.md`). Section D is not applied: `docs/models/MODEL_INVENTORY.md`'s heading, the finance model card's training mix and the MMLU key audit remain open.
 
 **Verdict:** minor corrections, plus one correction about registration that matters. The benchmark figures are right. Every cell of Tables 3, 4 and 5, Figure 3, the Holm value for the industry-seat experiment, and the token, call and time counts all reproduce. All 60 cells of the checkable-figure table match. The problems fall into four groups:
 
@@ -74,7 +74,7 @@ L1122–1125 says every result is scored against "a public key, a computed answe
 
 ## D. Outside the paper but inconsistent with it
 
-- `docs/MODEL_INVENTORY.md` lines 13–18 still call the `-repro` files "custom fine-tunes". Appendix E rightly says they are 4-bit conversions.
+- `docs/models/MODEL_INVENTORY.md` lines 13–18 still call the `-repro` files "custom fine-tunes". Appendix E rightly says they are 4-bit conversions.
 - Table 1's "Qwen3-8B fine-tuned on a mix that is about half finance" has no source in the repo. Check it against the model card before submission.
 - The key audit the 2026-11-08 review proposed (join the 136 questions against the published MMLU error annotation) is still not done. Limitations says so (L1104).
 

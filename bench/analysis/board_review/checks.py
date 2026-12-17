@@ -1,6 +1,6 @@
 """Board review 2026-10-01 — recomputation of the numbers the review relies on.
 
-Every figure quoted in docs/BOARD_REVIEW_2026-10-01.md that is not copied from
+Every figure quoted in docs/reviews/BOARD_REVIEW_2026-10-01.md that is not copied from
 the paper or the runbook is produced here from files already in the repo. No
 model is called and nothing is written.
 

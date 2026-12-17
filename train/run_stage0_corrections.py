@@ -1,7 +1,7 @@
 """Stage 0 corrections — re-analysis of stored results, no model calls.
 
 Record: RUNBOOK_PAPER_HARDENING.md "BOARD REVIEW AND STAGE-0 CORRECTIONS
-(2026-10-01)". Trigger: docs/BOARD_REVIEW_2026-10-01.md.
+(2026-10-01)". Trigger: docs/reviews/BOARD_REVIEW_2026-10-01.md.
 
 Nothing here is a new experiment and nothing here is registered as a test:
 every number is a re-computation of saved judgments, flags and labels under

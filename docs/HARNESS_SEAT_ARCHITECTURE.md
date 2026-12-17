@@ -1,7 +1,7 @@
 # The Expert-Seat Harness — an evidence-bound architecture
 
 **Drafted 2026-08-21**, after 46 cells, three program audits, and fourteen
-instrument-validity findings. Companion to `HARNESS_DESIGN.md` (the
+instrument-validity findings. Companion to `harness/DESIGN.md` (the
 measurement layer); this document is the RUNTIME architecture. Design rule:
 **every component cites the cell that earned it; everything the evidence
 killed is listed as deliberately absent.** Claims here inherit the scope of
@@ -9,7 +9,7 @@ their cells (7–20B local models, advisory-domain English); the harness is
 the instrument for testing whether they hold elsewhere.
 
 > **Status after the board review (2026-10-01).** This note describes a
-> DESIGN. A review of the whole program (`docs/BOARD_REVIEW_2026-10-01.md`)
+> DESIGN. A review of the whole program (`docs/reviews/BOARD_REVIEW_2026-10-01.md`)
 > found several of the results cited here smaller, narrower or
 > mis-measured. The corrections are recorded in `STATUS.md` and in the
 > runbook entries dated 2026-10-01, and the passages below now carry them
@@ -305,7 +305,7 @@ their surface costs preference.
 
 ## 7. Measurement layer (inherited, not optional)
 
-From `HARNESS_DESIGN.md` and the gst kit, with the additions this program
+From `harness/DESIGN.md` and the gst kit, with the additions this program
 paid for:
 - **Dictation registry + gate G-E from day one**, over ALL prompts
   including judge prompts (finding 12: our own judge was dictated the

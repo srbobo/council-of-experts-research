@@ -57,8 +57,8 @@ belong to a single field.
 | What the program claims today, and how sure it is | [docs/STATUS.md](docs/STATUS.md) |
 | Every plan, result, mistake and change, in order | [RUNBOOK_PAPER_HARDENING.md](RUNBOOK_PAPER_HARDENING.md), the project log |
 | How the harness works | [docs/HARNESS_SEAT_ARCHITECTURE.md](docs/HARNESS_SEAT_ARCHITECTURE.md) |
-| The models, their sources and checksums | [docs/models/](docs/models/) and [docs/MODEL_INVENTORY.md](docs/MODEL_INVENTORY.md) |
-| The internal reviews and what they changed | [October](docs/BOARD_REVIEW_2026-10-01.md), [November](docs/BOARD_REVIEW_2026-11-08.md) and [December 2026](docs/BOARD_REVIEW_2026-12-07.md) |
+| The models, their sources and checksums | [docs/models/](docs/models/), with an [inventory](docs/models/MODEL_INVENTORY.md) |
+| The internal reviews and what they changed | [October](docs/reviews/BOARD_REVIEW_2026-10-01.md), [November](docs/reviews/BOARD_REVIEW_2026-11-08.md) and [December 2026](docs/reviews/BOARD_REVIEW_2026-12-07.md); all of them are in [docs/reviews/](docs/reviews/) |
 
 The experiments are numbered, and the project log, the file names and the website
 call them *cells*. The ones behind the paper's benchmark are:
@@ -129,7 +129,7 @@ Failed predictions stay in the project log, withdrawn claims are listed in
 
 | Path | What is in it |
 |---|---|
-| `docs/` | The paper, the claims record, reviews and audits, design notes, frozen test items |
+| `docs/` | The paper, the claims record, reviews, model records and frozen test items; [docs/README.md](docs/README.md) lists every file |
 | `docs/ledger_explorer/`, `site_v3/` | The website's builder and its built copy, which Netlify serves as it is |
 | `train/` | One script per experiment (`run_cellNN_*.py`), training data, Modelfiles and adapters |
 | `bench/runs/`, `bench/analysis/` | Saved run records and analysis: the evidence behind every result |

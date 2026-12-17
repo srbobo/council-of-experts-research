@@ -4,7 +4,7 @@ Prints the counts behind Section 6.1 of the paper ("The aggregator often left th
 domain seats' drafts"): of the pipeline runs whose final letter no draft gave, in how
 many the final letter was right, and in how many any draft held the right letter.
 Descriptive, counted after the registered results of Cell 70 were known. The drafts'
-letters use the lenient reading of the third review (docs/BOARD_REVIEW_2026-12-07.md);
+letters use the lenient reading of the third review (docs/reviews/BOARD_REVIEW_2026-12-07.md);
 the strict reading is printed beside it. Reads stored run records only; calls no model
 and writes nothing. Needs the MMLU-Pro test file (docs/EXTERNAL_DATA.md).
 

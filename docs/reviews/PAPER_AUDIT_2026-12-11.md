@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-11
 **Submission:** `docs/paper_combined.tex`, draft v0.14 (commit `6cfce13`, one commit ahead of `origin/main`, not pushed). 16 pages, 20 references.
-**Read against:** the third review (`docs/BOARD_REVIEW_2026-12-07.md`, on v0.12, applied as v0.13), the author's v0.13.x critique notes (`docs/PAPER_CHANGELOG.md`), and the stored run records. Figures were recomputed with the third review's scripts (`bench/analysis/board_review/2026-12-07/`) and one new script, `bench/analysis/board_review/2026-12-11/v014_checks.py`. No model was called.
+**Read against:** the third review (`docs/reviews/BOARD_REVIEW_2026-12-07.md`, on v0.12, applied as v0.13), the author's v0.13.x critique notes (`docs/PAPER_CHANGELOG.md`), and the stored run records. Figures were recomputed with the third review's scripts (`bench/analysis/board_review/2026-12-07/`) and one new script, `bench/analysis/board_review/2026-12-11/v014_checks.py`. No model was called.
 **Outcome:** **minor corrections.** Every registered result still reproduces. The v0.13.x rewrites kept almost all of the third review's corrections. One correction has slipped back in (recommendation 1 on fine-tuning). The rewrite also introduced one selective report (routing on law questions) and a few inconsistencies in counts and wording. None of them changes a result.
 
 As with the earlier reviews, this is a self-audit by the assistant that drafted the paper.
