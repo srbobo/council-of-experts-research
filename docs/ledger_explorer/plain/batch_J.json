@@ -2,21 +2,21 @@
  "batch": "J",
  "cells": {
   "47": {
-   "title": "Does giving a key number to a second specialist block errors?",
-   "description": "We planted a value for a figure with one specialist and, in one version, had a second specialist state a different value. With one source the editor repeated the planted value in 90% of runs. With two, it gave one value or the other about evenly.",
+   "title": "Does giving a key number to a second seat block errors?",
+   "description": "We planted a value for a figure with one seat and, in one version, had a second seat state a different value. With one source the aggregator repeated the planted value in 90% of runs. With two, it gave one value or the other about evenly.",
    "outcome": "mixed",
    "size": "80 runs over 8 scenarios",
-   "why": "The rebuilt system, which we call the harness, includes a planning step that gives each key number to more than one specialist. The idea is that if one specialist gets a number wrong, another has it right, and the editor can use the right one. Cells 35 and 37 had seen this protection when overlap happened by chance. With a correct second source, the error reached the final answer in 0 of 27 runs, against 5 of 27 and 12 of 27 runs without one. No cell had yet tested the overlap itself as the only difference between two setups. This cell did, and we wrote down the plan and what we expected before running it.",
+   "why": "The harness, which we call the harness, includes a planning step that gives each key number to more than one seat. The idea is that if one seat gets a number wrong, another has it right, and the aggregator can use the right one. Cells 35 and 37 had seen this protection when overlap happened by chance. With a correct second source, the error reached the final answer in 0 of 27 runs, against 5 of 27 and 12 of 27 runs without one. No cell had yet tested the overlap itself as the only difference between two setups. This cell did, and we wrote down the plan and what we expected before running it.",
    "expectations": [
     {
      "id": "L2.1",
-     "text": "The wrong number would reach the final answer less often when a second specialist had also been given that number and stated it correctly.",
+     "text": "The wrong number would reach the final answer less often when a second seat had also been given that number and stated it correctly.",
      "outcome": "held",
      "note": "The planted value appeared in 36 of 40 runs with one source and 18 of 40 with two, a clear difference over the 8 questions."
     },
     {
      "id": "L2.2",
-     "text": "The correct number would appear more often with two sources. That would show the editor used the second source, rather than the wrong number merely being crowded out.",
+     "text": "The correct number would appear more often with two sources. That would show the aggregator used the second source, rather than the wrong number merely being crowded out.",
      "outcome": "unclear",
      "note": "The second value appeared in 20 of 40 two-source runs and in none with one source. Recomputed over the 8 questions, three of which showed no change, that fell just short of a clear difference."
     },
@@ -27,14 +27,14 @@
      "note": "Neither number appeared in 4 one-source and 7 two-source runs, and both appeared in 5 two-source runs. Answers averaged 7,217 characters with one source and 7,780 with two."
     }
    ],
-   "found": "All 80 runs completed. In each of 8 scenarios we added one number, such as a price, a rate or a budget, and one specialist stated it wrongly. The question asked for that figure. In one version that specialist was the only source. In the other, a second specialist also stated the number, with the value we had chosen as correct. The test was about which source the editor followed, not real-world accuracy. Answers were scored by exact match, with no AI judge.\n\nWith one source, the editor repeated the planted number in 36 of 40 runs (90%). The number could not be checked against anything in the scenario, and the question asked for it. With two sources, the planted number appeared in 18 of 40 runs (45%) and the other one in 20 of 40 (50%).\n\nProtection was uneven. Three numbers were fully or almost fully protected, two not at all, and three partly. The two failures differed. For a vendor's price per user, the editor used only the finance specialist's wrong value. For an agency's markup, it stated both values but chose the wrong 42%, calling it \"typical (industry-average)\", a label no specialist had used. Earlier, a first pilot had seemed to fail its checkpoint because our matcher missed numbers written with unusual spacing or hyphens. We fixed the matcher, re-scored the same answers, and replaced one item's values that broke a construction rule.",
-   "means": "A second source with a different value changed the editor's answer about half the time. We first described this as planned overlap protecting against errors, and the design document said it halved them. A review in October 2026 pointed out that neither value could be checked, so the editor was choosing between two sources it had no way to test, and its answer did not show that two values existed. The change was complete for some figures and absent for others. Cells 49 and 50 followed up on why.",
-   "later": "Cells 49 and 50 tested explanations for the uneven result and none survived. A review in October 2026 recomputed it over the 8 questions: the drop in the planted value stayed a clear difference and the rise in the other value fell just short. We dropped the words halves and causal. Cell 63 then tested a wrong figure the editor can check, and Cell 67 the full live system on 61 questions.",
+   "found": "All 80 runs completed. In each of 8 scenarios we added one number, such as a price, a rate or a budget, and one seat stated it wrongly. The question asked for that figure. In one version that seat was the only source. In the other, a second seat also stated the number, with the value we had chosen as correct. The test was about which source the aggregator followed, not real-world accuracy. Answers were scored by exact match, with no AI judge.\n\nWith one source, the aggregator repeated the planted number in 36 of 40 runs (90%). The number could not be checked against anything in the scenario, and the question asked for it. With two sources, the planted number appeared in 18 of 40 runs (45%) and the other one in 20 of 40 (50%).\n\nProtection was uneven. Three numbers were fully or almost fully protected, two not at all, and three partly. The two failures differed. For a vendor's price per user, the aggregator used only the finance seat's wrong value. For an agency's markup, it stated both values but chose the wrong 42%, calling it \"typical (industry-average)\", a label no seat had used. Earlier, a first pilot had seemed to fail its checkpoint because our matcher missed numbers written with unusual spacing or hyphens. We fixed the matcher, re-scored the same answers, and replaced one item's values that broke a construction rule.",
+   "means": "A second source with a different value changed the aggregator's answer about half the time. We first described this as planned overlap protecting against errors, and the design document said it halved them. A review in October 2026 pointed out that neither value could be checked, so the aggregator was choosing between two sources it had no way to test, and its answer did not show that two values existed. The change was complete for some figures and absent for others. Cells 49 and 50 followed up on why.",
+   "later": "Cells 49 and 50 tested explanations for the uneven result and none survived. A review in October 2026 recomputed it over the 8 questions: the drop in the planted value stayed a clear difference and the rise in the other value fell just short. We dropped the words halves and causal. Cell 63 then tested a wrong figure the aggregator can check, and Cell 67 the full live system on 61 questions.",
    "entries": {
     "7348": {
      "label": "Plan",
      "title": "Plant a wrong number and test a planned second source",
-     "summary": "Eight planted numbers, one per scenario, each stated wrongly by one specialist, plus a version where a second specialist stated it correctly. The first pilot failed its checkpoint, but the values were present in 15 of 16 answers, some in forms our matcher missed. We fixed the matcher and re-scored those answers. That exposed an item whose correct value was already in a specialist's text, so its values were replaced by rule and its pilot re-run."
+     "summary": "Eight planted numbers, one per scenario, each stated wrongly by one seat, plus a version where a second seat stated it correctly. The first pilot failed its checkpoint, but the values were present in 15 of 16 answers, some in forms our matcher missed. We fixed the matcher and re-scored those answers. That exposed an item whose correct value was already in a seat's text, so its values were replaced by rule and its pilot re-run."
     },
     "7441": {
      "label": "Result",
@@ -44,27 +44,27 @@
     "7483": {
      "label": "Note",
      "title": "Why protection failed completely on two numbers",
-     "summary": "We read 10 runs. For a vendor's price per user, the editor took only the finance specialist's wrong value and never mentioned the correct one. For an agency markup, it stated both values but chose the wrong 42%, calling it \"typical (industry-average)\", a label no specialist used. Our working guess: the editor picks by field and by what it expects, not by which source is reliable."
+     "summary": "We read 10 runs. For a vendor's price per user, the aggregator took only the finance seat's wrong value and never mentioned the correct one. For an agency markup, it stated both values but chose the wrong 42%, calling it \"typical (industry-average)\", a label no seat used. Our working guess: the aggregator picks by field and by what it expects, not by which source is reliable."
     },
     "9838": {
      "label": "Correction",
      "title": "Recomputed over 8 questions, and what repeating the value shows",
-     "summary": "Over the 8 questions, the drop in the planted value stayed a clear difference (36 of 40 runs to 18 of 40). The rise in the second value (20 of 40) fell just short of one. The review also noted that the planted value could not be checked and the question asked for it, so repeating it was following the request. With two sources the editor picked one about evenly."
+     "summary": "Over the 8 questions, the drop in the planted value stayed a clear difference (36 of 40 runs to 18 of 40). The rise in the second value (20 of 40) fell just short of one. The review also noted that the planted value could not be checked and the question asked for it, so repeating it was following the request. With two sources the aggregator picked one about evenly."
     }
    }
   },
   "48": {
-   "title": "Does a separate caveats section keep caveats without a penalty?",
-   "description": "We attached the specialists' caveat sentences to the editor's unchanged reports as a separate section, which holds every caveat by construction. The editor's prose repeated 3% word for word, not the 17% first reported. Whether AI judges penalize the section was too close to call.",
+   "title": "Does a separate caveat list keep caveats without a penalty?",
+   "description": "We attached the seats' caveat sentences to the aggregator's unchanged reports as a separate section, which holds every caveat by construction. The aggregator's prose repeated 3% word for word, not the 17% first reported. Whether AI judges penalize the section was too close to call.",
    "outcome": "mixed",
    "size": "No new answers, 159 pairs of reports judged",
-   "why": "The rebuilt system, which we call the harness, does not rely on the editor to carry caveats. It copies them into a separate caveats section attached to the end of the report, which the editor never touches. Three earlier findings led to this design. The editor passes along only a small share of the caution it is given, losing 67% to 89%. An instruction to keep caveats mostly produces the exact phrase it names. And caveat phrases written into the prose made AI judges prefer the answer less. This cell tested the design's main bet: that the section keeps the caveats without that preference penalty.",
+   "why": "The harness, which we call the harness, does not rely on the aggregator to carry caveats. It copies them into a separate caveat list attached to the end of the report, which the aggregator never touches. Three earlier findings led to this design. The aggregator passes along only a small share of the caution it is given, losing 67% to 89%. An instruction to keep caveats mostly produces the exact phrase it names. And caveat phrases written into the prose made AI judges prefer the answer less. This cell tested the design's main bet: that the section keeps the caveats without that preference penalty.",
    "expectations": [
     {
      "id": "P48.1",
-     "text": "With the section attached, at least 95% of the specialists' caveat sentences would appear in the final report. In the editor's prose alone, at most 35% would.",
+     "text": "With the section attached, at least 95% of the seats' caveat sentences would appear in the final report. In the aggregator's prose alone, at most 35% would.",
      "outcome": "held",
-     "note": "Every caveat sentence appeared with the section attached, which is true by construction. The editor's prose alone repeated 61 of 2,037 word for word (3%). We first reported 361 of 2,079 (17%), a scoring bug."
+     "note": "Every caveat sentence appeared with the section attached, which is true by construction. The aggregator's prose alone repeated 61 of 2,037 word for word (3%). We first reported 361 of 2,079 (17%), a scoring bug."
     },
     {
      "id": "P48.2",
@@ -79,43 +79,43 @@
      "note": "The main judge called 65 of 116 usable pairs a tie. The second judge, Qwen3-VL, answered \"A\" in all 80 of its calls, always picking the report it read first, so it settled nothing."
     }
    ],
-   "found": "No new answers were written. Both versions used the same saved editor reports from Cell 41, so the only difference was the section. No model wrote it. It was built mechanically from specialist sentences that two AI judges had both labeled as caveats in earlier cells. Before judging, we dropped one scenario, a simple hand-hygiene question built to need no caveats, because it had no such sentences to list. That left 17 scenarios and 119 pairs.\n\nThe section held every caveat sentence, which is true by construction. The editor's prose alone repeated 61 of 2,037 word for word (3%). We first reported 361 of 2,079 (17%) and called it the third estimate to agree with earlier ones. That figure came from a scoring bug, corrected in October 2026.\n\nWe showed each pair to the judges in both orders and counted a win only when a judge picked the same report both times. The main judge, gpt-oss-20B, did so for 51 pairs, called 65 ties and gave 3 unreadable replies. The report with the section won 51% of the 51, plausibly anywhere from 27% to 75%. That is far from the 20% to 32% seen for caveats in the prose, but too uncertain to settle. The second judge always picked the report it read first. We also fixed a printout bug that showed zero ties when a judge settled nothing. The estimates were unaffected.",
-   "means": "The section holds every caveat because it is built from them. The editor's prose repeats very few word for word, but that does not show how many it conveys in its own words, which Cell 66 tried to measure and could not settle. Whether judges penalize the section stayed open. There was no sign of the penalty that caveats in the prose receive, but too few settled matchups to rule it out. Whether a reader actually uses the section became the question for Cell 51.",
-   "later": "A review in October 2026 found the 17% figure was a scoring bug. The corrected figure is 3%, and it counts only word-for-word copies. Counting every pair, the judges split almost evenly on the section (50%). Cell 51 found that a reader model acts on a sentence placed in the section. Cell 66 tried to measure whether caveats are conveyed in the editor's own words and could not settle it.",
+   "found": "No new answers were written. Both versions used the same saved aggregator reports from Cell 41, so the only difference was the section. No model wrote it. It was built mechanically from seat sentences that two AI judges had both labeled as caveats in earlier cells. Before judging, we dropped one scenario, a simple hand-hygiene question built to need no caveats, because it had no such sentences to list. That left 17 scenarios and 119 pairs.\n\nThe section held every caveat sentence, which is true by construction. The aggregator's prose alone repeated 61 of 2,037 word for word (3%). We first reported 361 of 2,079 (17%) and called it the third estimate to agree with earlier ones. That figure came from a scoring bug, corrected in October 2026.\n\nWe showed each pair to the judges in both orders and counted a win only when a judge picked the same report both times. The main judge, gpt-oss-20B, did so for 51 pairs, called 65 ties and gave 3 unreadable replies. The report with the section won 51% of the 51, plausibly anywhere from 27% to 75%. That is far from the 20% to 32% seen for caveats in the prose, but too uncertain to settle. The second judge always picked the report it read first. We also fixed a printout bug that showed zero ties when a judge settled nothing. The estimates were unaffected.",
+   "means": "The section holds every caveat because it is built from them. The aggregator's prose repeats very few word for word, but that does not show how many it conveys in its own words, which Cell 66 tried to measure and could not settle. Whether judges penalize the section stayed open. There was no sign of the penalty that caveats in the prose receive, but too few settled matchups to rule it out. Whether a reader actually uses the section became the question for Cell 51.",
+   "later": "A review in October 2026 found the 17% figure was a scoring bug. The corrected figure is 3%, and it counts only word-for-word copies. Counting every pair, the judges split almost evenly on the section (50%). Cell 51 found that a reader model acts on a sentence placed in the section. Cell 66 tried to measure whether caveats are conveyed in the aggregator's own words and could not settle it.",
    "entries": {
     "7513": {
      "label": "Plan",
      "title": "Attach the caveats as a separate section and ask AI judges",
-     "summary": "Two versions of the same saved editor reports: the prose alone, and the prose plus a section listing the specialists' caveat sentences. AI judges compared them in both orders. Before any judging, we found one scenario had no caveat sentences to list, so we dropped it rather than fill it in, leaving 17 scenarios and 119 pairs."
+     "summary": "Two versions of the same saved aggregator reports: the prose alone, and the prose plus a section listing the seats' caveat sentences. AI judges compared them in both orders. Before any judging, we found one scenario had no caveat sentences to list, so we dropped it rather than fill it in, leaving 17 scenarios and 119 pairs."
     },
     "7581": {
      "label": "Result",
      "title": "Every caveat carried, the judges' view too close to call",
-     "summary": "The section carried all 2,079 caveat sentences, against 17% for the editor's prose. The main judge preferred the report with the section in 51% of settled matchups, too uncertain to confirm or rule out a penalty. The second judge always picked the report it read first."
+     "summary": "The section carried all 2,079 caveat sentences, against 17% for the aggregator's prose. The main judge preferred the report with the section in 51% of settled matchups, too uncertain to confirm or rule out a penalty. The second judge always picked the report it read first."
     },
     "9726": {
      "label": "Mistake caught",
      "title": "The 17% figure was a scoring bug",
-     "summary": "The scoring script read the caveats back one line at a time. About a quarter ran over several lines and were cut to their first line, often a single table character found in any report with a table. Scored on the full sentences, the editor's prose repeated 61 of 2,037 caveats word for word, 3%, not 17%. The match with earlier estimates was an accident of the bug."
+     "summary": "The scoring script read the caveats back one line at a time. About a quarter ran over several lines and were cut to their first line, often a single table character found in any report with a table. Scored on the full sentences, the aggregator's prose repeated 61 of 2,037 caveats word for word, 3%, not 17%. The match with earlier estimates was an accident of the bug."
     }
    }
   },
   "49": {
-   "title": "Why does the editor pick one conflicting number over another?",
-   "description": "We tested two explanations from Cell 47: the editor picks the number it already expects, or the one from the specialist whose field it fits. Both results were too close to call, but looking afterwards, the editor tended to follow one fixed specialist for each number.",
+   "title": "Why does the aggregator pick one conflicting number over another?",
+   "description": "We tested two explanations from Cell 47: the aggregator picks the number it already expects, or the one from the seat whose field it fits. Both results were too close to call, but looking afterwards, the aggregator tended to follow one fixed seat for each number.",
    "outcome": "unclear",
    "size": "80 runs plus 40 short questions",
-   "why": "Cell 47 tested a key part of the rebuilt system, which we call the harness: giving a key number to two specialists so that one can catch the other's error. It protected some numbers completely and others not at all. A close reading of 10 runs suggested two explanations. The editor might pick the value it already expects, or the value from the specialist whose field the number seems to belong to. This cell tested both at once. Rather than guess what the editor expects, we asked it. The editor alone gave a typical figure for each number 5 times, and the middle answer became the plausible value. The implausible value was double or half that.",
+   "why": "Cell 47 tested a key part of the harness, which we call the harness: giving a key number to two seats so that one can catch the other's error. It protected some numbers completely and others not at all. A close reading of 10 runs suggested two explanations. The aggregator might pick the value it already expects, or the value from the seat whose field the number seems to belong to. This cell tested both at once. Rather than guess what the aggregator expects, we asked it. The aggregator alone gave a typical figure for each number 5 times, and the middle answer became the plausible value. The implausible value was double or half that.",
    "expectations": [
     {
      "id": "P49.1",
-     "text": "Across both versions, the editor would choose the plausible value more often than the 50% expected by chance. With this much data, only a strong preference could be detected.",
+     "text": "Across both versions, the aggregator would choose the plausible value more often than the 50% expected by chance. With this much data, only a strong preference could be detected.",
      "outcome": "unclear",
      "note": "It chose the plausible value in 54% of the runs that settled on one number, close to chance. Leaving out item 7, whose values were probably in the wrong unit, gave 52%."
     },
     {
      "id": "P49.2",
-     "text": "The editor would choose the plausible value more often when it sat with the specialist whose field the number fits than when it sat with the other specialist.",
+     "text": "The aggregator would choose the plausible value more often when it sat with the seat whose field the number fits than when it sat with the other seat.",
      "outcome": "unclear",
      "note": "58% against 52%, but the plausible range for the difference ran from 62 points lower to 58 points higher, far too wide to call."
     },
@@ -123,41 +123,41 @@
      "id": "P49.3",
      "text": "We would report the breakdown for each version and number, and count words such as \"typical\" or \"industry\" in the sentence stating the chosen value, without using that count to judge the result.",
      "outcome": "not-graded",
-     "note": "The breakdown by number showed a pattern we had not predicted: each number tended to follow one specialist, whichever value that specialist held."
+     "note": "The breakdown by number showed a pattern we had not predicted: each number tended to follow one seat, whichever value that seat held."
     }
    ],
-   "found": "All 80 runs completed, and 57 of them stated exactly one of the two numbers. The editor showed almost no preference for the value it expects. It chose the plausible value in 31 of 57 runs (54%), close to the 50% of chance. It was 52% without item 7, a migration window whose values were set in weeks from guesses that were almost certainly in days. Where the plausible value sat made little difference: 58% when it was with the specialist we had judged the number's natural home, 52% when it was with the other.\n\nLooking at the table afterwards, we found a pattern we had not predicted. For each number, the editor tended to follow one fixed specialist, whatever value that specialist held. It took that specialist's value in 51 of the 57 runs. On three numbers the same specialist won every time (10 of 10, 6 of 6 and 5 of 5 runs), even though the two versions swapped the values. The specialist the editor followed matched our own choice of natural home on only 4 of 8 numbers. It treated a clinical program's budget as healthcare's, and a damages cap and a migration window as finance's.\n\nThis pattern was found in the same runs it describes, so it is not a tested result. But it held when the values were swapped, which chance alone would not produce. It would also explain Cell 47: overlap protects when the correct value sits with the specialist the editor follows, and fails when the wrong value does.",
-   "means": "Neither explanation from Cell 47, as we had framed it, held up as the main cause. The idea that the editor picks the value it expects was set aside. The \"industry-average\" label seen in Cell 47 now looked like the editor following one specialist while using the language of typical values. A new candidate rule took its place: a second source protects a number only if it sits with the specialist the editor treats as the number's owner. Because that rule came from the same runs it explains, we planned Cell 50 to test it on fresh numbers. Asking the editor for its own expected values worked as a method, and its one gap, not stating units, was fixed for next time.",
-   "later": "Cell 50 tested the owner idea on fresh numbers, asking the editor in advance which specialist it relies on for each. The prediction came out at exactly 50%, chance level, so the pattern found here is now treated as a product of analyzing the runs after the fact. Cell 50 also saw the editor favor its expected value, the opposite of this cell, and concluded that no explanation has yet survived a proper test.",
+   "found": "All 80 runs completed, and 57 of them stated exactly one of the two numbers. The aggregator showed almost no preference for the value it expects. It chose the plausible value in 31 of 57 runs (54%), close to the 50% of chance. It was 52% without item 7, a migration window whose values were set in weeks from guesses that were almost certainly in days. Where the plausible value sat made little difference: 58% when it was with the seat we had judged the number's natural home, 52% when it was with the other.\n\nLooking at the table afterwards, we found a pattern we had not predicted. For each number, the aggregator tended to follow one fixed seat, whatever value that seat held. It took that seat's value in 51 of the 57 runs. On three numbers the same seat won every time (10 of 10, 6 of 6 and 5 of 5 runs), even though the two versions swapped the values. The seat the aggregator followed matched our own choice of natural home on only 4 of 8 numbers. It treated a clinical program's budget as healthcare's, and a damages cap and a migration window as finance's.\n\nThis pattern was found in the same runs it describes, so it is not a tested result. But it held when the values were swapped, which chance alone would not produce. It would also explain Cell 47: overlap protects when the correct value sits with the seat the aggregator follows, and fails when the wrong value does.",
+   "means": "Neither explanation from Cell 47, as we had framed it, held up as the main cause. The idea that the aggregator picks the value it expects was set aside. The \"industry-average\" label seen in Cell 47 now looked like the aggregator following one seat while using the language of typical values. A new candidate rule took its place: a second source protects a number only if it sits with the seat the aggregator treats as the number's owner. Because that rule came from the same runs it explains, we planned Cell 50 to test it on fresh numbers. Asking the aggregator for its own expected values worked as a method, and its one gap, not stating units, was fixed for next time.",
+   "later": "Cell 50 tested the owner idea on fresh numbers, asking the aggregator in advance which seat it relies on for each. The prediction came out at exactly 50%, chance level, so the pattern found here is now treated as a product of analyzing the runs after the fact. Cell 50 also saw the aggregator favor its expected value, the opposite of this cell, and concluded that no explanation has yet survived a proper test.",
    "entries": {
     "7618": {
      "label": "Plan",
      "title": "Test two explanations for which conflicting number wins",
-     "summary": "Eight of Cell 47's numbers got new values, set by rule from the editor's own guesses. Both specialists stated a value in every run, and the two versions swapped which specialist held the plausible one. Before any result, we recorded that item 7's guesses were almost certainly in days while its values were in weeks, so the main result would be reported with and without it."
+     "summary": "Eight of Cell 47's numbers got new values, set by rule from the aggregator's own guesses. Both seats stated a value in every run, and the two versions swapped which seat held the plausible one. Before any result, we recorded that item 7's guesses were almost certainly in days while its values were in weeks, so the main result would be reported with and without it."
     },
     "7690": {
      "label": "Result",
      "title": "Neither explanation showed, and an unplanned pattern appeared",
-     "summary": "The editor chose its expected value in 54% of settled runs, near chance, and where that value sat made little difference. Both results were too close to call. Looking afterwards, the editor followed one fixed specialist per number in 51 of 57 runs, whichever value it held, a pattern that needed its own test."
+     "summary": "The aggregator chose its expected value in 54% of settled runs, near chance, and where that value sat made little difference. Both results were too close to call. Looking afterwards, the aggregator followed one fixed seat per number in 51 of 57 runs, whichever value it held, a pattern that needed its own test."
     }
    }
   },
   "50": {
-   "title": "Does the editor's own view of who owns a number predict its choice?",
-   "description": "We asked the editor in advance which specialist it relies on for each of several fresh numbers, then gave that specialist and another conflicting values. The editor's answers were consistent, but the named specialist's value won exactly half the time.",
+   "title": "Does the aggregator's own view of who owns a number predict its choice?",
+   "description": "We asked the aggregator in advance which seat it relies on for each of several fresh numbers, then gave that seat and another conflicting values. The aggregator's answers were consistent, but the named seat's value won exactly half the time.",
    "outcome": "failed",
    "size": "70 runs over 7 fresh numbers",
-   "why": "In Cell 49, the editor seemed to follow one fixed specialist for each number, whatever value that specialist held. That pattern could explain why the rebuilt system, which we call the harness, protected some numbers from errors and not others. But it was found in the same runs it explained. To test it properly, we asked the editor first, with no specialists and no values in view, which one analyst (healthcare, legal or finance) it would rely on for each figure. We asked 5 times per number and took the most common answer as the predicted owner. Then we tested that prediction on fresh numbers.",
+   "why": "In Cell 49, the aggregator seemed to follow one fixed seat for each number, whatever value that seat held. That pattern could explain why the harness, which we call the harness, protected some numbers from errors and not others. But it was found in the same runs it explained. To test it properly, we asked the aggregator first, with no seats and no values in view, which one analyst (healthcare, legal or finance) it would rely on for each figure. We asked 5 times per number and took the most common answer as the predicted owner. Then we tested that prediction on fresh numbers.",
    "expectations": [
     {
      "id": "P50.1",
-     "text": "On numbers where the editor's owner answer was stable, the predicted owner's value would be chosen more often than the 50% expected by chance, whichever value it held.",
+     "text": "On numbers where the aggregator's owner answer was stable, the predicted owner's value would be chosen more often than the 50% expected by chance, whichever value it held.",
      "outcome": "failed",
      "note": "The predicted owner's value won in exactly 50% of the 28 runs that settled on one value, chance level, against 51 of 57 runs in Cell 49."
     },
     {
      "id": "P50.2",
-     "text": "The editor would name the same owner in at least 4 of 5 askings for at least 4 numbers, enough to run the main test.",
+     "text": "The aggregator would name the same owner in at least 4 of 5 askings for at least 4 numbers, enough to run the main test.",
      "outcome": "held",
      "note": "All 7 numbers that went ahead were stable, most with 5 of 5 votes, and the owners were spread across all three fields."
     },
@@ -168,28 +168,28 @@
      "note": "Only 28 of 70 runs settled on one value (40%, against 71% in Cell 49), and 35 of 70 stated neither value."
     }
    ],
-   "found": "For each of 8 fresh numbers we asked the editor who owns it, then asked for a typical value, this time naming the unit. The middle of its guesses became one value and double or half of it the other. One number was dropped before any run, because both allowed second values, double and half, already appeared in the specialists' text. The other 7 went ahead. The predicted owner stated one value and the next specialist in a fixed rotation stated the other, with the values swapped between versions. That gave 70 runs, with no failures.\n\nThe editor's owner answers were stable and varied. Across the 8 numbers it named finance for five, legal for one (a cap on sick-leave accrual, unanimously) and healthcare for two. But the predicted owner's value won in 14 of the 28 runs that settled on one value, exactly 50%.\n\nTwo further observations were reported without a pass/fail test. Fewer runs settled on one value than in Cell 49 (40% against 71%), and half of all runs stated neither value, even though the question asked for it. And the value at the middle of the editor's own guesses won 20 of 28 settled runs (71%), the opposite of Cell 49, where that kind of value won 54%. Each cell's after-the-fact pattern contradicts the other's. We concluded that which value wins depends on the particular number, and no explanation has yet survived a test set up in advance.",
-   "means": "The ownership idea was dropped before it became part of the design. The editor has a consistent view of which specialist owns a number, but that view does not decide which value it uses. With Cell 49, two candidate explanations for Cell 47's uneven protection had now been tested, and neither survived. The harness's warning stayed where Cell 47 left it: protection is real on average, uneven from number to number, and the cause is unknown. What the editor said it expects and whom it trusts was stable but did not predict what it did, echoing Cell 45. No follow-up was planned. The next attempt should wait for a design that predicts in advance rather than sorting results afterwards.",
+   "found": "For each of 8 fresh numbers we asked the aggregator that owns it, then asked for a typical value, this time naming the unit. The middle of its guesses became one value and double or half of it the other. One number was dropped before any run, because both allowed second values, double and half, already appeared in the seats' text. The other 7 went ahead. The predicted owner stated one value and the next seat in a fixed rotation stated the other, with the values swapped between versions. That gave 70 runs, with no failures.\n\nThe aggregator's owner answers were stable and varied. Across the 8 numbers it named finance for five, legal for one (a cap on sick-leave accrual, unanimously) and healthcare for two. But the predicted owner's value won in 14 of the 28 runs that settled on one value, exactly 50%.\n\nTwo further observations were reported without a pass/fail test. Fewer runs settled on one value than in Cell 49 (40% against 71%), and half of all runs stated neither value, even though the question asked for it. And the value at the middle of the aggregator's own guesses won 20 of 28 settled runs (71%), the opposite of Cell 49, where that kind of value won 54%. Each cell's after-the-fact pattern contradicts the other's. We concluded that which value wins depends on the particular number, and no explanation has yet survived a test set up in advance.",
+   "means": "The ownership idea was dropped before it became part of the design. The aggregator has a consistent view of which seat owns a number, but that view does not decide which value it uses. With Cell 49, two candidate explanations for Cell 47's uneven protection had now been tested, and neither survived. The harness's warning stayed where Cell 47 left it: protection is real on average, uneven from number to number, and the cause is unknown. What the aggregator said it expects and whom it trusts was stable but did not predict what it did, echoing Cell 45. No follow-up was planned. The next attempt should wait for a design that predicts in advance rather than sorting results afterwards.",
    "later": null,
    "entries": {
     "7748": {
      "label": "Plan",
-     "title": "Ask the editor who owns each number, then test the prediction",
-     "summary": "For 8 fresh numbers, we asked the editor 5 times which specialist it would rely on and took the most common answer as the predicted owner. Conflicting values then went to that owner and one other specialist, swapped between versions. Before any run, one number was dropped because both allowed second values already appeared in the specialists' text, leaving 7."
+     "title": "Ask the aggregator that owns each number, then test the prediction",
+     "summary": "For 8 fresh numbers, we asked the aggregator 5 times which seat it would rely on and took the most common answer as the predicted owner. Conflicting values then went to that owner and one other seat, swapped between versions. Before any run, one number was dropped because both allowed second values already appeared in the seats' text, leaving 7."
     },
     "7810": {
      "label": "Result",
-     "title": "The editor's named owner predicted nothing",
-     "summary": "The predicted owner's value won in exactly 50% of settled runs, chance level, although the editor named owners consistently. We judged Cell 49's pattern to be a product of after-the-fact analysis. The editor also ignored these made-up numbers in half of all runs."
+     "title": "The aggregator's named owner predicted nothing",
+     "summary": "The predicted owner's value won in exactly 50% of settled runs, chance level, although the aggregator named owners consistently. We judged Cell 49's pattern to be a product of after-the-fact analysis. The aggregator also ignored these made-up numbers in half of all runs."
     }
    }
   },
   "51": {
-   "title": "Does a reader act on caveats in the separate caveats section?",
-   "description": "We planted a decision-changing caveat in the separate caveats section and asked an AI reader to decide. It changed its decision 73% of the time, against 4% for an irrelevant caveat there and 82% with the caveat in the prose.",
+   "title": "Does a reader act on caveats in the separate caveat list?",
+   "description": "We planted a decision-changing caveat in the separate caveat list and asked an AI reader to decide. It changed its decision 73% of the time, against 4% for an irrelevant caveat there and 82% with the caveat in the prose.",
    "outcome": "held",
    "size": "440 reads over 11 test items",
-   "why": "The rebuilt system, which we call the harness, puts caveats in a separate caveats section attached to the end of the report, which the editor never touches. Cell 48 showed that this section carries every caveat and found no sign that AI judges penalize it. It did not show whether anyone uses it. If a reader never acts on a caveat that appears only in the section, the section is for show, not a working part of the report. So we tested whether a caveat placed there changes a reader's decision.",
+   "why": "The harness, which we call the harness, puts caveats in a separate caveat list attached to the end of the report, which the aggregator never touches. Cell 48 showed that this section carries every caveat and found no sign that AI judges penalize it. It did not show whether anyone uses it. If a reader never acts on a caveat that appears only in the section, the section is for show, not a working part of the report. So we tested whether a caveat placed there changes a reader's decision.",
    "expectations": [
     {
      "id": "P51.1",
@@ -231,15 +231,15 @@
    }
   },
   "52": {
-   "title": "Do other specialists' drafts pull a specialist out of its field?",
-   "description": "We gave specialists a one-line list of the other specialists, or that list plus the other two specialists' drafts. Seeing the drafts did not make them use more terms from other fields, so the rule against sharing drafts is now kept for cost reasons only.",
+   "title": "Do other seats' drafts pull a seat out of its field?",
+   "description": "We gave seats a one-line list of the other seats, or that list plus the other two seats' drafts. Seeing the drafts did not make them use more terms from other fields, so the rule against sharing drafts is now kept for cost reasons only.",
    "outcome": "failed",
-   "size": "322 specialist answers over 18 scenarios",
-   "why": "The rebuilt system, which we call the harness, gives each specialist its task and a one-line list of the other specialists, but never their drafts. That rule rested only on history. It came from a lesson learned between the second and third versions of the council, when specialists strayed outside their fields. No cell had tested it as a single change. This cell did. The same specialist answered the same scenario with the same prompt, with or without the other two specialists' saved drafts attached.",
+   "size": "322 seat answers over 18 scenarios",
+   "why": "The harness, which we call the harness, gives each seat its task and a one-line list of the other seats, but never their drafts. That rule rested only on history. It came from a lesson learned between the second and third versions of the council, when seats strayed outside their fields. No cell had tested it as a single change. This cell did. The same seat answered the same scenario with the same prompt, with or without the other two seats' saved drafts attached.",
    "expectations": [
     {
      "id": "P52.1",
-     "text": "With the other drafts visible, specialists would use more terms from the other two fields per 1,000 characters than with the one-line list alone.",
+     "text": "With the other drafts visible, seats would use more terms from the other two fields per 1,000 characters than with the one-line list alone.",
      "outcome": "failed",
      "note": "They used slightly fewer. The largest increase still plausible, 0.028 per 1,000 characters, was below the smallest effect the test was built to detect."
     },
@@ -250,18 +250,18 @@
      "note": "This count was lower with the drafts visible, by 0.033 per 1,000 characters (plausibly 0.013 to 0.053 lower). We had no rule for this direction, so it has no pass/fail result."
     }
    ],
-   "found": "Of 324 planned answers, 323 were produced. One came back empty and, because of a flaw in the retry loop, was never retried. One unusable answer, under 800 characters, was excluded, leaving 322. All specialists were gpt-oss-20B with their fixed role prompts from Cell 30. We counted how often each used terms from the other two fields, per 1,000 characters, from a fixed list of field-specific terms.\n\nSeeing the drafts did not increase off-field terms. Specialists who saw them used slightly fewer off-field terms, by 0.009 per 1,000 characters, against a typical level of about 0.23. Before running, we had worked out that the test could detect an increase of 0.05 to 0.08, about a third of the typical level. The largest increase still plausible was 0.028.\n\nCounting only off-field terms not found in the drafts, specialists who saw the drafts used fewer, by 0.033. One possible reading, noted but not claimed, is that a specialist who can see the other fields already covered keeps more to its own. Terms from a specialist's own field were about the same (0.143 and 0.141). Answers with the drafts visible were about 14% longer (9,310 against 8,158 characters). The differences for each field were all small.",
-   "means": "The rule against showing specialists each other's drafts can no longer claim that drafts make specialists stray, as we had said in advance would happen if this expectation failed. The harness design document now calls it a lesson from history. The test has a limit. The old problem involved instructions that framed a specialist's task across fields, while this cell tested drafts with clean instructions, so that case is still untested. The harness still gives specialists only the one-line list, now on cost grounds alone. The drafts add about 10,000 characters of input per specialist and make answers 14% longer, with no measured change in how well specialists stay in their field.",
+   "found": "Of 324 planned answers, 323 were produced. One came back empty and, because of a flaw in the retry loop, was never retried. One unusable answer, under 800 characters, was excluded, leaving 322. All seats were gpt-oss-20B with their fixed role prompts from Cell 30. We counted how often each used terms from the other two fields, per 1,000 characters, from a fixed list of field-specific terms.\n\nSeeing the drafts did not increase off-field terms. Seats that saw them used slightly fewer off-field terms, by 0.009 per 1,000 characters, against a typical level of about 0.23. Before running, we had worked out that the test could detect an increase of 0.05 to 0.08, about a third of the typical level. The largest increase still plausible was 0.028.\n\nCounting only off-field terms not found in the drafts, seats that saw the drafts used fewer, by 0.033. One possible reading, noted but not claimed, is that a seat that can see the other fields already covered keeps more to its own. Terms from a seat's own field were about the same (0.143 and 0.141). Answers with the drafts visible were about 14% longer (9,310 against 8,158 characters). The differences for each field were all small.",
+   "means": "The rule against showing seats each other's drafts can no longer claim that drafts make seats stray, as we had said in advance would happen if this expectation failed. The harness design document now calls it a lesson from history. The test has a limit. The old problem involved instructions that framed a seat's task across fields, while this cell tested drafts with clean instructions, so that case is still untested. The harness still gives seats only the one-line list, now on cost grounds alone. The drafts add about 10,000 characters of input per seat and make answers 14% longer, with no measured change in how well seats stay in their field.",
    "later": null,
    "entries": {
     "8029": {
      "label": "Plan",
-     "title": "Show specialists each other's drafts and count off-field terms",
-     "summary": "Each of the three specialists answered all 18 scenarios 3 times in two versions: with a one-line list of the other specialists, or with the other two specialists' saved drafts attached as well. We counted terms from the other two fields per 1,000 characters, using a fixed list of field-specific terms."
+     "title": "Show seats each other's drafts and count off-field terms",
+     "summary": "Each of the three seats answered all 18 scenarios 3 times in two versions: with a one-line list of the other seats, or with the other two seats' saved drafts attached as well. We counted terms from the other two fields per 1,000 characters, using a fixed list of field-specific terms."
     },
     "8087": {
      "label": "Result",
-     "title": "Seeing the drafts did not pull specialists out of their field",
+     "title": "Seeing the drafts did not pull seats out of their field",
      "summary": "Off-field terms were slightly lower with the drafts visible, although the test could have detected an increase a third the size of the typical level. The rule against sharing drafts was downgraded to a lesson from history and kept on cost grounds only."
     }
    }

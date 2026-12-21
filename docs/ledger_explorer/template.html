@@ -5,14 +5,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --paper:#F2F4F3; --surface:#FFFFFF; --surface-2:#E9EDEC; --ink:#171D21; --ink-2:#4C575D; --ink-3:#737D82;
-  --line:#D3DAD8; --line-2:#C0C9C6;
+  --paper:#F2F4F3; --surface:#FFFFFF; --surface-2:#E9EDEC; --ink:#171D21; --ink-2:#4C575D; --ink-3:#5C666B;
+  --line:#D3DAD8; --line-2:#C0C9C6; --control:#7E878C;
   --accent:#1E6B74; --accent-ink:#FFFFFF; --accent-soft:#DCEBEC;
-  --amber:#8F6114; --amber-soft:#F3E7D0;
-  --ok:#2C7A4B; --ok-soft:#D9EDDF;
-  --bad:#B0413A; --bad-soft:#F4DBD8;
-  --ne:#86661B; --ne-soft:#F1E6C8;
-  --neutral:#646D74; --neutral-soft:#E3E7E6;
+  --amber:#7D5410; --amber-soft:#F3E7D0;
+  --ok:#256B41; --ok-soft:#D9EDDF;
+  --bad:#9E3A33; --bad-soft:#F4DBD8;
+  --ne:#755812; --ne-soft:#F1E6C8;
+  --neutral:#586066; --neutral-soft:#E3E7E6;
   --shadow:0 1px 2px rgba(23,29,33,.06),0 4px 14px rgba(23,29,33,.06);
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
@@ -20,8 +20,8 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#111618; --surface:#181F22; --surface-2:#1F282C; --ink:#E3E8E6; --ink-2:#A9B3B1; --ink-3:#838E92;
-    --line:#2A3438; --line-2:#364247;
+    --paper:#111618; --surface:#181F22; --surface-2:#1F282C; --ink:#E3E8E6; --ink-2:#A9B3B1; --ink-3:#8F9A9E;
+    --line:#2A3438; --line-2:#364247; --control:#66757B;
     --accent:#63B6BE; --accent-ink:#0E1517; --accent-soft:#1E3437;
     --amber:#D9A34A; --amber-soft:#3A2D14;
     --ok:#6DC28E; --ok-soft:#173A26;
@@ -32,8 +32,8 @@
   }
 }
 :root[data-theme="dark"]{
-  --paper:#111618; --surface:#181F22; --surface-2:#1F282C; --ink:#E3E8E6; --ink-2:#A9B3B1; --ink-3:#838E92;
-  --line:#2A3438; --line-2:#364247;
+  --paper:#111618; --surface:#181F22; --surface-2:#1F282C; --ink:#E3E8E6; --ink-2:#A9B3B1; --ink-3:#8F9A9E;
+  --line:#2A3438; --line-2:#364247; --control:#66757B;
   --accent:#63B6BE; --accent-ink:#0E1517; --accent-soft:#1E3437;
   --amber:#D9A34A; --amber-soft:#3A2D14;
   --ok:#6DC28E; --ok-soft:#173A26;
@@ -53,6 +53,10 @@ h1,h2,h3,h4{text-wrap:balance;margin:0}
 p{margin:0}
 .wrap{max-width:1280px;margin:0 auto}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--surface);color:var(--accent);border:2px solid var(--accent);border-radius:6px;padding:8px 14px;font-weight:600}
+.skip:focus{top:12px}
+main:focus,h1[tabindex="-1"]:focus{outline:none}
 
 /* ---------- top bar ---------- */
 .topbar{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding-block:16px 14px;border-bottom:1px solid var(--line)}
@@ -63,10 +67,10 @@ p{margin:0}
 .nav a{text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:500;padding:6px 11px;border-radius:6px}
 .nav a:hover{background:var(--surface-2);color:var(--ink)}
 .nav a[aria-current="page"]{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line-2)}
-.nav-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--surface);border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink)}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--control);background:var(--surface);border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13.5px;font-weight:500;text-decoration:none;color:var(--ink)}
 .nav-btn:hover{border-color:var(--accent);color:var(--accent)}
 .nav-btn[disabled]{opacity:.45;cursor:default}
-.nav-btn[disabled]:hover{border-color:var(--line-2);color:inherit}
+.nav-btn[disabled]:hover{border-color:var(--control);color:inherit}
 .subbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:14px 0}
 .subbar .spacer{flex:1}
 
@@ -83,12 +87,14 @@ p{margin:0}
 .o-notrun{background:transparent;color:var(--neutral);border:1px dashed var(--line-2)}
 .o-notrun::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
 .o-measured{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
-.sq{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--neutral-soft);border:1px solid var(--line-2);flex:none}
+.sq{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:3px;background:var(--neutral-soft);border:1px solid var(--control);flex:none;font:700 10px/1 var(--sans);font-style:normal;color:var(--surface)}
+.sq::after{content:""}
+.sq.e-held::after{content:"\2713"}.sq.e-partly::after{content:"~"}.sq.e-failed::after{content:"\2715"}.sq.e-unclear::after{content:"?"}.sq.e-none::after{content:"\2013";color:var(--ink-3)}
 .sq.e-held{background:var(--ok);border-color:var(--ok)}
 .sq.e-partly{background:linear-gradient(135deg,var(--ok) 0 50%,var(--ne) 50% 100%);border-color:var(--ne)}
 .sq.e-failed{background:var(--bad);border-color:var(--bad)}
 .sq.e-unclear{background:var(--ne);border-color:var(--ne)}
-.sq.e-none{background:transparent;border-style:dashed}
+.sq.e-none{background:transparent;border-style:dashed;border-color:var(--control)}
 .chip-e{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
 .kind{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--neutral-soft);color:var(--neutral);white-space:nowrap}
 .cell-no{font-family:var(--mono);font-weight:500;color:var(--accent);white-space:nowrap}
@@ -110,20 +116,17 @@ p{margin:0}
 .legend div{display:flex;align-items:center;gap:8px;min-width:0}
 .legend b{font-family:var(--mono);font-weight:500;color:var(--ink);font-size:12.5px;margin-left:auto;font-variant-numeric:tabular-nums}
 .legend i{width:10px;height:10px;border-radius:2px;flex:none}
-.c-held{background:var(--ok)}.c-mixed{background:linear-gradient(90deg,var(--ok) 0 50%,var(--bad) 50%)}.c-failed{background:var(--bad)}.c-unclear{background:var(--ne)}.c-stopped{background:var(--neutral)}.c-notrun{background:var(--line-2)}.c-measured{background:var(--accent)}
+.c-held{background:var(--ok)}.c-mixed{background:linear-gradient(90deg,var(--ok) 0 50%,var(--bad) 50%)}.c-failed{background:var(--bad)}.c-unclear{background:var(--ne)}.c-stopped{background:var(--neutral)}.c-notrun{background:var(--control)}.c-measured{background:var(--accent)}
 
 /* ---------- index: controls + table ---------- */
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;background:var(--paper);z-index:3;padding-block:12px;border-bottom:1px solid var(--line)}
-.search{flex:1 1 260px;min-width:200px;border:1px solid var(--line-2);background:var(--surface);border-radius:6px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink)}
+.search{flex:1 1 260px;min-width:200px;border:1px solid var(--control);background:var(--surface);border-radius:6px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink)}
 .search::placeholder{color:var(--ink-3)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip{border:1px solid var(--control);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip .n{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chip[aria-pressed="true"] .n{color:inherit;opacity:.7}
-.sort{display:flex;gap:2px;border:1px solid var(--line-2);border-radius:6px;overflow:hidden;background:var(--surface)}
-.sort button{border:0;background:transparent;padding:6px 10px;font-size:13px;cursor:pointer}
-.sort button[aria-pressed="true"]{background:var(--surface-2);font-weight:600}
 .count{font-size:12.5px;color:var(--ink-3);margin-left:auto;font-variant-numeric:tabular-nums}
 .ledger{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
 .ledger-scroll{overflow-x:auto}
@@ -133,6 +136,8 @@ table.list th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;col
 table.list td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 table.list tr.row{cursor:pointer}
 table.list tr.row:hover td{background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface))}
+td.c-title a.row-link{color:inherit;text-decoration:none}
+table.list tr.row:hover a.row-link{text-decoration:underline;text-decoration-color:var(--accent)}
 table.list tr.row:last-child td{border-bottom:0}
 td.c-id{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--accent);white-space:nowrap;width:72px}
 td.c-title{font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.3}
@@ -244,7 +249,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
 /* ---------- rail ---------- */
 .rail{display:flex;flex-direction:column;gap:14px;position:sticky;top:18px}
 .rail .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.rail h4{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.rail h3{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
 .rail ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .rail li{font-size:13.5px;line-height:1.45}
 .rail .claim a{color:var(--ink);text-decoration:none;display:block}
@@ -369,12 +374,88 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
   .legend{grid-template-columns:1fr}
   .pager a{max-width:100%}
 }
+
+/* ---------- landing page ---------- */
+.home{position:relative;isolation:isolate}
+.home-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.home .topbar{border-bottom-color:transparent}
+.motion-toggle{position:fixed;right:16px;bottom:16px;z-index:5;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--control);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:500 13px var(--sans);cursor:pointer;box-shadow:var(--shadow)}
+.motion-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.motion-toggle svg{width:12px;height:12px;fill:currentColor}
+.h-sec{max-width:880px;margin:0 auto;padding-block:clamp(72px,14vh,140px)}
+.h-hero{min-height:calc(100vh - 90px);min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;padding-block:48px 64px;max-width:880px;margin:0 auto}
+.h-hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(36px,5.6vw,64px);line-height:1.04;letter-spacing:-.022em;margin-top:14px;max-width:16ch}
+.h-lead{margin-top:20px;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--ink-2);max-width:56ch}
+.h-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.h-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--control);background:var(--surface);color:var(--ink)}
+.h-btn:hover{border-color:var(--accent);color:var(--accent)}
+.h-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.h-btn.primary:hover{filter:brightness(1.08);color:var(--accent-ink)}
+.h-btn:focus-visible,.motion-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.h-hint{margin-top:56px;font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:8px}
+.h-hint i{display:inline-block;width:1px;height:28px;background:var(--line-2)}
+.h-sec h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.015em;margin-top:12px;max-width:22ch}
+.h-sec p{font-size:17px;line-height:1.65;color:var(--ink-2);max-width:62ch;margin:16px 0 0}
+.h-sec p strong{color:var(--ink);font-weight:600}
+.h-card{background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,4vw,40px);box-shadow:var(--shadow);backdrop-filter:blur(6px)}
+.org{margin:40px 0 0;display:flex;flex-direction:column;align-items:center}
+.seat,.chief{border:1px solid var(--line-2);border-radius:10px;padding:14px 16px;background:var(--surface);text-align:center}
+.seat .r,.chief .r{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.seat .m,.chief .m{font-family:var(--serif);font-size:18px;font-weight:600;margin-top:4px}
+.seat .d,.chief .d{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+.chief{border-color:var(--accent);background:var(--accent-soft);max-width:400px;width:100%}
+.chief .r{color:var(--accent)}
+.org-top{position:relative;margin-bottom:48px}
+.org-top::after{content:'';position:absolute;left:50%;bottom:-25px;height:24px;border-left:2px solid var(--line-2)}
+.org-kids{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
+.org-kids::before{content:'';position:absolute;top:-24px;left:calc((100% - 32px) / 6);right:calc((100% - 32px) / 6);border-top:2px solid var(--line-2)}
+.org-kids li{position:relative}
+.org-kids li::before{content:'';position:absolute;top:-24px;left:50%;height:23px;border-left:2px solid var(--line-2)}
+.h-finds{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px}
+.h-find{border-top:3px solid var(--accent);padding-top:12px}
+.h-find h3{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.3}
+.h-sec .h-find p{font-size:15.5px;line-height:1.6;margin:6px 0 0}
+.h-note{border-left:3px solid var(--amber);padding:2px 0 2px 14px;margin-top:24px!important;font-size:15.5px!important}
+.h-end{text-align:center}
+.h-end h2,.h-end p{margin-left:auto;margin-right:auto}
+.h-end .h-ctas{justify-content:center}
+/* sections build as they scroll in; only when motion is allowed (set by script) */
+.reveal-on .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal-on .rv.in,.reveal-on .rv:focus-within{opacity:1;transform:none}
+.reveal-on .org-kids .rv:nth-child(2){transition-delay:.12s}
+.reveal-on .org-kids .rv:nth-child(3){transition-delay:.24s}
+@media (max-width:700px){
+  .org{align-items:stretch}
+  .chief{max-width:none}
+  .org-top::after{left:22px}
+  .org-kids{grid-template-columns:1fr;padding-left:44px;gap:12px}
+  .org-kids::before{left:22px;right:auto;top:-24px;bottom:40px;border-top:0;border-left:2px solid var(--line-2)}
+  .org-kids li::before{top:40px;left:-22px;width:21px;height:0;border-left:0;border-top:2px solid var(--line-2)}
+  .seat{text-align:left}
+  .h-finds{grid-template-columns:1fr}
+  .motion-toggle{right:10px;bottom:10px}
+}
+
+/* ---------- glossary terms in running text ---------- */
+.gl-term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline dotted var(--accent);text-decoration-thickness:1.5px;text-underline-offset:3px;border-radius:2px}
+.gl-term:hover,.gl-term[aria-expanded="true"]{color:var(--accent)}
+.gl-term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gl-pop{position:fixed;z-index:50;display:block;width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);padding:12px 14px;font:400 14px/1.5 var(--sans);text-align:left;letter-spacing:0;text-transform:none}
+.gl-pop[hidden]{display:none}
+.gl-pop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gl-pop .t{display:block;font-weight:600;margin-bottom:4px}
+.gl-pop .d{display:block;color:var(--ink-2)}
+.gl-pop .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px}
+.gl-pop .row a{color:var(--accent)}
+.gl-pop .x{border:0;background:none;color:var(--ink-3);cursor:pointer;font:inherit;padding:2px 4px}
+.gl-pop .x:hover{color:var(--ink)}
 </style>
 <style>
 /*__DATA_CSS__*/
 </style>
 
-<div class="wrap" id="app" aria-live="polite"></div>
+<div class="wrap" id="app"></div>
+<div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script id="ledger-data" type="application/json">/*__DATA__*/</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
@@ -397,16 +478,30 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
   const haveMarked = typeof marked !== 'undefined';
   if (haveMarked) marked.use({ gfm: true, breaks: false });
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  function md(src){
+  function md(src, base){
     if (!src) return '';
     src = src.replace(/([^\n|])\n(\|)/g, '$1\n\n$2');
     let html;
     try { html = haveMarked ? marked.parse(src) : '<pre>' + esc(src) + '</pre>'; }
     catch(e){ html = '<pre>' + esc(src) + '</pre>'; }
-    return html.replace(/<table>/g, '<div class="tbl"><table>').replace(/<\/table>/g, '</table></div>');
+    html = html.replace(/<table>/g, '<div class="tbl"><table>').replace(/<\/table>/g, '</table></div>');
+    if (base) {
+      const lv = [...html.matchAll(/<h([1-6])\b/g)].map(m => +m[1]);
+      const shift = lv.length ? base - Math.min(...lv) : 0;
+      if (shift) html = html.replace(/<(\/?)h([1-6])\b/g, (m, sl, l) => `<${sl}h${Math.max(1, Math.min(6, +l + shift))}`);
+    }
+    return html;
   }
   function go(hash){ location.hash = hash; }
-  Object.assign(window, { DATA, md, esc, go });
+  // One persistent status region reads short updates aloud (result counts).
+  const srStatus = document.getElementById('sr-status');
+  let annTimer = 0;
+  function announce(msg, delay){
+    clearTimeout(annTimer);
+    annTimer = setTimeout(() => { if (!srStatus) return; srStatus.textContent = ''; setTimeout(() => { srStatus.textContent = msg; }, 60); }, delay || 0);
+  }
+  let focusTarget = null; // set by a view that scrolls to an item named in the address
+  Object.assign(window, { DATA, md, esc, go, announce });
 
   // ---------------- vocabulary
   const OUTCOME = {
@@ -477,7 +572,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
       .replace(/\s*\((?:[^()]*\d{4}-\d{2}-\d{2}[^()]*)\)\s*/g,' ').replace(/^[\s—\-–:]+/,'').trim();
   }
   const outcomeChip = o => { const x = OUTCOME[o] || OUTCOME.measured; return `<span class="chip-o ${x.cls}" title="${esc(x.hint)}">${esc(x.label)}</span>`; };
-  const expChip = o => { const x = EXP[o] || EXP['not-graded']; return `<span class="chip-e"><i class="sq ${x.cls}"></i>${esc(x.label)}</span>`; };
+  const expChip = o => { const x = EXP[o] || EXP['not-graded']; return `<span class="chip-e"><i class="sq ${x.cls}" aria-hidden="true"></i>${esc(x.label)}</span>`; };
   function claimsFor(id){ return claims.filter(it => (it.cells || []).includes(id)); }
   function relatedOf(s){ const p = s.plain; return (p && Array.isArray(p.related) && p.related.length ? p.related : s.related || []).filter(id => cellsById[id]); }
   function studiesFor(id){ return studies.filter(s => relatedOf(s).includes(id)); }
@@ -493,33 +588,33 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
     if (h === 'claims' || h.startsWith('claims/')) return { view: 'claims', id: h.split('/')[1] };
     if (h === 'glossary' || h.startsWith('glossary/')) return { view: 'glossary', id: h.split('/')[1] };
     if (h === 'paper') return { view: 'paper' };
+    if (h === '' || h === 'home') return { view: 'home' };
     if (h === 'harness' || h.startsWith('harness/')) return { view: 'harness', id: h.split('/')[1] };
     return { view: 'index' };
   }
   window.addEventListener('hashchange', render);
 
-  function topbar(active){
-    return `<header class="topbar">
+  // Every view is: skip link, header, <main id="main">, footer. topbar() opens
+  // <main> and footer() closes it; the landing page writes its own <main>.
+  function topbar(active, ownMain){
+    return `<a class="skip" href="#main">Skip to content</a><header class="topbar">
       <a class="brand" href="#"><span class="name">Council of Experts</span><span class="sub">The research notebook, in plain language</span></a>
       <nav class="nav" aria-label="Sections">
-        <a href="#" ${active === 'index' ? 'aria-current="page"' : ''}>All cells</a>
+        <a href="#cells" ${active === 'index' ? 'aria-current="page"' : ''}>Experiments</a>
         <a href="#paper" ${active === 'paper' ? 'aria-current="page"' : ''}>The paper</a>
         <a href="#harness" ${active === 'harness' ? 'aria-current="page"' : ''}>The harness</a>
-        <a href="#claims" ${active === 'claims' ? 'aria-current="page"' : ''}>What we claim today</a>
         <a href="#glossary" ${active === 'glossary' ? 'aria-current="page"' : ''}>Glossary</a>
       </nav>
-    </header>`;
+    </header>${ownMain ? '' : '<main id="main" tabindex="-1">'}`;
   }
-  function footer(){
-    return `<footer class="footer">
-      <span>Written from the project's lab notebook (RUNBOOK_PAPER_HARDENING.md, ${DATA.source_lines.toLocaleString()} lines) and its claims file (docs/STATUS.md). Built ${esc(fmtDate(DATA.generated, true))}.</span>
-      <span>Every explanation links to the original notebook text it was written from. The earlier technical edition of this ledger, as published on 15 September 2026, is kept as an archived copy.</span>
+  function footer(ownMain){
+    return `${ownMain ? '' : '</main>'}<footer class="footer">
       <span>Council of Experts is an independent research program by Sam Bobo. The full notebook, code and saved runs are in the <a href="https://github.com/srbobo/council-of-experts-research" rel="noopener">public repository</a>.</span>
     </footer>`;
   }
 
   // ---------------- index
-  const state = { q: '', filter: 'all', sort: 'cell' };
+  const state = { q: '', filter: 'all' };
   const hay = {};
   cells.forEach(c => {
     const p = plainOf(c);
@@ -536,7 +631,6 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
     const exps = cells.flatMap(c => plainOf(c).expectations || []);
     const concluded = cells.filter(c => !['not-run'].includes(plainOf(c).outcome) && c.entries.length).length;
     let list = cells.filter(matches);
-    if (state.sort === 'date') list = [...list].sort((a, b) => (a.registered || '9').localeCompare(b.registered || '9'));
     const total = cells.length;
     const barSegs = OUTCOME_ORDER.filter(o => counts[o]).map(o => `<span class="${OUTCOME[o].bar}" style="flex:${counts[o]}" title="${esc(OUTCOME[o].label)}: ${counts[o]}"></span>`).join('');
     const barLabel = OUTCOME_ORDER.filter(o => counts[o]).map(o => `${OUTCOME[o].label}: ${counts[o]}`).join(', ');
@@ -547,11 +641,9 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
           <div class="eyebrow">The lab notebook, in plain words</div>
           <h1>Every experiment we ran, what we expected, and what actually happened</h1>
           <div class="intro">
-            <p>The Council of Experts project tested a popular idea: ask several specialist AI models a question, then have one more model combine their answers into a single report. We built a small version on one machine and planned ${total} experiments on it between July and December 2026, of which ${concluded} ran far enough to report.</p>
-            <p>The paper now asks one question: do fine-tuned industry models in the specialist roles (Med42 for healthcare, Saul for law, Qwen-Open-Finance-R for finance) answer better than the editor model told to play each specialist? On 136 public multiple-choice questions, the latest experiments could not tell the two apart, in the <a href="#cell/70">plain pipeline</a> or in the <a href="#cell/69">rebuilt system</a>. The <a href="#paper">paper</a> gives the findings and what we recommend.</p>
-            <p>Each experiment is a numbered cell. Before running it, we wrote down what we expected and what result would prove us wrong. Afterwards we wrote down what happened, mistakes and changes of plan included. Open any row to read it, see the original notebook entries, and browse the saved model inputs and outputs.</p>
+            <p>Each row is one experiment ("cell"). Before it ran, we wrote down what we expected and what would prove us wrong. Afterwards we wrote down what happened, mistakes included. Open a row for the full record and the saved model runs.</p>
           </div>
-          <div class="links"><a class="nav-btn" href="#paper">Read the paper</a><a class="nav-btn" href="#harness">The harness we built</a><a class="nav-btn" href="#claims">What we claim today</a><a class="nav-btn" href="#glossary">Words we use</a><a class="nav-btn" href="#studies">Audits and side studies</a></div>
+          <div class="links"><a class="nav-btn" href="#paper">Read the paper</a><a class="nav-btn" href="#harness">The harness we built</a><a class="nav-btn" href="#glossary">Words we use</a></div>
         </div>
         <div class="panel">
           <div class="stats">
@@ -570,10 +662,6 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
           <button class="chip" id="f-all" data-filter="all" aria-pressed="${state.filter === 'all'}">All <span class="n">${total}</span></button>
           ${OUTCOME_ORDER.filter(o => counts[o]).map(o => `<button class="chip" id="f-${o}" data-filter="${o}" aria-pressed="${state.filter === o}">${esc(OUTCOME[o].label)} <span class="n">${counts[o]}</span></button>`).join('')}
         </div>
-        <div class="sort" role="group" aria-label="Order">
-          <button id="s-cell" data-sort="cell" aria-pressed="${state.sort === 'cell'}">By number</button>
-          <button id="s-date" data-sort="date" aria-pressed="${state.sort === 'date'}">By date planned</button>
-        </div>
         <span class="count">Showing ${list.length} of ${total}</span>
       </div>
       <div class="ledger"><div class="ledger-scroll">
@@ -582,40 +670,30 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
           <thead><tr><th>Cell</th><th>Title</th><th>Description</th><th>Planned</th><th>Concluded</th><th>Outcome</th><th>Expectations</th><th>Size</th></tr></thead>
           <tbody>
           ${list.map(c => { const p = plainOf(c); return `
-            <tr class="row" tabindex="0" data-href="#cell/${encodeURIComponent(c.id)}">
+            <tr class="row" data-href="#cell/${encodeURIComponent(c.id)}">
               <td class="c-id">${esc(c.id)}</td>
-              <td class="c-title">${esc(p.title)}</td>
+              <td class="c-title"><a class="row-link" href="#cell/${encodeURIComponent(c.id)}"><span class="sr-only">Cell ${esc(c.id)}: </span>${esc(p.title)}</a></td>
               <td class="c-desc">${esc(p.description)}</td>
               <td class="c-date" title="${esc(fmtDate(c.registered, true))}">${c.registered ? esc(fmtDate(c.registered)) : '<span class="none">none</span>'}</td>
               <td class="c-date" title="${esc(fmtDate(c.verdict_date, true))}">${c.verdict_date ? esc(fmtDate(c.verdict_date)) : '<span class="none">none</span>'}</td>
               <td class="c-out">${outcomeChip(p.outcome)}</td>
-              <td class="c-exp"><div class="sqs">${(p.expectations || []).map(e => `<i class="sq ${(EXP[e.outcome] || EXP['not-graded']).cls}" title="${esc(e.id)}: ${esc((EXP[e.outcome] || {}).label || '')}"></i>`).join('') || '<span class="none">none</span>'}</div></td>
+              <td class="c-exp"><div class="sqs">${(p.expectations || []).map(e => { const x = EXP[e.outcome] || EXP['not-graded']; return `<i class="sq ${x.cls}" aria-hidden="true" title="${esc(e.id)}: ${esc(x.label)}"></i><span class="sr-only">${esc(e.id)}: ${esc(x.label)}.</span>`; }).join('') || '<span class="none">none</span>'}</div></td>
               <td class="c-size">${esc(p.size || '')}${dataIndex[c.id] ? '<span class="dl">Data available</span>' : ''}</td>
             </tr>`; }).join('') || `<tr><td colspan="8" class="empty-row">No cells match. Try a different word or outcome.</td></tr>`}
           </tbody>
         </table>
       </div></div>
-
-      <h2 class="section-h" id="studies">Audits, tool checks and side studies</h2>
-      <p class="section-p">Work in the notebook that is not a numbered cell: the original plan, reviews of our own methods, checks of our measuring tools, re-analyses of saved runs, and writing milestones.</p>
-      <div class="studies">
-        ${[...studies].sort((a, b) => (a.date || '').localeCompare(b.date || '')).map(s => { const p = plainOf(s); return `
-          <a class="srow" href="#study/${encodeURIComponent(s.id)}">
-            <span class="d">${esc(fmtDate(s.date))}</span>
-            <span class="k"><span class="kind">${esc(STUDY_KIND[s.kind] || s.kind)}</span></span>
-            <div><div class="t">${esc(p.title)}</div><div class="s">${esc(p.description)}</div></div>
-            <span class="o">${p.outcome && p.outcome !== 'measured' ? outcomeChip(p.outcome) : ''}</span>
-          </a>`; }).join('')}
-      </div>` + footer();
+` + footer();
 
     const q = app.querySelector('#q');
-    q.addEventListener('input', e => { state.q = e.target.value; renderIndex(); const el = app.querySelector('#q'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); });
-    app.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => { state.filter = b.dataset.filter; renderIndex(); }));
-    app.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => { state.sort = b.dataset.sort; renderIndex(); }));
-    app.querySelectorAll('tr.row').forEach(r => {
-      r.addEventListener('click', e => { if (e.target.closest('a')) return; go(r.dataset.href); });
-      r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(r.dataset.href); } });
-    });
+    const said = () => announce(`Showing ${app.querySelectorAll('tr.row').length} of ${total} cells`, 700);
+    q.addEventListener('input', e => { state.q = e.target.value; renderIndex(); const el = app.querySelector('#q'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); said(); });
+    app.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => { state.filter = b.dataset.filter; renderIndex(); const f = app.querySelector('#f-' + CSS.escape(state.filter)); if (f) f.focus(); said(); }));
+    app.querySelectorAll('tr.row').forEach(r => r.addEventListener('click', e => { if (e.target.closest('a')) return; go(r.dataset.href); }));
+    // keep a focused row clear of the sticky search bar (WCAG 2.4.11)
+    const bar = app.querySelector('.controls');
+    if (bar) document.documentElement.style.scrollPaddingTop = (bar.offsetHeight + 8) + 'px';
+    glossify(app);
   }
 
   // ---------------- shared detail pieces
@@ -647,7 +725,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
       <div class="meta"><span class="lab">${esc(label)}</span>${entry.date ? `<span>${esc(fmtDate(entry.date, true))}</span>` : ''}</div>
       <h3>${esc(title)}</h3>
       ${pe && pe.summary ? `<div class="sum">${inline(pe.summary)}</div>` : ''}
-      ${orig.trim() ? `<details class="orig"><summary>Original notebook entry<span class="ln">${esc(lines)}</span></summary><div class="md-body"><p style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">${esc(entry.heading)}</p>${md(orig)}</div></details>` : ''}
+      ${orig.trim() ? `<details class="orig"><summary>Original notebook entry<span class="ln">${esc(lines)}</span></summary><div class="md-body"><p style="font-family:var(--mono);font-size:12px;color:var(--ink-3)">${esc(entry.heading)}</p>${md(orig, 4)}</div></details>` : ''}
     </li>`;
   }
   function tabsHtml(id){
@@ -655,41 +733,49 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
     if (!m) return '';
     const n = m.sources.length;
     return `<div class="tabs" role="tablist" aria-label="Views">
-      <button class="tab" role="tab" id="tab-record" data-tab="record" aria-selected="true">Explanation</button>
-      <button class="tab" role="tab" id="tab-data" data-tab="data" aria-selected="false">Data <span class="n">${n} source${n === 1 ? '' : 's'}, ${(m.bytes / 1048576).toFixed(1)} MB</span></button>
+      <button class="tab" role="tab" id="tab-record" data-tab="record" aria-selected="true" aria-controls="recordpane" tabindex="0">Explanation</button>
+      <button class="tab" role="tab" id="tab-data" data-tab="data" aria-selected="false" aria-controls="datapane" tabindex="-1">Data <span class="n">${n} source${n === 1 ? '' : 's'}, ${(m.bytes / 1048576).toFixed(1)} MB</span></button>
     </div>`;
   }
   function wireTabs(id, wants){
-    const tabs = app.querySelectorAll('.tab'); if (!tabs.length) return;
+    const tabs = [...app.querySelectorAll('.tab')]; if (!tabs.length) return;
+    [['recordpane', 'tab-record'], ['datapane', 'tab-data']].forEach(([p, t]) => { const el = app.querySelector('#' + p); el.setAttribute('role', 'tabpanel'); el.setAttribute('aria-labelledby', t); });
     const show = which => {
       const toData = which === 'data';
-      tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === which)));
+      tabs.forEach(b => { const on = b.dataset.tab === which; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
       app.querySelector('#recordpane').hidden = toData;
       const dp = app.querySelector('#datapane'); dp.hidden = !toData;
       if (toData && !dp.dataset.mounted) { dp.dataset.mounted = '1'; window.DataExplorer.mount(dp, id); }
       const h = location.hash.replace(/\?data$/, ''); history.replaceState(null, '', toData ? h + '?data' : h);
     };
-    tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => show(b.dataset.tab));
+      b.addEventListener('keydown', e => {
+        const j = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault(); tabs[j].focus(); show(tabs[j].dataset.tab);
+      });
+    });
     if (wants) show('data');
   }
   function railClaims(id){
     const cs = claimsFor(id);
-    return `<div class="box"><h4>What we claim today</h4>${cs.length ? `<ul>${cs.map(it => `<li class="claim"><a href="#claims/${it.id}"><span class="kind k-${it.kind}">${esc(CLAIM[it.kind].short)}</span><br>${esc(it.plain ? it.plain.claim : it.cols[0])}</a></li>`).join('')}</ul>` : '<p class="muted">No current claim cites this cell.</p>'}</div>`;
+    return `<div class="box"><h3>What we claim today</h3>${cs.length ? `<ul>${cs.map(it => `<li class="claim"><a href="#claims/${it.id}"><span class="kind k-${it.kind}">${esc(CLAIM[it.kind].short)}</span><br>${esc(it.plain ? it.plain.claim : it.cols[0])}</a></li>`).join('')}</ul>` : '<p class="muted">No current claim cites this cell.</p>'}</div>`;
   }
   function railHarness(id){
     const H = DATA.harness || {}; const steps = (H.steps || []).map((s, i) => [s, i + 1]).filter(([s]) => (s.cells || []).includes(id));
     if (!steps.length) return '';
-    return `<div class="box"><h4>In the harness</h4><ul>${steps.map(([s, n]) => `<li class="hsteplink"><a href="#harness/step-${n}">Step ${n}: ${esc(s.short)}</a></li>`).join('')}</ul></div>`;
+    return `<div class="box"><h3>In the harness</h3><ul>${steps.map(([s, n]) => `<li class="hsteplink"><a href="#harness/step-${n}">Step ${n}: ${esc(s.short)}</a></li>`).join('')}</ul></div>`;
   }
   function railFiles(arts){
     if (!arts || !arts.length) return '';
-    return `<div class="box"><h4>Files in the repository</h4><ul>${arts.map(a => `<li class="path">${esc(a.path)} <span class="n">${a.dir ? a.n + ' files' : (a.size / 1024).toFixed(1) + ' KB'}</span></li>`).join('')}</ul></div>`;
+    return `<div class="box"><h3>Files in the repository</h3><ul>${arts.map(a => `<li class="path">${esc(a.path)} <span class="n">${a.dir ? a.n + ' files' : (a.size / 1024).toFixed(1) + ' KB'}</span></li>`).join('')}</ul></div>`;
   }
 
   // ---------------- cell page
   function renderCell(id){
     const c = cellsById[id];
-    if (!c) { app.innerHTML = topbar('') + `<p class="notice">There is no cell called "${esc(id)}". <a href="#">See all cells</a>.</p>`; return; }
+    if (!c) { app.innerHTML = topbar('') + `<p class="notice">There is no cell called "${esc(id)}". <a href="#cells">See all cells</a>.</p>`; return; }
     const p = plainOf(c);
     const i = cells.indexOf(c), prev = cells[i - 1], next = cells[i + 1];
     const rel = studiesFor(c.id);
@@ -701,7 +787,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
     ].filter(f => f[1]);
     app.innerHTML = topbar('') + `
       <div class="subbar">
-        <a class="nav-btn" href="#">All cells</a>
+        <a class="nav-btn" href="#cells">All cells</a>
         <span class="spacer"></span>
         ${prev ? `<a class="nav-btn" href="#cell/${encodeURIComponent(prev.id)}" title="${esc(plainOf(prev).title)}">Previous: Cell ${esc(prev.id)}</a>` : ''}
         ${next ? `<a class="nav-btn" href="#cell/${encodeURIComponent(next.id)}" title="${esc(plainOf(next).title)}">Next: Cell ${esc(next.id)}</a>` : ''}
@@ -722,14 +808,14 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
             <h2 class="section-h" style="margin-top:0">How it unfolded</h2>
             <p class="section-p">Each step as the notebook records it, in order. Open any step to read the original entry.</p>
             ${c.entries.length ? `<ol class="timeline">${c.entries.map(e => timelineItem(e, (p.entries || {})[String(e.line)])).join('')}</ol>`
-              : `<div class="card"><p>This cell has no entries of its own. It appears only in the original plan written on 11 July 2026.</p>${c.matrix ? `<details class="orig"><summary>Original plan text</summary><div class="md-body">${md(c.matrix)}</div></details>` : ''}</div>`}
+              : `<div class="card"><p>This cell has no entries of its own. It appears only in the original plan written on 11 July 2026.</p>${c.matrix ? `<details class="orig"><summary>Original plan text</summary><div class="md-body">${md(c.matrix, 3)}</div></details>` : ''}</div>`}
           </div>
           <aside class="rail">
             ${railHarness(c.id)}
             ${railClaims(c.id)}
-            ${rel.length ? `<div class="box"><h4>Related studies</h4><ul>${rel.map(s => `<li><a href="#study/${encodeURIComponent(s.id)}">${esc(plainOf(s).title)}</a></li>`).join('')}</ul></div>` : ''}
+            ${rel.length ? `<div class="box"><h3>Related studies</h3><ul>${rel.map(s => `<li><a href="#study/${encodeURIComponent(s.id)}">${esc(plainOf(s).title)}</a></li>`).join('')}</ul></div>` : ''}
             ${railFiles(c.artifacts)}
-            <div class="box"><h4>In the notebook</h4><p class="muted">RUNBOOK_PAPER_HARDENING.md, ${esc(span)}.</p></div>
+            <div class="box"><h3>In the notebook</h3><p class="muted">RUNBOOK_PAPER_HARDENING.md, ${esc(span)}.</p></div>
           </aside>
         </div>
         <nav class="pager" aria-label="Other cells">
@@ -744,7 +830,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
   // ---------------- study page
   function renderStudy(id){
     const s = studiesById[id];
-    if (!s) { app.innerHTML = topbar('') + `<p class="notice">There is no study called "${esc(id)}". <a href="#studies">See all studies</a>.</p>`; return; }
+    if (!s) { app.innerHTML = topbar('') + `<p class="notice">There is no study called "${esc(id)}". <a href="#cells">See all cells</a>.</p>`; return; }
     const p = plainOf(s);
     const rel = relatedOf(s);
     const ents = s.entry_ids.map(e => programById[e]).filter(Boolean);
@@ -754,10 +840,10 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
     const facts = [['Date', s.date ? fmtDate(s.date, true) + (s.end_date && s.end_date !== s.date ? ' to ' + fmtDate(s.end_date, true) : '') : ''], ['Size', p.size || '']].filter(f => f[1]);
     app.innerHTML = topbar('') + `
       <div class="subbar">
-        <a class="nav-btn" href="#studies">All studies</a>
+        <a class="nav-btn" href="#cells">All cells</a>
         <span class="spacer"></span>
-        ${prev ? `<a class="nav-btn" href="#study/${encodeURIComponent(prev.id)}" title="${esc(plainOf(prev).title)}">Previous study</a>` : ''}
-        ${next ? `<a class="nav-btn" href="#study/${encodeURIComponent(next.id)}" title="${esc(plainOf(next).title)}">Next study</a>` : ''}
+        ${prev ? `<a class="nav-btn" href="#study/${encodeURIComponent(prev.id)}" title="${esc(plainOf(prev).title)}" aria-label="Previous study: ${esc(plainOf(prev).title)}">Previous study</a>` : ''}
+        ${next ? `<a class="nav-btn" href="#study/${encodeURIComponent(next.id)}" title="${esc(plainOf(next).title)}" aria-label="Next study: ${esc(plainOf(next).title)}">Next study</a>` : ''}
       </div>
       <section class="detail-head">
         <div class="top"><span class="kind">${esc(STUDY_KIND[s.kind] || s.kind)}</span></div>
@@ -778,8 +864,8 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
             <ol class="timeline">${ents.map(e => timelineItem(e, (p.entries || {})[e.id], e.parts)).join('')}</ol>
           </div>
           <aside class="rail">
-            ${rel.length ? `<div class="box"><h4>Cells it concerns</h4><ul>${rel.map(r => `<li><a href="#cell/${encodeURIComponent(r)}">Cell ${esc(r)}</a>: ${esc(plainOf(cellsById[r]).title)}</li>`).join('')}</ul></div>` : ''}
-            ${ents[0] && ents[0].line ? `<div class="box"><h4>In the notebook</h4><p class="muted">RUNBOOK_PAPER_HARDENING.md, lines ${ents[0].line.toLocaleString()} to ${ents[ents.length - 1].end.toLocaleString()}.</p></div>` : ''}
+            ${rel.length ? `<div class="box"><h3>Cells it concerns</h3><ul>${rel.map(r => `<li><a href="#cell/${encodeURIComponent(r)}">Cell ${esc(r)}</a>: ${esc(plainOf(cellsById[r]).title)}</li>`).join('')}</ul></div>` : ''}
+            ${ents[0] && ents[0].line ? `<div class="box"><h3>In the notebook</h3><p class="muted">RUNBOOK_PAPER_HARDENING.md, lines ${ents[0].line.toLocaleString()} to ${ents[ents.length - 1].end.toLocaleString()}.</p></div>` : ''}
           </aside>
         </div>
       </div>` + footer();
@@ -808,12 +894,12 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
               <div class="c">${inline(pl ? pl.claim : it.cols[0])}</div>
               ${pl && pl.detail ? `<div class="dt">${inline(pl.detail)}</div>` : ''}
               <div class="foot">${ids.length ? `<span class="muted" style="font-size:13px;color:var(--ink-3)">Cells:</span><span class="ids">${ids.map(x => `<a href="#cell/${encodeURIComponent(x)}" title="${esc(plainOf(cellsById[x]).title)}">${esc(x)}</a>`).join('')}</span>` : ''}</div>
-              <details class="orig"><summary>Original wording<span class="ln">docs/STATUS.md, line ${it.line}</span></summary><div class="md-body">${md(orig)}</div></details>
+              <details class="orig"><summary>Original wording<span class="ln">docs/STATUS.md, line ${it.line}</span></summary><div class="md-body">${md(orig, 3)}</div></details>
             </article>`; }).join('')}</div>
         </section>`).join('')}` + footer();
     if (focus) {
       const el = app.querySelector(CLAIM[focus] ? `#sec-${focus}` : `#item-${CSS.escape(focus)}`);
-      if (el) { el.scrollIntoView({ block: 'start' }); if (!CLAIM[focus]) el.classList.add('hl'); }
+      if (el) { el.scrollIntoView({ block: 'start' }); if (!CLAIM[focus]) el.classList.add('hl'); focusTarget = el; }
     } else window.scrollTo(0, 0);
   }
 
@@ -831,8 +917,8 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
       </section>
       ${groups.map(g => `<section class="gl-sec" id="g-${slug(g)}"><h2>${esc(g)}</h2><div class="gl">${terms.filter(t => t.group === g).map(t => `
         <div class="gterm" id="t-${slug(t.term)}"><div class="t">${esc(t.term)}</div><div class="d">${inline(t.definition)}</div>
-        ${t.also && t.also.length ? `<div class="a">In the notebook: ${t.also.map(a => `<code>${esc(a)}</code>`).join('')}</div>` : ''}</div>`).join('')}</div></section>`).join('')}` + footer();
-    if (focus) { const el = app.querySelector(`#g-${CSS.escape(focus)}`) || app.querySelector(`#t-${CSS.escape(focus)}`); if (el) el.scrollIntoView({ block: 'start' }); }
+        ${t.also && t.also.length ? `<div class="a">Also called: ${t.also.map(a => `<code>${esc(a)}</code>`).join('')}</div>` : ''}</div>`).join('')}</div></section>`).join('')}` + footer();
+    if (focus) { const el = app.querySelector(`#g-${CSS.escape(focus)}`) || app.querySelector(`#t-${CSS.escape(focus)}`); if (el) { el.scrollIntoView({ block: 'start' }); focusTarget = el; } }
     else window.scrollTo(0, 0);
   }
 
@@ -850,7 +936,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
     const edge = (d, kind) => `<path d="${d}" fill="none" stroke-width="1.6" style="stroke:${kind === 'acc' ? ACC : kind === 'amb' ? AMB : kind === 'mut' ? MUT : INK}"${kind === 'acc' || kind === 'mut' ? ' stroke-dasharray="6 4"' : ''} marker-end="url(#hx-${kind || 'ink'})"/>`;
     const label = (x, y, s, anchor, color, extra) => `<text x="${x}" y="${y}" text-anchor="${anchor || 'start'}" font-size="11.5" style="fill:${color || INK}"${extra || ''}>${esc(s)}</text>`;
     const marker = (id, color) => `<marker id="hx-${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:${color}"/></marker>`;
-    return `<svg viewBox="0 0 980 890" role="img" aria-label="The harness on one question: a screened panel of specialists answers planner-assigned questions, caveats travel around the editor into their own report section, and disagreements trigger a filtered follow-up before the editor writes.">
+    return `<svg viewBox="0 0 980 890" role="img" aria-describedby="hfig-text" aria-label="The harness on one question: a screened panel of seats answers planner-assigned questions, caveats travel around the aggregator into their own report section, and disagreements trigger a filtered follow-up before the aggregator writes.">
       <defs>${marker('ink', INK)}${marker('acc', ACC)}${marker('amb', AMB)}${marker('mut', MUT)}</defs>
       ${edge('M480 60 V116')}
       ${edge('M135 92 V275 H276', 'mut')}${label(145, 184, 'only models that pass', 'start', MUT)}
@@ -862,26 +948,261 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
       ${edge('M30 499 H14 V305 H276', 'amb')}${label(30, 400, 'follow-up question', 'middle', AMB, ' transform="rotate(-90 30 400)"')}
       ${edge('M135 528 V582')}${label(145, 559, 'live reply: fact passed on 21 of 21 · C54')}
       ${edge('M240 623 H326')}${label(283, 615, 'flagged reply', 'middle')}
-      ${label(135, 686, 'editor takes the fact\'s side in 19 of 21 · C54', 'middle', 'var(--ok)')}
+      ${label(135, 686, 'aggregator takes the fact\'s side in 19 of 21 · C54', 'middle', 'var(--ok)')}
       ${edge('M490 430 V582')}${label(500, 510, 'second pass')}
       ${edge('M490 644 V696')}${label(500, 675, 'answer is about 30% as long as its inputs · C46')}
       ${edge('M490 756 V796')}
       ${edge('M620 835 H736', 'mut')}
       ${box(400, 20, 160, 40, 'The question', [])}
       ${box(30, 20, 210, 72, 'Screening test', ['re-run before every use', 'the 2 of 10 that failed broke most · C55'], 'check')}
-      ${box(300, 120, 380, 76, 'Planning step', ['finds 63% of key figures, 81% of unstated ones · C57', 'gives each to 2+ specialists: 40 of 40 plans · C59'])}
-      ${box(280, 260, 130, 58, 'Specialist', ['answers alone'])}
-      ${box(425, 260, 130, 58, 'Specialist', ['answers alone'])}
-      ${box(570, 260, 130, 58, 'Specialist', ['answers alone'])}
+      ${box(300, 120, 380, 76, 'Planning step', ['finds 63% of key figures, 81% of unstated ones · C57', 'gives each to 2+ seats: 40 of 40 plans · C59'])}
+      ${box(280, 260, 130, 58, 'Seat', ['answers alone'])}
+      ${box(425, 260, 130, 58, 'Seat', ['answers alone'])}
+      ${box(570, 260, 130, 58, 'Seat', ['answers alone'])}
       ${box(740, 352, 220, 62, 'Caveats set aside', ['kept where two judges agree'], 'accent')}
-      ${box(330, 372, 320, 58, 'Editor, first pass', ['required disagreement list: 391 of 396 runs'])}
+      ${box(330, 372, 320, 58, 'Aggregator, first pass', ['required list of disagreements: 391 of 396 runs'])}
       ${box(30, 470, 210, 58, 'Software sends follow-up', ['never the model\'s own call · C45'])}
       ${box(30, 586, 210, 74, 'Reply filters', ['citation blocklist: 21 caught, 0 wrong', 'empty-reply filter failed: flag all'])}
-      ${box(330, 586, 320, 58, 'Editor, second pass', ['no instructions about caution · C41, C43'])}
-      ${box(380, 700, 220, 56, 'Mechanical assembly', ['prose + caveats section'], 'accent')}
+      ${box(330, 586, 320, 58, 'Aggregator, second pass', ['no instructions about caution · C41, C43'])}
+      ${box(380, 700, 220, 56, 'Mechanical assembly', ['prose + caveat list'], 'accent')}
       ${box(360, 800, 260, 70, 'Final report', ['recommendation', '!Assumptions and caveats'])}
       ${box(740, 800, 220, 70, 'AI reader', ['changes decision +69 points · C51', 'one-sentence section, told to look'], 'check')}
     </svg>`;
+  }
+
+
+
+  // ---------------- glossary terms in running text
+  // The first use of each glossary word on a page becomes a button that opens
+  // its definition. Click, tap, Enter or Space opens it; Escape, the close
+  // button or a click elsewhere closes it and focus returns to the word.
+  const GL_EXTRA = { // other spellings used in the site's own text
+    'Seat': ['specialist'], 'Industry model': ['domain model', 'industry seat'], 'Aggregator': ['editor', 'lead aggregator'],
+    'Role-prompted seat': ['role-prompted specialist', 'role prompt'], 'Harness': ['rebuilt system'], 'Mixture-of-Agents (MoA)': ['MoA'],
+    'Writing the plan first': ['pre-registration'], 'AI judge': ['LLM-as-judge'], 'Plausible range': ['confidence interval'],
+    'List of disagreements': ['disagreement list', 'tension list'], 'SFT': ['supervised fine-tuning'], 'Planning step': ['planner'],
+  };
+  const GL_NAMES = { 'Mixture-of-Agents (MoA)': ['Mixture-of-Agents'], 'ORPO, CPO and DPO': ['ORPO', 'CPO', 'DPO'], 'Base model and instruct model': ['base model', 'instruct model'] };
+  const GL_LEAVE = new Set(['Run', 'Setup or version', 'y = w·s + c', 'Five kinds of caveat']);
+  const glTerms = (DATA.glossary || []).filter(t => !GL_LEAVE.has(t.term));
+  const glSlug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const glForms = [];
+  glTerms.forEach((t, i) => (GL_NAMES[t.term] || [t.term]).concat(GL_EXTRA[t.term] || []).forEach(f => glForms.push([f, i])));
+  glForms.sort((a, b) => b[0].length - a[0].length); // longest first, so "lead aggregator" wins over "aggregator"
+  const glEsc = f => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const GL_RE = new RegExp(`(?<![\\w-])(${glForms.map(f => glEsc(f[0])).join('|')})(?:s|es)?(?![\\w-])(?!\\s+of\\s+Experts)`, 'gi');
+  const glIndex = new Map(glForms.map(([f, i]) => [f.toLowerCase(), i]));
+  const GL_EXCLUDE = 'a,button,input,textarea,select,code,pre,h1,h2,h3,h4,svg,.topbar,.footer,.list,.chip-o,.sq,.org,details,.md-body,#datapane,.gl,.gl-pop,.tabs,.jump,.eyebrow,.motion-toggle,.h-ctas,.links,.cellrefs,.pager,.rec-head,.cell-no';
+  let glPop = null, glOpenBtn = null;
+
+  function glossify(root){
+    if (!glTerms.length || !root) return;
+    const used = new Set();
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+      if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const el = n.parentElement;
+      return !el || el.closest(GL_EXCLUDE) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    } });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const text = node.nodeValue; let last = 0, out = null; GL_RE.lastIndex = 0; let m;
+      while ((m = GL_RE.exec(text))) {
+        const i = glIndex.get(m[1].toLowerCase());
+        if (i === undefined || used.has(i)) continue;
+        used.add(i);
+        out = out || document.createDocumentFragment();
+        out.append(text.slice(last, m.index));
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'gl-term'; b.dataset.term = String(i);
+        b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-haspopup', 'dialog');
+        b.title = 'Show the definition of ' + glTerms[i].term;
+        b.textContent = m[0];
+        out.append(b); last = m.index + m[0].length;
+      }
+      if (out) { out.append(text.slice(last)); node.replaceWith(out); }
+    });
+  }
+  function glClose(refocus){
+    if (!glPop || glPop.hidden) return false;
+    glPop.hidden = true;
+    if (glOpenBtn) { glOpenBtn.setAttribute('aria-expanded', 'false'); if (refocus) glOpenBtn.focus(); }
+    glOpenBtn = null; return true;
+  }
+  function glPlace(){
+    if (!glOpenBtn || !glPop || glPop.hidden) return;
+    const r = glOpenBtn.getBoundingClientRect(), pw = glPop.offsetWidth, ph = glPop.offsetHeight;
+    const left = Math.max(12, Math.min(r.left, innerWidth - pw - 12));
+    const below = r.bottom + 8, above = r.top - ph - 8;
+    glPop.style.left = left + 'px';
+    glPop.style.top = (below + ph > innerHeight - 8 && above > 8 ? above : below) + 'px';
+  }
+  function glOpen(btn){
+    const t = glTerms[+btn.dataset.term]; if (!t) return;
+    if (!glPop) {
+      glPop = document.createElement('div'); glPop.className = 'gl-pop'; glPop.id = 'gl-pop';
+      glPop.setAttribute('role', 'dialog'); glPop.setAttribute('aria-describedby', 'gl-pop-d'); glPop.tabIndex = -1; glPop.hidden = true;
+      glPop.addEventListener('keydown', e => {
+        if (e.key !== 'Tab') return;
+        const last = glPop.querySelector('.x');
+        if ((!e.shiftKey && document.activeElement === last) || (e.shiftKey && document.activeElement === glPop)) { e.preventDefault(); glClose(true); }
+      });
+      document.body.append(glPop);
+    }
+    glClose(false);
+    glPop.setAttribute('aria-label', 'Definition of ' + t.term);
+    const said = btn.textContent, same = said.toLowerCase().replace(/e?s$/, '') === t.term.toLowerCase().replace(/e?s$/, '');
+    glPop.innerHTML = `<span class="t">${esc(said.charAt(0).toUpperCase() + said.slice(1))}${same ? '' : `<span style="font-weight:400;color:var(--ink-3)"> · in the glossary as ${esc(t.term)}</span>`}</span><span class="d" id="gl-pop-d">${esc(t.definition)}</span>
+      <span class="row"><a href="#glossary/${glSlug(t.term)}">See it in the glossary</a><button type="button" class="x" aria-label="Close definition">Close</button></span>`;
+    glPop.querySelector('.x').addEventListener('click', () => glClose(true));
+    glPop.querySelector('a').addEventListener('click', () => glClose(false));
+    glOpenBtn = btn; btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-controls', 'gl-pop');
+    glPop.hidden = false; glPlace();
+    glPop.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.gl-term');
+    if (b) { e.stopPropagation(); if (glOpenBtn === b) glClose(false); else glOpen(b); return; }
+    if (glPop && !glPop.hidden && !e.target.closest('.gl-pop')) glClose(false);
+  }, true);
+  document.addEventListener('focusin', e => { if (glPop && !glPop.hidden && !e.target.closest('.gl-pop,.gl-term')) glClose(false); });
+  window.addEventListener('scroll', glPlace, { passive: true });
+  window.addEventListener('resize', glPlace);
+
+  // ---------------- landing page
+  // A finite page whose sections build in as they scroll into view. It is not
+  // an endless feed: endless scrolling hides the footer and traps keyboard
+  // users. All text is in the page from the start, so screen readers and
+  // people who turn off motion get the whole page at once. The moving
+  // background can be paused, and starts paused when the system asks for
+  // reduced motion.
+  let homeCleanup = null;
+  function renderHome(){
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    app.innerHTML = `<div class="home${reduce || !('IntersectionObserver' in window) ? '' : ' reveal-on'}">
+      <canvas class="home-bg" aria-hidden="true"></canvas>
+      ${topbar('home', true)}
+      <main id="main" tabindex="-1">
+        <section class="h-hero" aria-labelledby="h-title">
+          <div class="eyebrow">An independent research program, 2026</div>
+          <h1 id="h-title">What happens when industry AI models advise one decision-maker?</h1>
+          <p class="h-lead">Council of Experts gives three AI models, each trained for one field (healthcare, law or finance), a seat as advisers to one general model, which weighs their advice and writes the answer. We tested whether this council answers better than the general model playing all three roles itself.</p>
+          <div class="h-ctas">
+            <a class="h-btn primary" href="#paper">Read the paper</a>
+            <a class="h-btn" href="#cells">Browse every experiment</a>
+          </div>
+          <p class="h-hint"><i aria-hidden="true"></i>Scroll to see the idea and what we found</p>
+        </section>
+
+        <section class="h-sec rv" aria-labelledby="h-idea">
+          <div class="eyebrow">The idea</div>
+          <h2 id="h-idea">A council run like a C-suite</h2>
+          <p>A chief executive hears the finance chief, the general counsel and, in a hospital, the chief medical officer before deciding. A president hears a cabinet, each secretary in charge of one department.</p>
+          <p>No one person holds every field's knowledge. So each adviser speaks for one field, and <strong>one person weighs them, settles their disagreements and answers for the decision.</strong></p>
+        </section>
+
+        <section class="h-sec" aria-labelledby="h-seats">
+          <div class="rv">
+            <div class="eyebrow">The council</div>
+            <h2 id="h-seats">Models in the same chairs</h2>
+            <p>Each field gets a <strong>seat</strong>, held by a smaller model given extra training on that field's texts. A larger general model, the <strong>aggregator</strong>, plays the executive. It reads every seat's advice and writes the final answer.</p>
+          </div>
+          <figure class="org" aria-label="The council as an org chart">
+            <div class="chief org-top rv"><div class="r">Aggregator</div><div class="m">gpt-oss-20b</div><div class="d">an open model from OpenAI, in the executive's chair: it hears every seat, settles disagreements and writes the one final answer</div></div>
+            <ol class="org-kids" aria-label="The three seats, the advisers who report to it">
+              <li class="seat rv"><div class="r">Healthcare seat</div><div class="m">Med42</div><div class="d">the chief medical officer</div></li>
+              <li class="seat rv"><div class="r">Legal seat</div><div class="m">Saul</div><div class="d">the general counsel</div></li>
+              <li class="seat rv"><div class="r">Finance seat</div><div class="m">Qwen-Open-Finance-R</div><div class="d">the chief financial officer</div></li>
+            </ol>
+          </figure>
+          <p class="rv">We compared this council with a second one in which the aggregator's model fills every seat itself, told to play each field's role. We ran each council two ways: plain (ask, answer, combine) and with extra checks we built along the way. All four setups answered the same 136 multiple-choice questions on law, health and business from MMLU-Pro, a public test used across AI research, three times each.</p>
+        </section>
+
+        <section class="h-sec rv" aria-labelledby="h-find">
+          <div class="h-card">
+            <div class="eyebrow">The findings</div>
+            <h2 id="h-find">What we found</h2>
+            <ul class="h-finds">
+              <li class="h-find"><h3>The industry seats did not give better answers</h3><p>In both versions of the council, accuracy with the industry models was not shown to differ from accuracy with the general model playing each role. No field showed an advantage.</p></li>
+              <li class="h-find"><h3>The aggregator often went its own way</h3><p>In about a fifth of plain runs, the final answer matched none of the answers its seats gave.</p></li>
+              <li class="h-find"><h3>The industry seats made the council cheaper</h3><p>With the industry models in the seats, the council with checks used 40% fewer tokens (the word pieces models read and write) and took 27% less time. The plain council saved 22% of tokens and almost no time.</p></li>
+              <li class="h-find"><h3>The safeguards backfired</h3><p>The extra checks we built to fix the aggregator's habits lowered accuracy. With either kind of seat, the council with checks scored below the plain council with role-prompted seats.</p></li>
+            </ul>
+            <p class="h-note"><strong>What it means:</strong> an industry model has to earn its seat against the general model it would replace. Here it earned it on cost, not on accuracy. Even the leanest council used about three times the tokens of a single answer.</p>
+          </div>
+        </section>
+
+        <section class="h-sec h-end rv" aria-labelledby="h-next">
+          <div class="eyebrow">Go deeper</div>
+          <h2 id="h-next">Read the full story, or every experiment behind it</h2>
+          <p>The paper has the methods, the statistics and our six recommendations. The experiment explorer has every test we planned: what we expected, what happened, and the saved model runs.</p>
+          <div class="h-ctas">
+            <a class="h-btn primary" href="#paper">Read the paper</a>
+            <a class="h-btn" href="#cells">Browse every experiment</a>
+          </div>
+        </section>
+      </main>
+      <button type="button" class="motion-toggle"></button>
+    </div>` + footer(true);
+
+    const root = app.querySelector('.home');
+    let io = null;
+    if (root.classList.contains('reveal-on')) {
+      io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+      root.querySelectorAll('.rv').forEach(el => io.observe(el));
+    }
+    const stopBg = homeBackground(root.querySelector('.home-bg'), root.querySelector('.motion-toggle'), reduce);
+    homeCleanup = () => { if (io) io.disconnect(); stopBg(); };
+    window.scrollTo(0, 0);
+  }
+
+  // Slow drifting points joined by faint lines: advisers around a council.
+  function homeBackground(canvas, btn, reduce){
+    const ctx = canvas.getContext('2d');
+    const css = getComputedStyle(document.documentElement);
+    const col = v => css.getPropertyValue(v).trim();
+    const ink = col('--ink-3'), acc = col('--accent');
+    let w = 0, h = 0, dpr = 1, pts = [], raf = 0, playing = !reduce, last = 0;
+    const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Play background';
+    const PAUSE = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>Pause background';
+    function size(){
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(70, Math.max(24, w * h / 22000)));
+      pts = Array.from({ length: n }, (_, i) => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, r: i % 9 === 0 ? 3 : 1.6, hub: i % 9 === 0 }));
+      draw();
+    }
+    function draw(){
+      ctx.clearRect(0, 0, w, h);
+      const D = 150;
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+        if (d < D) { ctx.globalAlpha = (1 - d / D) * ((a.hub || b.hub) ? .35 : .18); ctx.strokeStyle = (a.hub || b.hub) ? acc : ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      }
+      for (const p of pts) { ctx.globalAlpha = p.hub ? .55 : .35; ctx.fillStyle = p.hub ? acc : ink; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    }
+    function step(t){
+      const dt = Math.min(50, t - (last || t)); last = t;
+      for (const p of pts) {
+        p.x += p.vx * dt / 16; p.y += p.vy * dt / 16;
+        if (p.x < -20) p.x = w + 20; if (p.x > w + 20) p.x = -20;
+        if (p.y < -20) p.y = h + 20; if (p.y > h + 20) p.y = -20;
+      }
+      draw(); raf = requestAnimationFrame(step);
+    }
+    function sync(){
+      cancelAnimationFrame(raf); last = 0;
+      if (playing && !document.hidden) raf = requestAnimationFrame(step);
+      btn.innerHTML = playing ? PAUSE : PLAY;
+    }
+    btn.addEventListener('click', () => { playing = !playing; sync(); });
+    const onVis = () => sync();
+    let rt = 0; const onResize = () => { clearTimeout(rt); rt = setTimeout(size, 150); };
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('resize', onResize);
+    size(); sync();
+    return () => { cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('resize', onResize); };
   }
 
   // ---------------- paper page
@@ -929,7 +1250,21 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
         <figure class="hfig">
           <div class="scroll">${harnessSvg()}</div>
           <figcaption>The assembled harness on one question, redrawn from an earlier paper draft. Each label gives the measured value and the cell behind it.
-            <br><span class="key" style="color:var(--ink-2)"><i></i>main path</span><span class="key" style="color:var(--accent)"><i style="border-top-style:dashed"></i>caveats travel around the editor, which never sees them</span><span class="key" style="color:var(--amber)"><i></i>follow-up loop, limited by how often a disagreement is named</span><span class="key" style="color:var(--ink-3)"><i style="border-top-style:dashed"></i>checks outside the main path</span></figcaption>
+            <br><span class="key" style="color:var(--ink-2)"><i></i>main path</span><span class="key" style="color:var(--accent)"><i style="border-top-style:dashed"></i>caveats travel around the aggregator, which never sees them</span><span class="key" style="color:var(--amber)"><i></i>follow-up loop, limited by how often a disagreement is named</span><span class="key" style="color:var(--ink-3)"><i style="border-top-style:dashed"></i>checks outside the main path</span></figcaption>
+          <details class="orig" style="margin-top:12px"><summary>Text version of the figure</summary><div class="md-body" id="hfig-text"><ol>
+            <li>The question goes to the planning step.</li>
+            <li>Screening test, outside the main path: re-run before every use. Only models that pass become seats. The 2 of 10 models that failed it broke most runs (Cell 55).</li>
+            <li>Planning step: finds 63% of key figures and 81% of unstated ones (Cell 57). It gives each to two or more seats, in 40 of 40 plans (Cell 59).</li>
+            <li>Three seats, each answering its own question alone.</li>
+            <li>Caveats travel as separate fields, around the aggregator, which never sees them. They are kept where two judges agree. The final report holds every caveat by construction; the aggregator's prose repeats 3% of them word for word (Cell 48).</li>
+            <li>Aggregator, first pass: the required list of disagreements appears in 391 of 396 runs. A disagreement is named in 21% to 58% of runs.</li>
+            <li>When one is named, software sends a follow-up question to the seats. It is never the model's own call (Cell 45).</li>
+            <li>Reply filters: the citation blocklist caught 21 replies, with 0 wrong. The empty-reply filter failed, so every reply is flagged. A live reply passed the fact on in 21 of 21 (Cell 54).</li>
+            <li>Aggregator, second pass, given the flagged reply: no instructions about caution (Cells 41 and 43). It takes the fact's side in 19 of 21 (Cell 54). Its answer is about 30% as long as its inputs (Cell 46).</li>
+            <li>Mechanical assembly joins the prose and the caveat list.</li>
+            <li>Final report: the recommendation, then "Assumptions and caveats".</li>
+            <li>AI reader, outside the main path: a one-sentence caveat list, with the reader told to look, changes its decision by 69 points (Cell 51).</li>
+          </ol></div></details>
         </figure>
         <ol class="flow" aria-label="Steps in order">${steps.map((s, i) => `<li><a href="#harness/step-${i + 1}"><span class="n">${i + 1}</span>${esc(s.short)}</a></li>`).join('')}</ol>
         <ol class="hsteps">${steps.map((s, i) => `
@@ -949,7 +1284,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
       </section>
       <section class="hsec">
         <h2>${esc(H.whole_title)}</h2>
-        <ul class="hlist">${(H.whole || []).map(o => `<li><span class="w">${esc(o.title)}</span><span class="y">${inline(o.text)}</span>${o.study ? `<div class="cellrefs"><a href="#study/${encodeURIComponent(o.study)}">Study</a></div>` : refs(o.cells)}</li>`).join('')}</ul>
+        <ul class="hlist">${(H.whole || []).map(o => `<li><span class="w">${esc(o.title)}</span><span class="y">${inline(o.text)}</span>${o.study ? `<div class="cellrefs"><a href="#study/${encodeURIComponent(o.study)}" aria-label="Study: ${esc(studiesById[o.study] ? plainOf(studiesById[o.study]).title : o.study)}">Study</a></div>` : refs(o.cells)}</li>`).join('')}</ul>
       </section>
       <section class="hsec">
         <h2>${esc(H.omits_title)}</h2>
@@ -969,26 +1304,59 @@ details.orig[open]>summary{border-bottom:1px solid var(--line)}
         <h2>${esc(H.replication_title)}</h2>
         <div class="prose" style="margin-top:10px">${paras(H.replication)}</div>
         <p class="okline" style="border-left-color:var(--amber)">${inline(H.scope)}</p>
-        ${H.source_text ? `<details class="orig" style="margin-top:22px"><summary>Original design document<span class="ln">${esc(H.source)}</span></summary><div class="md-body">${md(H.source_text)}</div></details>` : ''}
+        ${H.source_text ? `<details class="orig" style="margin-top:22px"><summary>Original design document<span class="ln">${esc(H.source)}</span></summary><div class="md-body">${md(H.source_text, 3)}</div></details>` : ''}
       </section>` + footer();
     const m = focus && /^step-(\d+)$/.exec(focus);
-    if (m) { const el = app.querySelector('#step-' + m[1]); if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('hl'); } }
+    if (m) { const el = app.querySelector('#step-' + m[1]); if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('hl'); focusTarget = el; } }
     else window.scrollTo(0, 0);
   }
 
+  // Escape only closes a definition; it never navigates.
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && route().view !== 'index' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) go('#');
+    if (e.key === 'Escape' && glClose(true)) e.preventDefault();
+  });
+  // The skip link's href would change the route, so it moves focus instead.
+  document.addEventListener('click', e => {
+    if (!e.target.closest('a.skip')) return;
+    e.preventDefault();
+    const m = document.getElementById('main'); if (m) m.focus();
   });
 
+  // After a page change: name the page, and move focus to its heading (or to
+  // the item the address points at), so keyboard and screen-reader users start
+  // at the new content. Back on the cell list, focus returns to the cell just read.
+  let lastView = '', lastCell = null, firstRender = true;
+  function settle(r){
+    const h1 = app.querySelector('h1');
+    const t = h1 ? h1.textContent.trim() : '';
+    const pre = r.view === 'cell' && cellsById[r.id] ? `Cell ${r.id}: ` : '';
+    document.title = r.view === 'home' || !t ? 'Council of Experts' : `${pre}${t} · Council of Experts`;
+    document.documentElement.style.scrollPaddingBottom = r.view === 'home' ? '72px' : '';
+    if (r.view !== 'index') document.documentElement.style.scrollPaddingTop = '';
+    if (firstRender) { firstRender = false; return; }
+    const back = r.view === 'index' && lastCell && app.querySelector(`a.row-link[href="#cell/${CSS.escape(encodeURIComponent(lastCell))}"]`);
+    if (back) { back.focus(); return; }
+    const el = focusTarget || h1;
+    if (el) { if (!el.matches('a,button,input,select,textarea,summary,[tabindex]')) el.tabIndex = -1; el.focus({ preventScroll: true }); }
+  }
   function render(){
     const r = route();
+    glClose(false);
+    if (homeCleanup) { homeCleanup(); homeCleanup = null; }
+    if (r.view !== lastView && r.view === 'index') window.scrollTo(0, 0);
+    const from = lastView;
+    lastView = r.view; focusTarget = null;
     if (r.view === 'cell') renderCell(r.id);
     else if (r.view === 'study') renderStudy(r.id);
     else if (r.view === 'claims') renderClaims(r.id);
     else if (r.view === 'glossary') renderGlossary(r.id);
     else if (r.view === 'harness') renderHarness(r.id);
     else if (r.view === 'paper') renderPaper();
-    else { renderIndex(); if (location.hash === '#studies') { const el = app.querySelector('#studies'); if (el) el.scrollIntoView(); } }
+    else if (r.view === 'home') renderHome();
+    else renderIndex();
+    if (r.view !== 'index') glossify(app);
+    settle(r);
+    lastCell = r.view === 'cell' ? r.id : null;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
 })();

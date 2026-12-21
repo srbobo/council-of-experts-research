@@ -7,7 +7,7 @@
    "size": "39 runs in 7 setups",
    "why": "These runs came before the numbered cells. They were saved while the council was first being built, to see how it behaved and how it compared with a single model. They are kept here because they hold complete conversations from the project's earliest setups.",
    "expectations": [],
-   "found": "There were no expectations and there is no result, only saved runs. Each run keeps the whole conversation: the question, the planning step, every specialist's instructions and draft, and the editor's final answer.\n\nThe setups are the first council (Phi-4 14B as editor, with Med42, Saul and Qwen-Open-Finance as specialists), a second council with different specialists, gpt-oss-20B answering alone with and without extra instructions, gpt-oss-20B filling every council role, and 2 runs each of Claude Opus alone and as a council.",
+   "found": "There were no expectations and there is no result, only saved runs. Each run keeps the whole conversation: the question, the planning step, every seat's instructions and draft, and the aggregator's final answer.\n\nThe setups are the first council (Phi-4 14B as aggregator, with Med42, Saul and Qwen-Open-Finance as seats), a second council with different seats, gpt-oss-20B answering alone with and without extra instructions, gpt-oss-20B filling every council role, and 2 runs each of Claude Opus alone and as a council.",
    "means": "Nothing was decided from these runs on their own. Open the Data tab to read them.",
    "later": null,
    "related": [],

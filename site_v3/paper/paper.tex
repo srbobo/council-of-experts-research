@@ -1,18 +1,23 @@
+% Tagged PDF (PDF/UA-2): structure, reading order, language and alt text for
+% screen readers. Needs LuaLaTeX from TeX Live 2025 or later; see checkpdf.sh.
+\DocumentMetadata{lang=en-US, pdfversion=2.0, pdfstandard=ua-2, tagging=on}
 \documentclass[10pt,twocolumn]{article}
 \usepackage[letterpaper,margin=0.75in,top=1in,bottom=1in,columnsep=0.25in]{geometry}
 \usepackage{fontspec}
 \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \setmonofont{lmmono10-regular}[Extension=.otf,Scale=0.92]
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath}
+\usepackage{unicode-math}% math tagged as MathML; Latin Modern Math matches Computer Modern
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{flafter}
 \usepackage{colortbl}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Domain Models from Three Fields under One Aggregator: A Registered Comparison with the Aggregator Role-Prompted for Each Field},
+  pdfauthor={Sam Bobo}, pdfdisplaydoctitle=true}
 \usepackage{xcolor}
 \usepackage{fancyhdr}
-\usepackage{titlesec}
 \usepackage{caption}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
@@ -22,11 +27,16 @@
 \definecolor{inkmut}{RGB}{110,118,126}
 
 % ICML-style typography approximations
-\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
-\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{\thesubsubsection.}{0.5em}{}
-\titlespacing*{\section}{0pt}{1.6ex plus .4ex}{0.8ex}
-\titlespacing*{\subsection}{0pt}{1.2ex plus .3ex}{0.5ex}
+% Headings: set through the tagged heading templates (titlesec is not
+% supported by tagging yet). Same sizes, spacing and "1." numbers as before.
+\EditInstance{heading}{section}{before-vspace=1.6ex plus .4ex, after-vspace=0.8ex,
+  heading-decls=\normalfont\large\bfseries, punct=.}
+\EditInstance{heading}{subsection}{before-vspace=1.2ex plus .3ex, after-vspace=0.5ex,
+  heading-decls=\normalfont\normalsize\bfseries, punct=.}
+\EditInstance{heading}{subsubsection}{heading-decls=\normalfont\normalsize\bfseries\itshape, punct=.}
+\EditInstance{headformat}{section}{separator-b=\hspace{0.5em}}
+\EditInstance{headformat}{subsection}{separator-b=\hspace{0.5em}}
+\EditInstance{headformat}{subsubsection}{separator-b=\hspace{0.5em}}
 \captionsetup{font=small,labelfont=bf,skip=4pt}
 \pagestyle{fancy}
 \fancyhf{}
@@ -162,6 +172,7 @@ Appendix~\ref{app:aggtests}).
 \begin{table}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
+\tagpdfsetup{table/header-rows={1}}% header cells for screen readers
 \begin{tabular}{lp{0.30\columnwidth}p{0.36\columnwidth}}
 \toprule
 Role & Model & Source \\
@@ -344,6 +355,7 @@ adds, which would take a comparison of each with its own base model.
 \begin{table*}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
+\tagpdfsetup{table/header-rows={1}}% header cells for screen readers
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}}
 \toprule
 Behavior of the aggregator & Evidence & Harness response \\
@@ -398,7 +410,8 @@ gives the tests.
 
 \begin{figure*}[t]
 \centering
-\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,
+\begin{tikzpicture}[alt={Diagram of the harness on one question. The question goes to part 2, the planning step, run by the aggregator model, which gives each key quantity to two seats. Part 1, the screen, is a check outside the main path: every answer must be at least 800 characters, repeated before each use, and only seats that pass are used. Three seats answer: Med42 for healthcare, Saul for law and Qwen-Open-Finance-R for finance. Their answers go to part 3, the aggregator's first stage, which writes a required list of disagreements. In orange, a software router reads the list and sends a follow-up to the first seat named; the reply passes through part 4, the reply filters (a citation blocklist that withholds matches), into the aggregator's second stage, which has no caution instructions. The first stage also feeds the second stage, whose answer goes to mechanical assembly. In dashed blue, part 5, caveat extraction, quotes sentences from the seats and sends them straight to mechanical assembly, around the aggregator. Assembly produces the final document: a recommendation followed by a section headed Assumptions and caveats.},
+  x=1pt,y=1pt,font=\footnotesize,
   box/.style={draw,rounded corners=1.5pt,align=center,inner sep=2.5pt,minimum height=15pt},
   gate/.style={box,densely dashed,draw=inkmut},
   frt/.style={box,draw=accent,fill=accent!8},
@@ -521,6 +534,7 @@ experiments, and the industry models played no part in it.
 \begin{table}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{6pt}
+\tagpdfsetup{table/header-rows={1}}% header cells for screen readers
 \begin{tabular}{lccc}
 \toprule
 Section & candidates & kept & share kept \\
@@ -626,7 +640,8 @@ accuracy, and Table~\ref{tab:accuracy} the results behind them.
 
 \begin{figure*}[t]
 \centering
-\begin{tikzpicture}[x=1pt,y=1pt,font=\scriptsize]
+\begin{tikzpicture}[alt={Forest plot of paired differences in accuracy over 136 questions, each with its 95 percent interval and p-value. Industry seats against role-prompted seats: plain pipeline −0.054 [−0.125, +0.017], p 0.15; harness +0.007 [−0.052, +0.067], p 0.87. Harness against the plain pipeline: industry seats against role-prompted pipeline −0.103 [−0.173, −0.033], p 0.006; role-prompted seats against role-prompted pipeline −0.110 [−0.176, −0.044], p 0.002; industry seats against industry pipeline −0.049 [−0.107, +0.009], p 0.12. Against one answer: pipeline with role-prompted seats +0.070 [+0.018, +0.123], p 0.009; pipeline with industry seats +0.017 [−0.044, +0.078], p 0.61; vote of four answers +0.066 [+0.031, +0.100], p below 0.001; harness with industry seats −0.032 [−0.089, +0.024], p 0.27; harness with role-prompted seats −0.040 [−0.094, +0.014], p 0.15. Role-prompted pipeline against other uses of four calls: against a vote of four answers +0.005 [−0.061, +0.071], p 0.94; against plain drafts with the same aggregator +0.022 [−0.034, +0.078], p 0.49. Filled marks are registered predictions; open marks, for the vote of four answers, the harness with role-prompted seats and the vote comparison, are descriptive.},
+  x=1pt,y=1pt,font=\scriptsize]
 \draw[inkmut!22] (214.5,7)--(214.5,-165);
 \draw[inkmut!22] (238.0,7)--(238.0,-165);
 \draw[inkmut!22] (261.5,7)--(261.5,-165);
@@ -639,7 +654,7 @@ accuracy, and Table~\ref{tab:accuracy} the results behind them.
 \node[anchor=north,inner sep=2pt] at (285.0,-165) {$0$};
 \node[anchor=north,inner sep=2pt] at (332.0,-165) {$+0.1$};
 \node[anchor=base west,inner sep=0pt] at (372,10) {\textbf{difference [95\% interval]}};
-\node[anchor=base west,inner sep=0pt] at (474,10) {$\boldsymbol{p}$};
+\node[anchor=base west,inner sep=0pt] at (474,10) {$\symbfit{p}$};
 \node[anchor=base,inner sep=0pt] at (285.0,10) {\textbf{difference in accuracy}};
 \node[anchor=base west,inner sep=0pt] at (0,-2.5) {\emph{Industry seats against role-prompted seats}};
 \node[anchor=base west,inner sep=0pt] at (8,-12.5) {plain pipeline};
@@ -725,6 +740,7 @@ three figures were not registered.}
 \begin{table*}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{5pt}
+\tagpdfsetup{table/header-rows={1,2}}% header cells for screen readers
 \begin{tabular}{lcccccccccc}
 \toprule
  & & & tokens, & readable & outside & \multicolumn{4}{c}{right} \\
@@ -793,6 +809,7 @@ Testing this would need a harness with the seats' text removed.
 \begin{table*}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
+\tagpdfsetup{table/header-rows={1,2}}% header cells for screen readers
 \begin{tabular}{lcclccl}
 \toprule
  & \multicolumn{3}{c}{harness} & \multicolumn{3}{c}{plain pipeline} \\

@@ -143,7 +143,7 @@ Failed predictions stay in the project log, withdrawn claims are listed in
 
 ```bash
 .venv/bin/python docs/ledger_explorer/build.py    # rebuild the website after editing its sources
-cd docs && ./checkpdf.sh paper_combined.tex       # compile the paper and check its references (needs tectonic and poppler)
+cd docs && ./checkpdf.sh paper_combined.tex       # compile the paper and check its references (needs LuaLaTeX from TeX Live 2025+, e.g. TinyTeX, and poppler)
 ```
 
 - The website's summaries are keyed by line number in the project log, so edit

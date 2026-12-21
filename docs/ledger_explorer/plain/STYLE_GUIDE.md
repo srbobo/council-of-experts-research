@@ -16,17 +16,17 @@ replace the project's public website, so write for the public.
 ## What the project is (context you need)
 
 The Council of Experts project tested a popular idea: instead of asking one AI
-model a question, ask several specialist models and have one more model combine
-their answers. Our version (the council) had three specialists (healthcare, legal
-and finance) and an editor model that planned the work, sent each specialist a
+model a question, ask several seat models and have one more model combine
+their answers. Our version (the council) had three seats (healthcare, legal
+and finance) and an aggregator model that planned the work, sent each seat a
 part of the question, and then wrote the final answer. The models were small open
 models (7 to 20 billion parameters) running on one machine, answering 18
 business-advisory scenarios.
 
-The early question was about caution: when a specialist flags uncertainty (a
+The early question was about caution: when a seat flags uncertainty (a
 number is an estimate, a rule differs by country, information may be out of
-date), does that caution survive into the editor's final answer? Later work asked
-whether the editor checks facts, whether instructions change behavior or only
+date), does that caution survive into the aggregator's final answer? Later work asked
+whether the aggregator checks facts, whether instructions change behavior or only
 wording, whether AI judges prefer combined answers, and finally rebuilt the
 system (the harness) from only the parts that held up.
 
@@ -68,12 +68,12 @@ fine inside a formula (·, ×, =, +, −, /, ≥, ≤, ≈, →, ∏). The first
 or symbol appears in a field, say in plain words what each symbol stands for. The
 main one:
 
-- y = w·s + c. Here s is how much caution the specialists handed over and y is
-  how much appears in the editor's final answer. Cells scored with the keyword
+- y = w·s + c. Here s is how much caution the seats handed over and y is
+  how much appears in the aggregator's final answer. Cells scored with the keyword
   counter count kinds of caveat. Cells scored by AI judges (Cell 30 onward)
-  count sentences that carry a caveat. w is the share the editor passes along
+  count sentences that carry a caveat. w is the share the aggregator passes along
   (for each extra unit supplied, about w more appear), and c is how much the
-  editor adds on its own when handed none.
+  aggregator adds on its own when handed none.
 
 Do not use the ledger's nicknames for these quantities ("transport
 coefficient", "shrinkage law", "prior fill"). Use the symbol plus a plain
@@ -116,30 +116,35 @@ description. Do not use symbols as prose shorthand outside a formula: write
 
 ## Replace the project's in-house nicknames
 
+The site uses the paper's names for the parts of the system: **aggregator**,
+**seat**, **harness**, **list of disagreements** and **caveat list** (changed
+from editor, specialist, rebuilt system, disagreement list and caveats section
+on 2026-12-21).
+
 | ledger says | write instead |
 |---|---|
-| seat, seats | specialist, specialists (name the model if it matters: "the legal specialist, Saul") |
-| Lead, synthesizer, writer, aggregator | the editor (the model that writes the final answer) |
+| specialist, specialists | seat, seats (name the model if it matters: "the legal seat, Saul") |
+| editor, Lead, synthesizer, writer | the aggregator (the model that writes the final answer) |
 | planner, orchestrator | the planning step |
-| synthesis, synthesis step | the editor's write-up |
+| synthesis, synthesis step | the aggregator's write-up |
 | case, cases, battery | scenario(s), set of scenarios |
 | trigger-light / trigger-free case, case-7 gate | a simple control question that calls for no caveats |
 | qualification, hedging, disposition, epistemic marking | caveats, cautious language, flagging uncertainty |
 | the five families (cutoff, modeled, precise, jurisdictional, hedging) | five kinds of caveat: "my information may be out of date", "this number is an estimate", "these two terms mean different things", "the rules differ by place", and general hedging |
 | density, CDS | how much cautious language (per 1,000 characters) |
-| register, intrinsic register, band | the editor's habitual level of caution |
-| transport, transport coefficient, shrinkage law | keep the formula and symbols (y = w·s + c, w), described in words: the share of the specialists' caution that reaches the final answer |
-| prior fill, invention, compensating invention | caution the editor adds on its own, with nothing prompting it (the symbol c may be kept) |
-| supply | how much caution the specialists handed over |
-| PRESERVE clause / instruction | the instruction telling the editor to keep the specialists' caveats |
+| register, intrinsic register, band | the aggregator's habitual level of caution |
+| transport, transport coefficient, shrinkage law | keep the formula and symbols (y = w·s + c, w), described in words: the share of the seats' caution that reaches the final answer |
+| prior fill, invention, compensating invention | caution the aggregator adds on its own, with nothing prompting it (the symbol c may be kept) |
+| supply | how much caution the seats handed over |
+| PRESERVE clause / instruction | the instruction telling the aggregator to keep the seats' caveats |
 | gain control | a volume knob |
-| freight, appendix channel, out-of-band | a separate caveats section attached to the end of the report, which the editor never touches |
-| harness | the rebuilt system (introduce it as "the rebuilt system, which we call the harness") |
-| re-consultation, routed follow-up, dispatch | sending a follow-up question back to a specialist |
-| tension, tension list | a disagreement between specialists; a required list of those disagreements |
+| freight, appendix channel, out-of-band | a separate caveat list attached to the end of the report, which the aggregator never touches |
+| rebuilt system | the harness (on first use: "the harness, the system we rebuilt from the parts that held up") |
+| re-consultation, routed follow-up, dispatch | sending a follow-up question back to a seat |
+| tension, tension list, disagreement list | a disagreement between seats; a required list of disagreements |
 | ritual, filler reply | a reply that sounds helpful but adds no new information |
-| deferral | a specialist saying "this is not my area, ask the X specialist" |
-| seating gate, S1 screen | the screening test a model must pass before it can serve as a specialist |
+| deferral | a seat saying "this is not my area, ask the X seat" |
+| seating gate, S1 screen | the screening test a model must pass before it can serve as a seat |
 | degenerate output | garbled, repetitive or empty output |
 | blocklist gate | a filter that blocks known made-up citations |
 | content gate | a filter meant to catch replies with no real content |
@@ -148,7 +153,7 @@ description. Do not use symbols as prose shorthand outside a formula: write
 | dictated phrase, scaffold | the exact wording our prompt told the model to use; scripted wording in the prompts |
 | de-scaffolded | with all scripted wording removed from the prompts |
 | entanglement | whether a caveat is tied to a specific fact in the same sentence |
-| corroboration, agreement weighting | whether a point several specialists agree on is more likely to survive |
+| corroboration, agreement weighting | whether a point several seats agree on is more likely to survive |
 | attainability | whether the test could realistically detect the effect with the data available |
 | Goodhart | the risk that pushing a number up distorts the thing it is meant to measure |
 | budget exhaustion | the model used up its length allowance while thinking and returned nothing |
@@ -164,8 +169,8 @@ metaphor, ship/ships/shipping, lever, surface as a verb, signal, crucial(ly),
 notably, importantly, genuine(ly), fundamental(ly), delve, landscape, nuanced,
 robust, worth noting, in other words, upshot, punchline, headline (as a metaphor),
 verdict, falsified, registered, registration, estimand, confound, ablation,
-bootstrap, CI, statistically, significant, arm/arms, seat/seats, synthesizer,
-aggregator, "the Lead", transport, prior fill, register, freight, ritual,
+bootstrap, CI, statistically, significant, arm/arms, editor, specialist, rebuilt system,
+disagreement list, caveats section, synthesizer, "the Lead", transport, prior fill, register, freight, ritual,
 disposition, qualification, epistemic, provenance, scaffold, entangled,
 attainability, Goodhart, bimodal, instrument, regex, lexicon, decisive,
 descriptive, exploratory, null, corpus, cohort, strata, variance, tension, gate,
@@ -254,22 +259,22 @@ This is the target voice and level of detail.
 ```json
 {
   "title": "Does the same pattern show up in a Mixture-of-Agents setup?",
-  "description": "We repeated our main measurement on the popular Mixture-of-Agents recipe. Its editor also added caveats nobody had raised, but it kept far fewer of the caveats it was handed than our council's editor did.",
+  "description": "We repeated our main measurement on the popular Mixture-of-Agents recipe. Its aggregator also added caveats nobody had raised, but it kept far fewer of the caveats it was handed than our council's aggregator did.",
   "outcome": "mixed",
   "size": "80 runs, none failed",
-  "why": "Our main finding so far came from one design, the council. The editor passed along only part of the caution the specialists raised, and it also added some caution of its own. Before building a paper on that, we wanted to know whether the same pattern appears in Mixture-of-Agents (MoA), a widely used recipe where several general-purpose models answer and one model merges their answers. We kept the same scenarios and the same editor model, gpt-oss-20B, so this was a second look inside our own lab rather than an independent check.",
+  "why": "Our main finding so far came from one design, the council. The aggregator passed along only part of the caution the seats raised, and it also added some caution of its own. Before building a paper on that, we wanted to know whether the same pattern appears in Mixture-of-Agents (MoA), a widely used recipe where several general-purpose models answer and one model merges their answers. We kept the same scenarios and the same aggregator model, gpt-oss-20B, so this was a second look inside our own lab rather than an independent check.",
   "expectations": [
-    {"id": "P25.1", "text": "The editor would pass along a middling share of the caveats it was given: more caveats in, more caveats out, but well short of all of them.", "outcome": "partly", "note": "More caveats in did mean more out, but the share passed along was so small that we could not rule out the editor mostly ignoring its input."},
-    {"id": "P25.2", "text": "Given drafts with no caveats at all, the editor would still add some of its own in at least 10% of runs.", "outcome": "held", "note": "It added caveats nobody had raised in 28% of those runs (plausibly anywhere from 12% to 51%)."},
-    {"id": "P25.3", "text": "For the kind of caveat our scoring handled best, saying a number is an estimate, the editor would flag estimates more often when the drafts did.", "outcome": "failed", "note": "It flagged estimates at the same rate whether or not any draft had done so."}
+    {"id": "P25.1", "text": "The aggregator would pass along a middling share of the caveats it was given: more caveats in, more caveats out, but well short of all of them.", "outcome": "partly", "note": "More caveats in did mean more out, but the share passed along was so small that we could not rule out the aggregator mostly ignoring its input."},
+    {"id": "P25.2", "text": "Given drafts with no caveats at all, the aggregator would still add some of its own in at least 10% of runs.", "outcome": "held", "note": "It added caveats nobody had raised in 28% of those runs (plausibly anywhere from 12% to 51%)."},
+    {"id": "P25.3", "text": "For the kind of caveat our scoring handled best, saying a number is an estimate, the aggregator would flag estimates more often when the drafts did.", "outcome": "failed", "note": "It flagged estimates at the same rate whether or not any draft had done so."}
   ],
-  "found": "All 80 runs completed. When the drafts carried more caveats, the final answers carried more too, so the basic pattern was there. The ledger describes it with the formula y = w·s + c. Here s is how many kinds of caveat the drafts contained and y is how many reached the final answer. The share passed along is w, and c is what the editor adds on its own. This editor's w was 0.158, roughly 16%, against 0.352 for the council's editor. Even with four kinds of caveat in the drafts, the final answer kept fewer than one on average.\n\nThe editor also added caution on its own. When the drafts contained no caveats at all, it added some in 28% of runs. For estimates in particular it showed no sign of reading its input.",
-  "means": "The pattern is not unique to our council. A second design also produced an editor that adds caution nobody raised and passes along only part of what it is given. How much gets passed along is not fixed, though. The standard MoA prompt says nothing about keeping caveats. Under it, the editor passed along about as little as a plain merge of answers did in Cell 8. That suggests the editor's instructions matter at least as much as the design.",
+  "found": "All 80 runs completed. When the drafts carried more caveats, the final answers carried more too, so the basic pattern was there. The ledger describes it with the formula y = w·s + c. Here s is how many kinds of caveat the drafts contained and y is how many reached the final answer. The share passed along is w, and c is what the aggregator adds on its own. This aggregator's w was 0.158, roughly 16%, against 0.352 for the council's aggregator. Even with four kinds of caveat in the drafts, the final answer kept fewer than one on average.\n\nThe aggregator also added caution on its own. When the drafts contained no caveats at all, it added some in 28% of runs. For estimates in particular it showed no sign of reading its input.",
+  "means": "The pattern is not unique to our council. A second design also produced an aggregator that adds caution nobody raised and passes along only part of what it is given. How much gets passed along is not fixed, though. The standard MoA prompt says nothing about keeping caveats. Under it, the aggregator passed along about as little as a plain merge of answers did in Cell 8. That suggests the aggregator's instructions matter at least as much as the design.",
   "later": "Later checks narrowed what this comparison can show. It used a keyword counter that the project later stopped trusting as a measuring tool, and it changed several things at once, so it cannot pin the difference on the instruction alone. The figures are treated as provisional.",
   "entries": {
-    "3576": {"label": "Plan", "title": "Repeat our measurement on a Mixture-of-Agents setup", "summary": "Three general-purpose models (Phi-4 14B, Qwen2.5 7B and Mistral 7B) would answer each scenario and gpt-oss-20B would merge their answers using the standard MoA prompt. To vary how much caution the editor received, we would delete caveat sentences from the drafts, down to none."},
-    "3644": {"label": "Change to the plan", "title": "Adding caveats, because the drafts had almost none", "summary": "The general models raised almost no caveats on their own, 5 across 27 answers, so deleting sentences could not create enough variety. Before running the editor we changed the plan to also add caveat sentences copied from our specialists' earlier answers to the same scenario."},
-    "3681": {"label": "Result", "title": "The pattern appears, but this editor keeps far less", "summary": "All 80 runs completed. The editor added caveats nobody raised and passed along only about 16% of those it received, well below our council's editor. A mistake in our scoring script was caught and fixed before the result was written up."}
+    "3576": {"label": "Plan", "title": "Repeat our measurement on a Mixture-of-Agents setup", "summary": "Three general-purpose models (Phi-4 14B, Qwen2.5 7B and Mistral 7B) would answer each scenario and gpt-oss-20B would merge their answers using the standard MoA prompt. To vary how much caution the aggregator received, we would delete caveat sentences from the drafts, down to none."},
+    "3644": {"label": "Change to the plan", "title": "Adding caveats, because the drafts had almost none", "summary": "The general models raised almost no caveats on their own, 5 across 27 answers, so deleting sentences could not create enough variety. Before running the aggregator we changed the plan to also add caveat sentences copied from our seats' earlier answers to the same scenario."},
+    "3681": {"label": "Result", "title": "The pattern appears, but this aggregator keeps far less", "summary": "All 80 runs completed. The aggregator added caveats nobody raised and passed along only about 16% of those it received, well below our council's aggregator. A mistake in our scoring script was caught and fixed before the result was written up."}
   }
 }
 ```

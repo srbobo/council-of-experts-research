@@ -4,5 +4,5 @@
  "tex": "paper/paper.tex",
  "eyebrow": "The paper",
  "title": "Do industry models earn a place on the council?",
- "standfirst": "Fine-tuned models are published for medicine, law, finance and other fields. One way to use several together is to make each one a specialist and let a stronger general model read what they write and decide. The paper tests whether the industry models do better in those roles than the general model playing each of them. On 136 public multiple-choice questions, the test could not tell the two apart."
+ "standfirst": "Fine-tuned models are published for medicine, law, finance and other fields. One way to use several together is to make each one a seat and let a stronger general model read what they write and decide. The paper tests whether the industry models do better in those roles than the general model playing each of them. On 136 public multiple-choice questions, the test could not tell the two apart."
 }

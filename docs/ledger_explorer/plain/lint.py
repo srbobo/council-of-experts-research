@@ -26,7 +26,7 @@ BANNED = [
     r"\brobust\w*", r"worth noting", r"in other words", r"\bupshot\b", r"\bpunchline\b", r"\bheadlines?\b",
     r"\bverdicts?\b", r"\bfalsif\w*", r"\bpre-?regist\w*", r"\bregist(?:er|ered|ering|ers|ration|rations)\b",
     r"\bestimand\w*", r"\bconfound\w*", r"\bablat\w*", r"\bbootstrap\w*", r"\bstatistical\w*", r"\bsignifican\w*",
-    r"\barms?\b", r"\bseats?\b", r"\bsynthesi[sz]er\w*", r"\baggregator\w*", r"\bthe lead\b", r"\btransport\w*",
+    r"\barms?\b", r"\beditors?\b", r"\bspecialists?\b", r"\brebuilt system", r"\bdisagreement lists?\b", r"\bcaveats section", r"\bsynthesi[sz]er\w*", r"\bthe lead\b", r"\btransport\w*",
     r"prior fill", r"\bfreight\b", r"\britual\w*", r"\bdisposition\w*", r"\bqualification\w*", r"\bepistemic\w*",
     r"\bprovenance\b", r"\bscaffold\w*", r"\bentangle\w*", r"\battainab\w*", r"\bgoodhart\b", r"\bbimodal\b",
     r"\binstruments?\b", r"\bregex\w*", r"\blexicon\w*", r"\bdecisive\w*", r"\bdescriptive\w*", r"\bexploratory\b",

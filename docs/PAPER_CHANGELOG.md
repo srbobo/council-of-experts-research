@@ -2,6 +2,15 @@
 
 History of `docs/paper_combined.tex`. The paper itself keeps the corrections to draft v0.2 (Appendix A) and a short list of changed statements (Appendix B); the full lists are here.
 
+## v1, tagged PDF (21 December 2026)
+
+The same v1 text, rebuilt as a tagged PDF (PDF 2.0, PDF/UA-2) so that screen readers can follow it. No wording or result changed.
+
+- **Engine**: LuaLaTeX (TeX Live 2026) instead of Tectonic, which cannot tag. `docs/checkpdf.sh` now uses LuaLaTeX and fails if the PDF is not tagged.
+- **Structure**: headings, lists, tables (with header cells), captions, references and links are tagged; the reading order follows the two columns; language en-US; the title is shown in the reader's window. Math is tagged with MathML (unicode-math, Latin Modern Math).
+- **Alt text**: Figures 1 and 2 have text descriptions; Figure 2's lists every row's difference, interval and p-value.
+- **Look**: titlesec is replaced by the tagged heading templates, set to the same sizes and spacing. Some lines break differently under the new engine; every figure and table is on the same page, and the paper is still 12 pages.
+
 ## v1 (17 December 2026)
 
 First numbered release. The text is draft v0.17.1 with the draft wording removed. No result changed.
