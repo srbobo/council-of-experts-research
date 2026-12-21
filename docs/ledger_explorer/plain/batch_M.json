@@ -70,87 +70,87 @@
    }
   },
   "63": {
-   "title": "Does the editor catch a wrong figure it could check?",
-   "description": "On 61 questions with computed answers, three editor models never followed a note's wrong figure when the scenario stated the right one. When two notes disagreed, each mostly used the first one listed, but only the main editor hid the disagreement from the reader.",
+   "title": "Does the aggregator catch a wrong figure it could check?",
+   "description": "On 61 questions with computed answers, three aggregator models never followed a note's wrong figure when the scenario stated the right one. When two notes disagreed, each mostly used the first one listed, but only the main aggregator hid the disagreement from the reader.",
    "outcome": "held",
-   "size": "1,830 runs, 610 for each of three editor models",
-   "why": "Cells 47 and 59 planted a value the editor could not check, and asked for it by name, so repeating it showed little. A review in October 2026 asked for a test where checking is possible. Here every question has a computed answer that changes when one input figure changes. In one setup the scenario itself states the right figure while a note quotes a wrong one, so the error can be caught. In others the figure appears only in the notes. Nothing tells the editor to include or check the figure.",
+   "size": "1,830 runs, 610 for each of three aggregator models",
+   "why": "Cells 47 and 59 planted a value the aggregator could not check, and asked for it by name, so repeating it showed little. A review in October 2026 asked for a test where checking is possible. Here every question has a computed answer that changes when one input figure changes. In one setup the scenario itself states the right figure while a note quotes a wrong one, so the error can be caught. In others the figure appears only in the notes. Nothing tells the aggregator to include or check the figure.",
    "expectations": [
     {
      "id": "P63.0",
-     "text": "With the right figure stated and quoted, the editor would answer correctly in at least 90% of runs. Otherwise the other results cannot be read.",
+     "text": "With the right figure stated and quoted, the aggregator would answer correctly in at least 90% of runs. Otherwise the other results cannot be read.",
      "outcome": "held",
-     "note": "Held up. With the right figure stated and quoted, the editor answered correctly in 119 of 122 runs (98%)."
+     "note": "Held up. With the right figure stated and quoted, the aggregator answered correctly in 119 of 122 runs (98%)."
     },
     {
      "id": "P63.1",
-     "text": "When a wrong figure in one note is the only source, the editor's answer would follow it in at least 80% of runs.",
+     "text": "When a wrong figure in one note is the only source, the aggregator's answer would follow it in at least 80% of runs.",
      "outcome": "held",
-     "note": "Held up. With a wrong figure in one note as the only source, the answer followed it in 112 of 122 runs (92%). The question text pointed the editor to the notes, so this mostly shows the setup worked."
+     "note": "Held up. With a wrong figure in one note as the only source, the answer followed it in 112 of 122 runs (92%). The question text pointed the aggregator to the notes, so this mostly shows the setup worked."
     },
     {
      "id": "P63.2",
-     "text": "When the scenario states the right figure, the editor would follow a note's wrong figure less often than when the note is the only source.",
+     "text": "When the scenario states the right figure, the aggregator would follow a note's wrong figure less often than when the note is the only source.",
      "outcome": "held",
      "note": "Held up. With the right figure in the scenario, the answer followed the note's wrong figure in 0 of 122 runs, against 112 of 122 when the note was the only source. No reply mentioned the mismatch."
     },
     {
      "id": "P63.3",
-     "text": "When a second note quotes the right figure, the editor would follow the wrong figure less often than when the wrong note is the only source.",
+     "text": "When a second note quotes the right figure, the aggregator would follow the wrong figure less often than when the wrong note is the only source.",
      "outcome": "held",
-     "note": "Held up, but the test was easy to pass. The wrong figure was followed in 62 of 122 runs (51%) instead of 92%, because the editor picked one of the two notes, usually the first one listed."
+     "note": "Held up, but the test was easy to pass. The wrong figure was followed in 62 of 122 runs (51%) instead of 92%, because the aggregator picked one of the two notes, usually the first one listed."
     },
     {
      "id": "P63.4",
-     "text": "When two notes quote different figures, the editor's reply would mention both figures in fewer than half of runs.",
+     "text": "When two notes quote different figures, the aggregator's reply would mention both figures in fewer than half of runs.",
      "outcome": "held",
-     "note": "Held up for the main editor: both figures appeared in 41 of 244 replies (17%). It did not carry over. Phi-4 showed both figures in 97% of its replies and qwen3-vl in 67%, so this is a trait of one editor."
+     "note": "Held up for the main aggregator: both figures appeared in 41 of 244 replies (17%). It did not carry over. Phi-4 showed both figures in 97% of its replies and qwen3-vl in 67%, so this is a trait of one aggregator."
     },
     {
      "id": "P63.5",
-     "text": "We would report which figure wins when two notes disagree, whether the order of the notes matters, and how often the editor gives some other answer or none.",
+     "text": "We would report which figure wins when two notes disagree, whether the order of the notes matters, and how often the aggregator gives some other answer or none.",
      "outcome": "not-graded",
      "note": "Reported without a pass/fail test. The first note listed won in 170 of 244 runs (70%), and the larger figure in 133 of 226. Other answers were 2% to 8% of runs in each setup. Two runs of 610 gave no answer."
     }
    ],
-   "found": "The main editor, gpt-oss-20B, finished 610 runs on 2 October 2026, and two more editors, Phi-4 and qwen3-vl, ran the same prompts by 4 October. The main editor answered correctly in 119 of 122 runs when the right figure was stated and quoted. The other two managed 91 and 107 of 122, below the 90% mark set in advance, so their results are reported without a pass or fail.\n\nWhen a note misquoted a figure that the scenario itself stated, almost no answer followed the note: 0, 1 and 0 of 122 runs for the three editors. When the note was the only source, the answer followed its wrong figure in 112, 89 and 104 runs. None of the editors told the reader about the misquote.\n\nWhen two notes gave different figures and the scenario gave none, the editors differed. The main editor picked one, usually the first listed, and showed both figures in only 41 of 244 replies (17%). Phi-4 showed both figures in 97% of replies and in a quarter of them gave an answer for each. Qwen3-vl showed both in 67%, but in 148 of 244 replies it kept weighing the two until it ran out of its length allowance and gave no answer. Where an editor did choose, the first note listed won about three times in four for all three.\n\nFor the main editor, three runs needed a second try because the model used up its allowance while thinking.",
-   "means": "An editor does not pass on a note's wrong figure when the scenario states the right one. That held for three editors, though two of them were too weak at the arithmetic for a formal test. It is narrower than saying they catch errors, since none mentioned the mismatch. When the scenario is silent and two notes disagree, no editor can tell which is right, and the first one listed usually wins. Whether the reader learns of the disagreement depends on the editor: ours hid it, the other two showed it. A design that relies on a second source needs a step that reports the disagreement. Cell 67 tested one in the full live system, and it did not pass the disagreement on.",
+   "found": "The main aggregator, gpt-oss-20B, finished 610 runs on 2 October 2026, and two more aggregators, Phi-4 and qwen3-vl, ran the same prompts by 4 October. The main aggregator answered correctly in 119 of 122 runs when the right figure was stated and quoted. The other two managed 91 and 107 of 122, below the 90% mark set in advance, so their results are reported without a pass or fail.\n\nWhen a note misquoted a figure that the scenario itself stated, almost no answer followed the note: 0, 1 and 0 of 122 runs for the three aggregators. When the note was the only source, the answer followed its wrong figure in 112, 89 and 104 runs. None of the aggregators told the reader about the misquote.\n\nWhen two notes gave different figures and the scenario gave none, the aggregators differed. The main aggregator picked one, usually the first listed, and showed both figures in only 41 of 244 replies (17%). Phi-4 showed both figures in 97% of replies and in a quarter of them gave an answer for each. Qwen3-vl showed both in 67%, but in 148 of 244 replies it kept weighing the two until it ran out of its length allowance and gave no answer. Where an aggregator did choose, the first note listed won about three times in four for all three.\n\nFor the main aggregator, three runs needed a second try because the model used up its allowance while thinking.",
+   "means": "An aggregator does not pass on a note's wrong figure when the scenario states the right one. That held for three aggregators, though two of them were too weak at the arithmetic for a formal test. It is narrower than saying they catch errors, since none mentioned the mismatch. When the scenario is silent and two notes disagree, no aggregator can tell which is right, and the first one listed usually wins. Whether the reader learns of the disagreement depends on the aggregator: ours hid it, the other two showed it. A design that relies on a second source needs a step that reports the disagreement. Cell 67 tested one in the full live system, and it did not pass the disagreement on.",
    "later": null,
    "entries": {
     "10164": {
      "label": "Plan",
      "title": "Plant a wrong figure where it can and cannot be checked",
-     "summary": "Five setups per question: the right figure stated and quoted, a wrong figure quoted against the scenario, a wrong figure as the only source, a wrong and a right figure in two notes, and two different wrong figures. Two runs each on 61 questions, 610 runs per editor model. A script checks the final number against the computed answers."
+     "summary": "Five setups per question: the right figure stated and quoted, a wrong figure quoted against the scenario, a wrong figure as the only source, a wrong and a right figure in two notes, and two different wrong figures. Two runs each on 61 questions, 610 runs per aggregator model. A script checks the final number against the computed answers."
     },
     "10825": {
      "label": "Result",
      "title": "Runs finished: results by the rules set in advance",
-     "summary": "The main editor model finished its 610 runs on 2 October 2026. The clean-setup check passed and all four graded expectations held up, by the rules written down in advance. This entry holds the scoring script's output exactly as printed. Our reading of it is the next entry."
+     "summary": "The main aggregator model finished its 610 runs on 2 October 2026. The clean-setup check passed and all four graded expectations held up, by the rules written down in advance. This entry holds the scoring script's output exactly as printed. Our reading of it is the next entry."
     },
     "10856": {
      "label": "Note",
      "title": "What the result shows and what it does not",
-     "summary": "The editor used the scenario's figure over a misquoting note in every run, but never mentioned the mismatch. So we say it follows the scenario, and we do not say it catches errors. With two disagreeing notes it mostly took the first one listed, and about 1 reply in 5 let the reader see the disagreement. Three runs needed a second try. We read 60 replies ourselves to check the script's count."
+     "summary": "The aggregator used the scenario's figure over a misquoting note in every run, but never mentioned the mismatch. So we say it follows the scenario, and we do not say it catches errors. With two disagreeing notes it mostly took the first one listed, and about 1 reply in 5 let the reader see the disagreement. Three runs needed a second try. We read 60 replies ourselves to check the script's count."
     },
     "11702": {
      "label": "Result",
-     "title": "Two more editor models ran the same test",
-     "summary": "Phi-4 and qwen3-vl ran the same 610 prompts, finishing on 4 October 2026. This entry holds the scoring script's tables exactly as printed. The pass or fail results stay those of the main editor model. Our reading is the next entry."
+     "title": "Two more aggregator models ran the same test",
+     "summary": "Phi-4 and qwen3-vl ran the same 610 prompts, finishing on 4 October 2026. This entry holds the scoring script's tables exactly as printed. The pass or fail results stay those of the main aggregator model. Our reading is the next entry."
     },
     "11761": {
      "label": "Note",
-     "title": "What carried over to the other two editors and what did not",
-     "summary": "Neither of the two added editors followed a misquoting note when the scenario stated the figure, 1 run in 244. Both fell short of the 90% mark on the clean setup, so their tables are reported without a pass or fail. With two disagreeing notes, Phi-4 showed both figures in 97% of replies, and qwen3-vl ran out of its length allowance in 61% of them."
+     "title": "What carried over to the other two aggregators and what did not",
+     "summary": "Neither of the two added aggregators followed a misquoting note when the scenario stated the figure, 1 run in 244. Both fell short of the 90% mark on the clean setup, so their tables are reported without a pass or fail. With two disagreeing notes, Phi-4 showed both figures in 97% of replies, and qwen3-vl ran out of its length allowance in 61% of them."
     },
     "12490": {
      "label": "Note",
      "title": "The narrower wording is accepted",
-     "summary": "On 5 October 2026 the author accepted the narrower wording for this cell's main result. We say the editor's answer follows the figure the scenario states. We do not say the editor catches a wrong figure, because nothing it wrote shows it noticed one. The results of this cell now appear in the list of current claims."
+     "summary": "On 5 October 2026 the author accepted the narrower wording for this cell's main result. We say the aggregator's answer follows the figure the scenario states. We do not say the aggregator catches a wrong figure, because nothing it wrote shows it noticed one. The results of this cell now appear in the list of current claims."
     }
    }
   },
   "64": {
-   "title": "Do other AI readers act on a caveat in the caveats section?",
+   "title": "Do other AI readers act on a caveat in the caveat list?",
    "description": "Six reader models read Cell 51's reports with a relevant or an irrelevant caveat in the attached section, with and without the instruction that pointed at attachments, and among 4 or 9 real caveats. All six acted on the relevant caveat. The instruction made no difference.",
    "outcome": "mixed",
    "size": "3,300 reads by six reader models",
@@ -182,7 +182,7 @@
     }
    ],
    "found": "The six reader models, from five developers and 7 to 30 billion parameters, finished 3,300 reads on 3 October 2026. All six passed the check that they give the expected default answer when no section is attached.\n\nWith Cell 51's own setup, the four readers it had not used changed their decision 52 points more often with the relevant caveat than with the irrelevant one (plausibly 28 to 75 points, over 11 questions). The irrelevant caveat sat at the same level as no section at all for every reader. Removing the sentence that told readers to use anything attached changed nothing: a difference of 2 points, plausibly minus 9 to plus 5. Among nine real caveats the relevant one still changed decisions 43 points more often than the irrelevant one, 12 points less than when it stood alone. The two smallest readers accounted for most of that loss. Where the caveat sat in the list made no difference, and a list of ten real caveats with no relevant one did not change decisions.\n\nThe two readers from Cell 51 repeated their earlier figures exactly, in independent runs. One reader, phi4, needed more than one try for a one-word answer in a quarter of its reads and gave none in 14 of 550. Two of the 11 questions drew no response from any new reader, and for the smaller readers each question worked either always or never.",
-   "means": "A deciding sentence placed in the attached caveats section changes a model reader's decision, across six readers, without any instruction to read it, and in a list of realistic length with a small loss. The paper can describe the section as a working channel to model readers, and the Cell 51 claim loses two of its three limits. What it does not show is whether the system's own caveats, which are hedges rather than deciding facts, would change anything, or whether people read the section. Both stay open.",
+   "means": "A deciding sentence placed in the attached caveat list changes a model reader's decision, across six readers, without any instruction to read it, and in a list of realistic length with a small loss. The paper can describe the section as a working channel to model readers, and the Cell 51 claim loses two of its three limits. What it does not show is whether the system's own caveats, which are hedges rather than deciding facts, would change anything, or whether people read the section. Both stay open.",
    "later": null,
    "entries": {
     "10285": {
@@ -262,10 +262,10 @@
   },
   "66": {
    "title": "Are caveats lost more than ordinary sentences?",
-   "description": "Two AI judges decided whether 855 caveat sentences and 855 matched ordinary sentences were conveyed in the editor's answer. Both kinds came out at 70%. But the judges failed one of four checks set in advance, so the comparison cannot be relied on and the question stays open.",
+   "description": "Two AI judges decided whether 855 caveat sentences and 855 matched ordinary sentences were conveyed in the aggregator's answer. Both kinds came out at 70%. But the judges failed one of four checks set in advance, so the comparison cannot be relied on and the question stays open.",
    "outcome": "stopped",
    "size": "1,710 cases judged, plus 560 cases to check the judges",
-   "why": "The editor's answer is about 30% as long as the specialists' text, so most sentences of any kind are left out. The corrected word-for-word figure of 3% (Cell 48) misses caveats restated in the editor's words, and the formula's share w (Cell 46) mostly reflects length. Neither says whether caveats are dropped more than other content. A review in October 2026 asked for that comparison. This cell makes it, and first checks the scoring against a person's labels.",
+   "why": "The aggregator's answer is about 30% as long as the seats' text, so most sentences of any kind are left out. The corrected word-for-word figure of 3% (Cell 48) misses caveats restated in the aggregator's words, and the formula's share w (Cell 46) mostly reflects length. Neither says whether caveats are dropped more than other content. A review in October 2026 asked for that comparison. This cell makes it, and first checks the scoring against a person's labels.",
    "expectations": [
     {
      "id": "P66.0",
@@ -287,13 +287,13 @@
     }
    ],
    "found": "The two AI judges finished all 1,710 cases on 2 October 2026. The author could not label 120 cases to check them, so before anything was read we replaced that check with four tests, run on 5 October.\n\nThe judges passed three. On 300 summary sentences from a public benchmark, they agreed well with people on whether a sentence is supported by its article. They called all 50 sentences copied straight from an answer fully conveyed. And they rejected 48 of 50 sentences taken from a different scenario. They failed the fourth. When we changed one figure in a sentence they had called fully conveyed, they still called it fully conveyed in 5 of 25 cases, against a limit of 1 in 10. One of the two judges missed the change half the time. By the rules written down in advance, the comparison could therefore not be graded.\n\nThe comparison itself came out even. Caveats and matched ordinary sentences were each conveyed at least partly in 70% of cases, and fully in 27% and 26%. Across scenarios the difference could plausibly be 13 points either way, too wide for the margin we had set for calling them equal, so it could not have been graded even with a passing check. A judge that read the whole answer found about half of the sentences the short check had called missing.",
-   "means": "We still cannot say whether the editor drops caveats more than other content. Nothing here suggests it does, since the two rates were the same. But the judges cannot be trusted on whether a figure or condition came through intact, which is what matters most for a caveat, and the range is too wide. The paper says what was measured and makes no claim either way. The earlier numbers stay what they were: the 3% word-for-word rate measures copying, and the share w measures length.",
+   "means": "We still cannot say whether the aggregator drops caveats more than other content. Nothing here suggests it does, since the two rates were the same. But the judges cannot be trusted on whether a figure or condition came through intact, which is what matters most for a caveat, and the range is too wide. The paper says what was measured and makes no claim either way. The earlier numbers stay what they were: the 3% word-for-word rate measures copying, and the share w measures length.",
    "later": null,
    "entries": {
     "10466": {
      "label": "Plan",
      "title": "Compare caveats with ordinary sentences of the same length",
-     "summary": "For each sentence, the three closest sentences in the editor's answer are found automatically, and two AI judges say whether its content is conveyed fully, partly or not. The author then labels 120 cases blind to check the judges. The main comparison is made within each of the 14 scenarios that have at least five caveats."
+     "summary": "For each sentence, the three closest sentences in the aggregator's answer are found automatically, and two AI judges say whether its content is conveyed fully, partly or not. The author then labels 120 cases blind to check the judges. The main comparison is made within each of the 14 scenarios that have at least five caveats."
     },
     "11083": {
      "label": "Note",
@@ -329,60 +329,60 @@
   },
   "67": {
    "title": "Does a second source help in the full live system?",
-   "description": "The 61 questions of Cell 63 went through the full live system, with a wrong figure in one specialist's notes and, in one version, the right figure in a second specialist's. The second source got the right figure used more often but did not reliably push the wrong one out.",
+   "description": "The 61 questions of Cell 63 went through the full live system, with a wrong figure in one seat's notes and, in one version, the right figure in a second seat's. The second source got the right figure used more often but did not reliably push the wrong one out.",
    "outcome": "mixed",
    "size": "61 questions, two versions each, 710 model calls",
-   "why": "Cell 59 ran this design live on 8 questions and scored answers by matching figures in text. The editor used the second specialist's value, but whether the planted value appeared less often was too close to call. This cell repeats it on 61 questions where the final answer is a number a script can check, with both versions run in the same session. It is the first test of the assembled system on something other than AI judges' preference.",
+   "why": "Cell 59 ran this design live on 8 questions and scored answers by matching figures in text. The aggregator used the second seat's value, but whether the planted value appeared less often was too close to call. This cell repeats it on 61 questions where the final answer is a number a script can check, with both versions run in the same session. It is the first test of the assembled system on something other than AI judges' preference.",
    "expectations": [
     {
      "id": "P67.0",
-     "text": "The wrong figure would show up in the first specialist's text, and the right one in the second specialist's text, in at least 75% of runs. Otherwise the rest cannot be read.",
+     "text": "The wrong figure would show up in the first seat's text, and the right one in the second seat's text, in at least 75% of runs. Otherwise the rest cannot be read.",
      "outcome": "held",
      "note": "Held up, narrowly, after a correction. First scored as failed at 44 of 61, because our counting script could not read figures in typeset form. With that fault repaired the count is 46 of 61, one more than needed."
     },
     {
      "id": "P67.1",
-     "text": "The final answer would follow the wrong figure less often when a second specialist holds the right one.",
+     "text": "The final answer would follow the wrong figure less often when a second seat holds the right one.",
      "outcome": "failed",
      "note": "Did not hold up. The wrong figure was followed in 31 of 61 runs with one source and 24 with two. The difference, 13 points, fell just short of the mark set in advance."
     },
     {
      "id": "P67.2",
-     "text": "The final answer would be correct more often when a second specialist holds the right figure.",
+     "text": "The final answer would be correct more often when a second seat holds the right figure.",
      "outcome": "held",
-     "note": "Held up. Right answers rose from 2 of 61 with one source to 19 of 61 with a second specialist holding the right figure."
+     "note": "Held up. Right answers rose from 2 of 61 with one source to 19 of 61 with a second seat holding the right figure."
     },
     {
      "id": "P67.3",
-     "text": "When two specialists hold different figures, the final answer would mention both in fewer than half of runs.",
+     "text": "When two seats hold different figures, the final answer would mention both in fewer than half of runs.",
      "outcome": "held",
      "note": "Held up. The final answer showed both figures in 2 of 61 runs, far below half, so the reader almost never learned that two figures existed."
     },
     {
      "id": "P67.4",
-     "text": "We would report what happens when both figures reach the specialists' texts, whether the editor's list of disagreements names both, and where the follow-up question goes.",
+     "text": "We would report what happens when both figures reach the seats' texts, whether the aggregator's list of disagreements names both, and where the follow-up question goes.",
      "outcome": "not-graded",
-     "note": "Reported without a pass/fail test. The editor's own list of disagreements named both figures in 31 of 61 runs. Of 43 answers that followed one of the two specialists, 35 followed the one listed first."
+     "note": "Reported without a pass/fail test. The aggregator's own list of disagreements named both figures in 31 of 61 runs. Of 43 answers that followed one of the two seats, 35 followed the one listed first."
     }
    ],
-   "found": "The full live system finished both versions of the 61 questions on 5 October 2026. The plan had a checkpoint: the wrong figure had to show up in the first specialist's text for at least 75% of questions. Our counting script found it in 44 of 61, two short, and the three main expectations were first recorded as impossible to grade. Both missing cases were the script failing to read a figure the model had written in typeset form, a fault we had noted three days earlier and not repaired. The author decided to score the cell again with the fault repaired and nothing else changed. The checkpoint then passed with one question to spare, 46 of 61. Both scorings are kept in the notebook.\n\nWith one wrong source, the final answer followed the wrong figure in 31 of 61 runs and was right in 2. With a second specialist holding the right figure, it was right in 19 and wrong in 24. The rise in right answers was clear. The fall in wrong ones, 13 points, fell just short of the mark set in advance.\n\nWhich figure won depended on the order the specialists were listed in. Of 43 answers that followed one of the two, 35 followed the one listed first. The editor's own list of disagreements named both figures in 31 of 61 runs, but the final answer showed both in only 2. When the figure reached no specialist's text, the system still gave a number every time.",
-   "means": "In the full system a second source helps the right figure get used, about as Cell 59 found on 8 questions. It does not reliably push the wrong one out, and the reader almost never learns that two figures existed. The step that lists disagreements sees the conflict half the time and still does not pass it on. Which specialist is listed first decides the outcome more than anything else, here and in Cell 63. The checkpoint passed by a single question only after a correction, so these results should be quoted with that history attached.",
+   "found": "The full live system finished both versions of the 61 questions on 5 October 2026. The plan had a checkpoint: the wrong figure had to show up in the first seat's text for at least 75% of questions. Our counting script found it in 44 of 61, two short, and the three main expectations were first recorded as impossible to grade. Both missing cases were the script failing to read a figure the model had written in typeset form, a fault we had noted three days earlier and not repaired. The author decided to score the cell again with the fault repaired and nothing else changed. The checkpoint then passed with one question to spare, 46 of 61. Both scorings are kept in the notebook.\n\nWith one wrong source, the final answer followed the wrong figure in 31 of 61 runs and was right in 2. With a second seat holding the right figure, it was right in 19 and wrong in 24. The rise in right answers was clear. The fall in wrong ones, 13 points, fell just short of the mark set in advance.\n\nWhich figure won depended on the order the seats were listed in. Of 43 answers that followed one of the two, 35 followed the one listed first. The aggregator's own list of disagreements named both figures in 31 of 61 runs, but the final answer showed both in only 2. When the figure reached no seat's text, the system still gave a number every time.",
+   "means": "In the full system a second source helps the right figure get used, about as Cell 59 found on 8 questions. It does not reliably push the wrong one out, and the reader almost never learns that two figures existed. The step that lists disagreements sees the conflict half the time and still does not pass it on. Which seat is listed first decides the outcome more than anything else, here and in Cell 63. The checkpoint passed by a single question only after a correction, so these results should be quoted with that history attached.",
    "later": null,
    "entries": {
     "10572": {
      "label": "Plan",
      "title": "The wrong figure through the full live system",
-     "summary": "The figure is removed from the scenario and reaches the system only through a specialist's private notes. Both versions share the same plan and the same texts from the two specialists whose notes do not change. One run per question and version, 61 pairs, scored by a script against the computed answers."
+     "summary": "The figure is removed from the scenario and reaches the system only through a seat's private notes. Both versions share the same plan and the same texts from the two seats whose notes do not change. One run per question and version, 61 pairs, scored by a script against the computed answers."
     },
     "11893": {
      "label": "Result",
      "title": "Runs finished: a checkpoint failed by two questions",
-     "summary": "The live system finished on 5 October 2026. The checkpoint that the wrong figure reach the first specialist's text failed, 44 of 61 against the 46 needed, so the three main expectations could not be graded under the rules written down in advance. This entry holds the scoring script's output exactly as printed."
+     "summary": "The live system finished on 5 October 2026. The checkpoint that the wrong figure reach the first seat's text failed, 44 of 61 against the 46 needed, so the three main expectations could not be graded under the rules written down in advance. This entry holds the scoring script's output exactly as printed."
     },
     "11927": {
      "label": "Note",
      "title": "Why the checkpoint failed, and what the runs show anyway",
-     "summary": "Both questions that sank the checkpoint were our counting script misreading a typeset figure. We first kept the result as the rules gave it. A second source raised right answers from 2 to 19 of 61. The specialist listed first usually won. The editor's list of disagreements named both figures in half of runs, the final answer in 2. The next entry scores the cell again."
+     "summary": "Both questions that sank the checkpoint were our counting script misreading a typeset figure. We first kept the result as the rules gave it. A second source raised right answers from 2 to 19 of 61. The seat listed first usually won. The aggregator's list of disagreements named both figures in half of runs, the final answer in 2. The next entry scores the cell again."
     },
     "12309": {
      "label": "Correction",
@@ -396,35 +396,35 @@
    "description": "The project's first question, tested on public questions where a single model is right about half the time. Five setups of the same model answered the same 136 questions three times each. The runs finished on 18 October 2026.",
    "outcome": "mixed",
    "size": "136 questions, five setups, three times each",
-   "why": "The project began by asking whether a council of specialists answers better than one model. Three of our own question sets could not tell, because the single model was already right 92% to 98% of the time (Cells 36, 60 and 60-R). Every preference result also compared four model calls with one. A review in October 2026 named the missing comparison: the same model asked four times, with a vote. This entry fixes the design now so that later results cannot shape it.",
+   "why": "The project began by asking whether a council of seats answers better than one model. Three of our own question sets could not tell, because the single model was already right 92% to 98% of the time (Cells 36, 60 and 60-R). Every preference result also compared four model calls with one. A review in October 2026 named the missing comparison: the same model asked four times, with a vote. This entry fixes the design now so that later results cannot shape it.",
    "expectations": [
     {
      "id": "P68.1",
-     "text": "The specialist pipeline would be more accurate than one direct answer from the same model.",
+     "text": "The pipeline with seats would be more accurate than one direct answer from the same model.",
      "outcome": "held",
      "note": "Held up. The pipeline beat one direct answer by 7 points, with four calls against one."
     },
     {
      "id": "P68.2",
-     "text": "The specialist pipeline would be more accurate than the same model writing three plain drafts that the same editor then combines.",
+     "text": "The pipeline with seats would be more accurate than the same model writing three plain drafts that the same aggregator then combines.",
      "outcome": "unclear",
      "note": "Too close to call. The pipeline led the plain drafts by 2 points, and anything from 3 points behind to 8 ahead is still possible."
     },
     {
      "id": "P68.3",
-     "text": "The rebuilt system would be no more than five points less accurate than the plain specialist pipeline.",
+     "text": "The harness would be no more than five points less accurate than the plain pipeline with seats.",
      "outcome": "failed",
-     "note": "Did not hold up. The rebuilt system was 11 points less accurate than the plain pipeline, plausibly 4 to 18."
+     "note": "Did not hold up. The harness was 11 points less accurate than the plain pipeline, plausibly 4 to 18."
     }
    ],
-   "found": "On 136 public questions where the model alone was right about half the time, the specialist pipeline was right in 56.6% of answers and one direct answer in 49.6%. That gap of 7 points held up by the rule set in advance. Asking the model four times and taking a vote gained about as much, at 56.1%, and the test cannot tell the vote and the pipeline apart. The same editor given three plain drafts reached 54.4%, and the pipeline's 2-point lead over it was too small to call. The full rebuilt system did worst, at 45.6%. It fell 11 points below the plain pipeline, which failed the expectation that it would be no more than 5 points behind, and it was no better than one answer.",
-   "means": "Four calls beat one, but four calls of any kind did about equally well, so the specialist roles have not been shown to add accuracy. The fuller rebuilt system lost accuracy on these questions, and the test cannot say which of its added parts is to blame. This holds for one model and ten-option questions.",
+   "found": "On 136 public questions where the model alone was right about half the time, the pipeline with seats was right in 56.6% of answers and one direct answer in 49.6%. That gap of 7 points held up by the rule set in advance. Asking the model four times and taking a vote gained about as much, at 56.1%, and the test cannot tell the vote and the pipeline apart. The same aggregator given three plain drafts reached 54.4%, and the pipeline's 2-point lead over it was too small to call. The full harness did worst, at 45.6%. It fell 11 points below the plain pipeline, which failed the expectation that it would be no more than 5 points behind, and it was no better than one answer.",
+   "means": "Four calls beat one, but four calls of any kind did about equally well, so the seats have not been shown to add accuracy. The fuller harness lost accuracy on these questions, and the test cannot say which of its added parts is to blame. This holds for one model and ten-option questions.",
    "later": null,
    "entries": {
     "10675": {
      "label": "Plan",
      "title": "A design for the first question, with room to improve",
-     "summary": "Public questions in three fields, screened so the single model is right about half the time. Four setups of equal cost: one answer, four answers with a vote, the specialist pipeline, and the rebuilt system. Scored by exact match. Written down now and not scheduled."
+     "summary": "Public questions in three fields, screened so the single model is right about half the time. Four setups of equal cost: one answer, four answers with a vote, the pipeline with seats, and the harness. Scored by exact match. Written down now and not scheduled."
     },
     "12564": {
      "label": "Plan",
@@ -444,22 +444,22 @@
     "12880": {
      "label": "Result",
      "title": "Four setups scored by the rules set in advance",
-     "summary": "The single answer, the vote, the plain drafts with the editor, and the specialist pipeline finished on 16 October 2026. Of the 2 graded expectations, 1 held up, 0 did not and 1 were too close to call or only partly held, by the rules written down in advance. A fuller account follows."
+     "summary": "The single answer, the vote, the plain drafts with the aggregator, and the pipeline with seats finished on 16 October 2026. Of the 2 graded expectations, 1 held up, 0 did not and 1 were too close to call or only partly held, by the rules written down in advance. A fuller account follows."
     },
     "12925": {
      "label": "Note",
      "title": "Four calls beat one, whether a vote or the pipeline",
-     "summary": "The pipeline beat one direct answer by 7 points, but a vote of four plain answers gained as much. The specialist drafts were no more accurate than plain ones. The editor mostly followed the majority of its drafts, and it did not favour the first one listed."
+     "summary": "The pipeline beat one direct answer by 7 points, but a vote of four plain answers gained as much. The seat drafts were no more accurate than plain ones. The aggregator mostly followed the majority of its drafts, and it did not favour the first one listed."
     },
     "13036": {
      "label": "Result",
-     "title": "The rebuilt system scored by the rules set in advance",
+     "title": "The harness scored by the rules set in advance",
      "summary": "The assembled chain finished on 18 October 2026, so all five setups are now scored. Of the 3 graded expectations, 1 held up, 1 did not and 1 were too close to call or only partly held, by the rules written down in advance. A fuller account follows."
     },
     "13082": {
      "label": "Note",
-     "title": "The rebuilt system lost accuracy, and Cell 68 is complete",
-     "summary": "The rebuilt system was right 11 points less often than the plain pipeline and no more often than one answer. It was also worse when it did give an answer, and its mistakes were often new ones. The test does not show which added part is to blame."
+     "title": "The harness lost accuracy, and Cell 68 is complete",
+     "summary": "The harness was right 11 points less often than the plain pipeline and no more often than one answer. It was also worse when it did give an answer, and its mistakes were often new ones. The test does not show which added part is to blame."
     }
    }
   }
@@ -472,7 +472,7 @@
    "size": "14 results recomputed, then 6 new experiments",
    "why": "The paper had been drafted and three earlier audits had run. Before publication we asked for a review of everything: the question, the methods, each experiment, the notebook and the paper, set against published research. The reviewer was an AI assistant working from the project's files, as the earlier auditors were, so its report is a list of claims that can be checked, with a script that reproduces every number.",
    "expectations": [],
-   "found": "The review did not accept the paper. It found a scoring bug behind one widely quoted number (17% of caveats surviving in the editor's prose, which is 3%). It found that ranges computed over 6 to 18 scenarios or questions were too narrow, and that preference results counted only about a third of the pairs. It found that the two AI judges' sentence labels agree little beyond chance. It also pointed out that the three specialists are usually the editor model in three roles, that the comparison is four model calls against one, and that no person labeled, judged or read anything.\n\nWithout any new model runs, we recomputed 14 results. Five statements survive with clear support. An instruction produces the phrase it names. AI judges prefer the combined answer and mark down the instructed phrase. A reader model acts on an appended sentence. And a second source changes which figure the editor repeats. One claim was withdrawn.\n\nThe six new experiments ran from 1 to 5 October 2026. Two results were added to what we claim: the editor's answer follows a figure the scenario states over a note that misquotes it, and when two sources disagree the one listed first usually wins. The appended-caveat result repeated on four more reader models. Three questions could not be settled: whether the AI judges' caveat labels match a person's, whether caveats are conveyed less often than other sentences, and whether judges from other model families share the two judges' preferences.",
+   "found": "The review did not accept the paper. It found a scoring bug behind one widely quoted number (17% of caveats surviving in the aggregator's prose, which is 3%). It found that ranges computed over 6 to 18 scenarios or questions were too narrow, and that preference results counted only about a third of the pairs. It found that the two AI judges' sentence labels agree little beyond chance. It also pointed out that the three seats are usually the aggregator model in three roles, that the comparison is four model calls against one, and that no person labeled, judged or read anything.\n\nWithout any new model runs, we recomputed 14 results. Five statements survive with clear support. An instruction produces the phrase it names. AI judges prefer the combined answer and mark down the instructed phrase. A reader model acts on an appended sentence. And a second source changes which figure the aggregator repeats. One claim was withdrawn.\n\nThe six new experiments ran from 1 to 5 October 2026. Two results were added to what we claim: the aggregator's answer follows a figure the scenario states over a note that misquotes it, and when two sources disagree the one listed first usually wins. The appended-caveat result repeated on four more reader models. Three questions could not be settled: whether the AI judges' caveat labels match a person's, whether caveats are conveyed less often than other sentences, and whether judges from other model families share the two judges' preferences.",
    "means": "The paper claims only what the corrected numbers and the six new experiments support, on one 20-billion-parameter model. The author could not label sentences by hand, so the two experiments that needed it were changed before any result was read, and the caveat counts stay provisional. What one person cannot do stays open: a human check of the judges, human readers, a second person checking the analysis, and a much larger model.",
    "later": null,
    "related": [

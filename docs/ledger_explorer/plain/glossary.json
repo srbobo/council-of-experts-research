@@ -7,15 +7,15 @@
     "Council of Experts",
     "CoE"
    ],
-   "definition": "Our multi-model system. Three specialist models each answer part of a question, and an editor model combines their answers into one report."
+   "definition": "Our multi-model system. Three seat models each answer part of a question, and an aggregator model combines their answers into one report."
   },
   {
    "group": "The setup",
-   "term": "Specialist",
+   "term": "Seat",
    "also": [
-    "seat"
+    "specialist"
    ],
-   "definition": "One of the models on the council, each given one field: healthcare, legal or finance. The first council used Med42 (healthcare), Saul (legal) and Qwen-Open-Finance (finance). Many later cells used a general model given the specialist's role in its prompt."
+   "definition": "One of the models on the council, each given one field: healthcare, legal or finance. The first council used Med42 (healthcare), Saul (legal) and Qwen-Open-Finance (finance). Many later cells used a general model given the seat's role in its prompt."
   },
   {
    "group": "The setup",
@@ -27,27 +27,27 @@
     "Saul",
     "Qwen-Open-Finance-R"
    ],
-   "definition": "A model fine-tuned for one field. Ours are Med42 for healthcare, Saul for law and Qwen-Open-Finance-R for finance, each with 7 to 8 billion parameters. They were the original specialists, and Cells 69 and 70 put them back in those roles."
+   "definition": "A model fine-tuned for one field. Ours are Med42 for healthcare, Saul for law and Qwen-Open-Finance-R for finance, each with 7 to 8 billion parameters. They were the original seats, and Cells 69 and 70 put them back in those roles."
   },
   {
    "group": "The setup",
-   "term": "Role-prompted specialist",
+   "term": "Role-prompted seat",
    "also": [
-    "role-prompted seat",
+    "role-prompted specialist",
     "role prompt"
    ],
-   "definition": "The editor model itself, told by its instructions to act as the healthcare, legal or finance specialist. In most cells from Cell 8 on, all three specialists were gpt-oss-20B in this form. It is the comparison for the industry models."
+   "definition": "The aggregator model itself, told by its instructions to act as the healthcare, legal or finance seat. In most cells from Cell 8 on, all three seats were gpt-oss-20B in this form. It is the comparison for the industry models."
   },
   {
    "group": "The setup",
-   "term": "Editor",
+   "term": "Aggregator",
    "also": [
+    "editor",
     "Lead",
     "synthesizer",
-    "writer",
-    "aggregator"
+    "writer"
    ],
-   "definition": "The model that plans the work, reads the specialists' drafts and writes the final answer. Phi-4 14B held this job at first, and gpt-oss-20B for most of the later work."
+   "definition": "The model that plans the work, reads the seats' drafts and writes the final answer. Phi-4 14B held this job at first, and gpt-oss-20B for most of the later work."
   },
   {
    "group": "The setup",
@@ -56,7 +56,7 @@
     "planner",
     "orchestrator"
    ],
-   "definition": "The editor's first job: splitting the question into parts and deciding which specialists to ask."
+   "definition": "The aggregator's first job: splitting the question into parts and deciding which seats to ask."
   },
   {
    "group": "The setup",
@@ -90,7 +90,7 @@
     "arm",
     "condition"
    ],
-   "definition": "One way of running an experiment, compared against another way. For example, the editor with an extra instruction and the editor without it."
+   "definition": "One way of running an experiment, compared against another way. For example, the aggregator with an extra instruction and the aggregator without it."
   },
   {
    "group": "The setup",
@@ -108,11 +108,11 @@
   },
   {
    "group": "The setup",
-   "term": "Rebuilt system",
+   "term": "Harness",
    "also": [
-    "harness"
+    "rebuilt system"
    ],
-   "definition": "A redesign of the council, assembled from what the project observed and tested piece by piece from Cell 47 onward. It gives key numbers to two specialists on purpose, carries caveats in a separate section, and sends follow-up questions back to specialists. A review in October 2026 found several of those test results weaker than first reported. In early August the lab notes also use \"harness\" for an earlier package of measuring and checking tools, which is a different thing."
+   "definition": "A redesign of the council, assembled from what the project observed and tested piece by piece from Cell 47 onward. It gives key numbers to two seats on purpose, carries caveats in a separate section, and sends follow-up questions back to seats. A review in October 2026 found several of those test results weaker than first reported. In early August the lab notes also use \"harness\" for an earlier package of measuring and checking tools, which is a different thing."
   },
   {
    "group": "Caveats and caution",
@@ -123,7 +123,7 @@
     "disposition",
     "epistemic marking"
    ],
-   "definition": "A sentence that flags uncertainty or a limit, such as \"this figure is an estimate\" or \"the rules differ in Germany\". Whether caveats survive from the specialists into the final answer was the project's first big question."
+   "definition": "A sentence that flags uncertainty or a limit, such as \"this figure is an estimate\" or \"the rules differ in Germany\". Whether caveats survive from the seats into the final answer was the project's first big question."
   },
   {
    "group": "Caveats and caution",
@@ -141,7 +141,7 @@
     "CDS",
     "ALR"
    ],
-   "definition": "How much cautious language a text contains, counted per 1,000 characters. The early cells report it for the specialists' drafts and for the final answer."
+   "definition": "How much cautious language a text contains, counted per 1,000 characters. The early cells report it for the seats' drafts and for the final answer."
   },
   {
    "group": "Caveats and caution",
@@ -150,18 +150,18 @@
     "shrinkage law",
     "transport coefficient"
    ],
-   "definition": "The formula for how caveats move from the specialists into the final answer. Here s is how much caution the specialists handed over and y is how much reaches the final answer. The early cells count kinds of caveat, and the later cells scored by AI judges (Cell 30 onward) count sentences that carry a caveat. The share passed along is w, and c is how much the editor adds on its own when handed none. A review in October 2026 found that w mostly reflects how much shorter the final answer is than the specialists' text."
+   "definition": "The formula for how caveats move from the seats into the final answer. Here s is how much caution the seats handed over and y is how much reaches the final answer. The early cells count kinds of caveat, and the later cells scored by AI judges (Cell 30 onward) count sentences that carry a caveat. The share passed along is w, and c is how much the aggregator adds on its own when handed none. A review in October 2026 found that w mostly reflects how much shorter the final answer is than the seats' text."
   },
   {
    "group": "Caveats and caution",
-   "term": "Caution the editor adds on its own",
+   "term": "Caution the aggregator adds on its own",
    "also": [
     "prior fill",
     "c",
     "invention",
     "compensating invention"
    ],
-   "definition": "Caveats that appear in the final answer even though no specialist raised them. Cell 38 found this happens even when the drafts contain no caveats at all."
+   "definition": "Caveats that appear in the final answer even though no seat raised them. Cell 38 found this happens even when the drafts contain no caveats at all."
   },
   {
    "group": "Caveats and caution",
@@ -171,7 +171,7 @@
     "intrinsic register",
     "band"
    ],
-   "definition": "The amount of caution a given editor model tends to produce whatever its input. Early cells found each editor has its own."
+   "definition": "The amount of caution a given aggregator model tends to produce whatever its input. Early cells found each aggregator has its own."
   },
   {
    "group": "Caveats and caution",
@@ -180,7 +180,7 @@
     "PRESERVE clause",
     "PRESERVE block"
    ],
-   "definition": "A passage in the editor's prompt telling it to keep the specialists' caveats. Cells 6, 13 and 14 tested what it does."
+   "definition": "A passage in the aggregator's prompt telling it to keep the seats' caveats. Cells 6, 13 and 14 tested what it does."
   },
   {
    "group": "Caveats and caution",
@@ -196,7 +196,7 @@
    "group": "AI training terms",
    "term": "Fine-tuning",
    "also": [],
-   "definition": "Further training of an existing model on new examples to specialize it. The first council's specialists were fine-tuned versions of general models."
+   "definition": "Further training of an existing model on new examples to specialize it. The first council's seats were fine-tuned versions of general models."
   },
   {
    "group": "AI training terms",
@@ -378,59 +378,61 @@
    "definition": "The data could not separate the possibilities, usually because too few runs gave a clear answer."
   },
   {
-   "group": "The rebuilt system",
+   "group": "The harness",
    "term": "Follow-up question",
    "also": [
     "re-consultation",
     "routed follow-up",
     "dispatch"
    ],
-   "definition": "A question the system sends back to a specialist when the drafts disagree, so the editor gets the deciding fact."
+   "definition": "A question the system sends back to a seat when the drafts disagree, so the aggregator gets the deciding fact."
   },
   {
-   "group": "The rebuilt system",
-   "term": "Disagreement list",
+   "group": "The harness",
+   "term": "List of disagreements",
    "also": [
+    "disagreement list",
     "tension list",
     "Tensions-then-Synthesis"
    ],
-   "definition": "A list the editor must write of the points where the specialists' drafts conflict, before it writes the answer. Software reads it to decide which follow-ups to send."
+   "definition": "A list the aggregator must write of the points where the seats' drafts conflict, before it writes the answer. Software reads it to decide which follow-ups to send."
   },
   {
-   "group": "The rebuilt system",
-   "term": "Caveats section",
+   "group": "The harness",
+   "term": "Caveat list",
    "also": [
+    "caveats section",
     "freight",
     "appendix",
     "out-of-band channel"
    ],
-   "definition": "A section attached to the end of the final report that lists the specialists' caveats directly. The editor never rewrites it, so every listed caveat is there by construction."
+   "definition": "A section attached to the end of the final report that lists the seats' caveats directly. The aggregator never rewrites it, so every listed caveat is there by construction."
   },
   {
-   "group": "The rebuilt system",
+   "group": "The harness",
    "term": "Overlapping assignment",
    "also": [
     "redundancy",
     "redundancy planner"
    ],
-   "definition": "Giving the same key number to two specialists on purpose, so one wrong draft cannot decide the answer on its own."
+   "definition": "Giving the same key number to two seats on purpose, so one wrong draft cannot decide the answer on its own."
   },
   {
-   "group": "The rebuilt system",
+   "group": "The harness",
    "term": "Screening test",
    "also": [
     "seating gate",
     "S1"
    ],
-   "definition": "A check a model must pass before it can serve as a specialist. It has to produce real answers rather than garbled, repetitive or empty ones."
+   "definition": "A check a model must pass before it can serve as a seat. It has to produce real answers rather than garbled, repetitive or empty ones."
   },
   {
-   "group": "The rebuilt system",
+   "group": "The harness",
    "term": "Citation blocklist",
    "also": [
     "blocklist gate"
    ],
-   "definition": "A filter that catches made-up legal citations the live specialists were found to repeat. It screens specialists' follow-up replies before the editor sees them and never feeds anything back to the specialist."
+   "definition": "A filter that catches made-up legal citations the live seats were found to repeat. It screens seats' follow-up replies before the aggregator sees them and never feeds anything back to the seat."
   }
  ]
 }

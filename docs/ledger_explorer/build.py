@@ -871,8 +871,8 @@ split_at = page.index('<div class="wrap" id="app"')
 head_part, body_part = page[:split_at], page[split_at:]
 head_part = head_part.replace('<meta charset="utf-8">\n', "", 1).replace('<meta name="viewport" content="width=device-width, initial-scale=1">\n', "", 1)
 title = "Council of Experts"
-desc = ("Every experiment in the Council of Experts research program, in plain language: what each one asked, "
-        "what we expected, what happened, what we claim today, and the rebuilt system we call the harness.")
+desc = ("Do AI models trained for healthcare, law and finance make a better advisory council than one general "
+        "model playing every role? An independent study, its findings, and every experiment behind them.")
 icon = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%92%3C/text%3E%3C/svg%3E"
 doc = ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"

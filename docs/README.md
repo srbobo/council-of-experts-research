@@ -34,7 +34,7 @@ scripts, and the Cell 63 script's checksum is stored with its results.
 
 | Path | What it does |
 |---|---|
-| `checkpdf.sh` | Compiles the paper and checks it: `cd docs && ./checkpdf.sh paper_combined.tex` |
+| `checkpdf.sh` | Compiles the paper as a tagged, screen-reader-accessible PDF (LuaLaTeX, TeX Live 2025+) and checks it: `cd docs && ./checkpdf.sh paper_combined.tex` |
 | [ledger_explorer/](ledger_explorer/) | Builds the website in `site_v3/` |
 
 ## Paths in older records

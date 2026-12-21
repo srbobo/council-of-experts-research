@@ -1,8 +1,8 @@
 {
  "status": {
   "S1-01": {
-   "claim": "The instruction telling the editor to keep the specialists' caveats makes it add caveats where nothing calls for them.",
-   "detail": "With that instruction, c was 0.799 (plausibly 0.56 to 1.05). Here c is the caution the editor adds on its own when handed none. Without the instruction, c was 0.162 (plausibly from just below zero to 0.43), and the two ranges did not overlap. In Cell 14 the instruction also fired on control questions that called for no caveats. On a plain arithmetic question with every figure given, the council's answers carried 1.27 cautious phrases per 1,000 characters. Both versions were scored the same way, so the direction does not depend on how many caveats our scoring catches.",
+   "claim": "The instruction telling the aggregator to keep the seats' caveats makes it add caveats where nothing calls for them.",
+   "detail": "With that instruction, c was 0.799 (plausibly 0.56 to 1.05). Here c is the caution the aggregator adds on its own when handed none. Without the instruction, c was 0.162 (plausibly from just below zero to 0.43), and the two ranges did not overlap. In Cell 14 the instruction also fired on control questions that called for no caveats. On a plain arithmetic question with every figure given, the council's answers carried 1.27 cautious phrases per 1,000 characters. Both versions were scored the same way, so the direction does not depend on how many caveats our scoring catches.",
    "cells": [
     "8",
     "14",
@@ -10,8 +10,8 @@
    ]
   },
   "S1-02": {
-   "claim": "The editor adds caution that no specialist supplied, even when the specialists' text has been checked and contains none.",
-   "detail": "In Cell 38 we deleted every caveat sentence two AI judges flagged in the specialists' text, then checked the result again. On the scenarios confirmed at exactly zero caveats, the editor still wrote at least one caveat sentence in 4 of 12 runs, 33% (plausibly 14% to 61%). No keyword counter was used. Given nothing, the editor also wrote shorter answers, so the rate depends on answer length. Added in October 2026: these counts rely on the two judges' sentence labels, which a review found agree little beyond chance. The figure is provisional, since Cell 62 could not check the labels against a person's.",
+   "claim": "The aggregator adds caution that no seat supplied, even when the seats' text has been checked and contains none.",
+   "detail": "In Cell 38 we deleted every caveat sentence two AI judges flagged in the seats' text, then checked the result again. On the scenarios confirmed at exactly zero caveats, the aggregator still wrote at least one caveat sentence in 4 of 12 runs, 33% (plausibly 14% to 61%). No keyword counter was used. Given nothing, the aggregator also wrote shorter answers, so the rate depends on answer length. Added in October 2026: these counts rely on the two judges' sentence labels, which a review found agree little beyond chance. The figure is provisional, since Cell 62 could not check the labels against a person's.",
    "cells": [
     "38",
     "62"
@@ -25,15 +25,15 @@
    ]
   },
   "S1-04": {
-   "claim": "A loop that feeds a caveat detector's findings back to the editor for a rewrite changes the wording, not the behavior.",
-   "detail": "In Cell 19 an automatic checker flagged caveats the editor had added with no specialist source and asked it to rewrite. On the 8 runs where the checker stepped in, the keyword counter said 88% of the flagged caveats were gone. Reading the rewrites showed the content was still there in new words: \"a modeled assumption\" became \"assumed by the Finance contribution\". One flag was a false alarm on an ordinary instruction to staff. This finding rests on reading the rewrites, not on a scoring tool.",
+   "claim": "A loop that feeds a caveat detector's findings back to the aggregator for a rewrite changes the wording, not the behavior.",
+   "detail": "In Cell 19 an automatic checker flagged caveats the aggregator had added with no seat source and asked it to rewrite. On the 8 runs where the checker stepped in, the keyword counter said 88% of the flagged caveats were gone. Reading the rewrites showed the content was still there in new words: \"a modeled assumption\" became \"assumed by the Finance contribution\". One flag was a false alarm on an ordinary instruction to staff. This finding rests on reading the rewrites, not on a scoring tool.",
    "cells": [
     "19"
    ]
   },
   "S1-05": {
-   "claim": "Preference training on whole answers did not change how cautious the editor was.",
-   "detail": "We trained the editor with preference training (ORPO) toward three different goals: more caution (Cell 6b), caution only where called for (Cell 11), and keeping only caveats the specialists had raised (Cell 18). None changed its behavior. In one comparison, the trained model's accuracy at ranking the preferred answer first rose from 48% to 94%, yet its behavior stayed the same. The model learned the preference without acting on it. The finding is about the result of training, and behavior was measured the same way for trained and untrained editors.",
+   "claim": "Preference training on whole answers did not change how cautious the aggregator was.",
+   "detail": "We trained the aggregator with preference training (ORPO) toward three different goals: more caution (Cell 6b), caution only where called for (Cell 11), and keeping only caveats the seats had raised (Cell 18). None changed its behavior. In one comparison, the trained model's accuracy at ranking the preferred answer first rose from 48% to 94%, yet its behavior stayed the same. The model learned the preference without acting on it. The finding is about the result of training, and behavior was measured the same way for trained and untrained aggregators.",
    "cells": [
     "6b",
     "11",
@@ -50,22 +50,22 @@
    ]
   },
   "S1-07": {
-   "claim": "Withdrawn in October 2026: we no longer claim that the editor ignores whether several specialists raised the same caveat.",
-   "detail": "Cell 26 re-scored 1,165 saved runs with a keyword counter. For one kind of caveat, \"this number is an estimate\", agreement between specialists made no difference (49% against 52%). A review pointed out three problems. The other three kinds of caveat in the same analysis showed large gains when specialists agreed, and the paper left those out. The prompts in those runs told the editor which phrase to use for the one kind that showed nothing, so its wording could not respond to agreement. And the project stopped trusting the keyword counter three days later. The question is open, and we have no checked way to measure it.",
+   "claim": "Withdrawn in October 2026: we no longer claim that the aggregator ignores whether several seats raised the same caveat.",
+   "detail": "Cell 26 re-scored 1,165 saved runs with a keyword counter. For one kind of caveat, \"this number is an estimate\", agreement between seats made no difference (49% against 52%). A review pointed out three problems. The other three kinds of caveat in the same analysis showed large gains when seats agreed, and the paper left those out. The prompts in those runs told the aggregator which phrase to use for the one kind that showed nothing, so its wording could not respond to agreement. And the project stopped trusting the keyword counter three days later. The question is open, and we have no checked way to measure it.",
    "cells": [
     "26"
    ]
   },
   "S1-08": {
    "claim": "Repeated runs of the same prompt resemble each other, so they are not independent draws.",
-   "detail": "In Cell 29 we looked at 251 groups of repeated runs (1,279 runs, each group sharing a prompt, setup and editor model). About 19% of the variation in how much caution the editor added on its own came from which group a run belonged to (plausibly 13% to 24%). This comes from how the runs are structured, not from any one result. It means repeats of one prompt count for less than new prompts, and study sizes must allow for it.",
+   "detail": "In Cell 29 we looked at 251 groups of repeated runs (1,279 runs, each group sharing a prompt, setup and aggregator model). About 19% of the variation in how much caution the aggregator added on its own came from which group a run belonged to (plausibly 13% to 24%). This comes from how the runs are structured, not from any one result. It means repeats of one prompt count for less than new prompts, and study sizes must allow for it.",
    "cells": [
     "29"
    ]
   },
   "S1-09": {
-   "claim": "The rich caution in the specialists' drafts comes from instructing them to add it.",
-   "detail": "Across 27 answers from general models with no instruction to add caveats, our scoring detected a kind of caveat only 5 times (Cell 25). Specialists whose prompts no longer named any kind of caveat raised roughly half as many as instructed specialists (Cell 30). The direction holds even allowing for caveats our scoring misses.",
+   "claim": "The rich caution in the seats' drafts comes from instructing them to add it.",
+   "detail": "Across 27 answers from general models with no instruction to add caveats, our scoring detected a kind of caveat only 5 times (Cell 25). Seats whose prompts no longer named any kind of caveat raised roughly half as many as instructed seats (Cell 30). The direction holds even allowing for caveats our scoring misses.",
    "cells": [
     "25",
     "30"
@@ -83,8 +83,8 @@
    ]
   },
   "S1-11": {
-   "claim": "Telling the editor to use an exact caveat phrase made the same two AI judges like its answers a little less.",
-   "detail": "Cell 41 made answers that differed from a comparison version only in a phrase the editor was told to use. Counting every pair, with split pairs as half, the gpt-oss judge scored the \"modeled at\" version 41% and the \"taken to be\" version 44%. The qwen3-vl judge scored both 45%. Two of those four results were clear differences from an even split, and all four leaned the same way. The 22% to 32% we first reported counted only pairs a judge called the same way in both orders. Published studies have also found that AI judges mark down text that expresses uncertainty. These are small local models, and no person judged a pair.",
+   "claim": "Telling the aggregator to use an exact caveat phrase made the same two AI judges like its answers a little less.",
+   "detail": "Cell 41 made answers that differed from a comparison version only in a phrase the aggregator was told to use. Counting every pair, with split pairs as half, the gpt-oss judge scored the \"modeled at\" version 41% and the \"taken to be\" version 44%. The qwen3-vl judge scored both 45%. Two of those four results were clear differences from an even split, and all four leaned the same way. The 22% to 32% we first reported counted only pairs a judge called the same way in both orders. Published studies have also found that AI judges mark down text that expresses uncertainty. These are small local models, and no person judged a pair.",
    "cells": [
     "41",
     "43",
@@ -93,31 +93,31 @@
    ]
   },
   "S1-12": {
-   "claim": "When the editor named a planted disagreement and received a reply with the deciding fact, it took the intended position in 7 of 7 runs. Counting all runs, the gain is small.",
-   "detail": "In Cell 44 the editor first listed disagreements between specialists. When it named the planted one, the system added a reply from the relevant specialist. With an informative reply the editor took the intended position in 7 of 7 such runs, against 5 of 15 with no reply and 3 of 15 with an empty-sounding reply. A review noted that this counts only runs where the editor named the disagreement, which happened in 7, 15 and 15 of 36 runs. Over all 36 runs per version the counts were 15, 10 and 8. No question went the other way, but with six questions the difference is too close to call. We wrote the replies ourselves, and there was one editor model.",
+   "claim": "When the aggregator named a planted disagreement and received a reply with the deciding fact, it took the intended position in 7 of 7 runs. Counting all runs, the gain is small.",
+   "detail": "In Cell 44 the aggregator first listed disagreements between seats. When it named the planted one, the system added a reply from the relevant seat. With an informative reply the aggregator took the intended position in 7 of 7 such runs, against 5 of 15 with no reply and 3 of 15 with an empty-sounding reply. A review noted that this counts only runs where the aggregator named the disagreement, which happened in 7, 15 and 15 of 36 runs. Over all 36 runs per version the counts were 15, 10 and 8. No question went the other way, but with six questions the difference is too close to call. We wrote the replies ourselves, and there was one aggregator model.",
    "cells": [
     "44"
    ]
   },
   "S1-13": {
    "claim": "Follow-up questions seem to be held back by how rarely models notice they need one, more than by their ability to route or use one.",
-   "detail": "In Cell 44 the editor used an informative reply in 7 of 7 runs where it had named the planted disagreement, but it named it in only 34% of runs. In Cell 45, when a specialist facing a question outside its field flagged a need for help, it named the right specialist 10 of 11 times (91%, plausibly 62% to 98%). But it flagged the need in only 31% of runs, and whether it flagged more often outside its field than inside was too close to call. Both halves rest on few runs and six questions each, so we now read this as two small observations pointing the same way. We still recommend sending follow-ups based on the editor's required list of disagreements.",
+   "detail": "In Cell 44 the aggregator used an informative reply in 7 of 7 runs where it had named the planted disagreement, but it named it in only 34% of runs. In Cell 45, when a seat facing a question outside its field flagged a need for help, it named the right seat 10 of 11 times (91%, plausibly 62% to 98%). But it flagged the need in only 31% of runs, and whether it flagged more often outside its field than inside was too close to call. Both halves rest on few runs and six questions each, so we now read this as two small observations pointing the same way. We still recommend sending follow-ups based on the aggregator's required list of disagreements.",
    "cells": [
     "44",
     "45"
    ]
   },
   "S1-14": {
-   "claim": "Giving the same figure to a second specialist, with a different value, changed the editor's answer about half the time.",
-   "detail": "In Cell 47 one specialist's text carried a planted value for a figure, and the question asked for that figure. With no other source the editor repeated it in 36 of 40 runs. When a second specialist held a different value, the planted one appeared in 18 of 40 runs and the other in 20 of 40, a clear drop over 8 questions. We first called this halving a wrong value's spread. A review pointed out that the planted value could not be checked against anything in the scenario, so repeating it was following the request. With two sources the editor picked one or the other about evenly, and nothing in the answer showed that two values existed. Cell 63 then tested a wrong figure that can be checked.",
+   "claim": "Giving the same figure to a second seat, with a different value, changed the aggregator's answer about half the time.",
+   "detail": "In Cell 47 one seat's text carried a planted value for a figure, and the question asked for that figure. With no other source the aggregator repeated it in 36 of 40 runs. When a second seat held a different value, the planted one appeared in 18 of 40 runs and the other in 20 of 40, a clear drop over 8 questions. We first called this halving a wrong value's spread. A review pointed out that the planted value could not be checked against anything in the scenario, so repeating it was following the request. With two sources the aggregator picked one or the other about evenly, and nothing in the answer showed that two values existed. Cell 63 then tested a wrong figure that can be checked.",
    "cells": [
     "47",
     "63"
    ]
   },
   "S1-15": {
-   "claim": "A caveats section attached to the report holds every caveat because it is built from them, and a reader model acted on a deciding sentence placed there.",
-   "detail": "In Cell 48 the editor's prose repeated a specialist's caveat sentence word for word in 3% of cases. We first reported 17%, a scoring bug found in October 2026. Neither number says how many caveats were lost, since a caveat restated in the editor's words counts as missing. Cell 66 tried to measure that and could not settle it. In Cell 51 a reader model changed its proceed-or-hold answer 69 points more often for a relevant appended sentence than for an irrelevant one, over 11 questions. In Cell 64 four more reader models did the same, with or without an instruction to read attachments, and a list of ten cost about a tenth of the effect. No person read anything.",
+   "claim": "A caveat list attached to the report holds every caveat because it is built from them, and a reader model acted on a deciding sentence placed there.",
+   "detail": "In Cell 48 the aggregator's prose repeated a seat's caveat sentence word for word in 3% of cases. We first reported 17%, a scoring bug found in October 2026. Neither number says how many caveats were lost, since a caveat restated in the aggregator's words counts as missing. Cell 66 tried to measure that and could not settle it. In Cell 51 a reader model changed its proceed-or-hold answer 69 points more often for a relevant appended sentence than for an irrelevant one, over 11 questions. In Cell 64 four more reader models did the same, with or without an instruction to read attachments, and a list of ten cost about a tenth of the effect. No person read anything.",
    "cells": [
     "48",
     "51",
@@ -126,16 +126,16 @@
    ]
   },
   "S1-16": {
-   "claim": "Letting a specialist see the other specialists' answers does not make it stray outside its own field.",
-   "detail": "In Cell 52 each specialist answered with either a list of the other specialists or their saved answers attached, nothing else changed. We counted specialist terms from the other two fields per 1,000 characters. With answers visible the rate was 0.009 lower (plausibly 0.048 lower to 0.028 higher), over 18 scenarios and 322 answers. The plan said a rise of 0.05 to 0.08 was detectable, so a meaningful rise is ruled out. Terms from its own field were unchanged. This tested seeing answers, not the cross-field wording in instructions behind an earlier problem. Following Cell 50, we claim no reason for a slight drop in uncopied terms. Specialists are now kept apart only to save cost.",
+   "claim": "Letting a seat see the other seats' answers does not make it stray outside its own field.",
+   "detail": "In Cell 52 each seat answered with either a list of the other seats or their saved answers attached, nothing else changed. We counted seat terms from the other two fields per 1,000 characters. With answers visible the rate was 0.009 lower (plausibly 0.048 lower to 0.028 higher), over 18 scenarios and 322 answers. The plan said a rise of 0.05 to 0.08 was detectable, so a meaningful rise is ruled out. Terms from its own field were unchanged. This tested seeing answers, not the cross-field wording in instructions behind an earlier problem. Following Cell 50, we claim no reason for a slight drop in uncopied terms. Seats are now kept apart only to save cost.",
    "cells": [
     "50",
     "52"
    ]
   },
   "S1-17": {
-   "claim": "A live specialist passed on a fact from its private notes in 21 of 21 replies, and the editor then took the intended position in 19 of 21 runs.",
-   "detail": "In Cell 54 the deciding fact existed only in a specialist's private notes. When the editor named the disagreement, that specialist got a follow-up question. It passed the fact on in 21 of 21 replies, and the editor took the intended position in 19 of 21 of those runs, or 23 of 36 runs overall. We first compared this with a no-reply version saved six days earlier in Cell 44 (5 of 15). A review noted the two batches differ, so we no longer state the size of the gain. The specialist was handed the fact, so this shows the route works, not that a specialist finds the fact. Risk: 4 of 21 replies added made-up legal authority, and the editor used it anyway.",
+   "claim": "A live seat passed on a fact from its private notes in 21 of 21 replies, and the aggregator then took the intended position in 19 of 21 runs.",
+   "detail": "In Cell 54 the deciding fact existed only in a seat's private notes. When the aggregator named the disagreement, that seat got a follow-up question. It passed the fact on in 21 of 21 replies, and the aggregator took the intended position in 19 of 21 of those runs, or 23 of 36 runs overall. We first compared this with a no-reply version saved six days earlier in Cell 44 (5 of 15). A review noted the two batches differ, so we no longer state the size of the gain. The seat was handed the fact, so this shows the route works, not that a seat finds the fact. Risk: 4 of 21 replies added made-up legal authority, and the aggregator used it anyway.",
    "cells": [
     "44",
     "53",
@@ -143,29 +143,29 @@
    ]
   },
   "S1-18": {
-   "claim": "Models that gave very short answers on our screening prompts also gave them when serving as specialists.",
-   "detail": "In Cell 55 we screened ten candidate models, recorded the results, and only then ran each as a specialist on 18 real tasks. A broken answer meant under 800 characters of visible text. The two models that failed the screening were the two with the most broken answers, 17 of 18 for BioMistral and 6 of 18 for OpenBioLLM. The other eight had none or one. Picking those two by luck would happen about 1 time in 45. A review noted that the screening and the outcome measure the same thing, short answers, on different prompts. It also noted that in tests of the rebuilt system one model plays every specialist, so the screening is applied to a single model.",
+   "claim": "Models that gave very short answers on our screening prompts also gave them when serving as seats.",
+   "detail": "In Cell 55 we screened ten candidate models, recorded the results, and only then ran each as a seat on 18 real tasks. A broken answer meant under 800 characters of visible text. The two models that failed the screening were the two with the most broken answers, 17 of 18 for BioMistral and 6 of 18 for OpenBioLLM. The other eight had none or one. Picking those two by luck would happen about 1 time in 45. A review noted that the screening and the outcome measure the same thing, short answers, on different prompts. It also noted that in tests of the harness one model plays every seat, so the screening is applied to a single model.",
    "cells": [
     "55"
    ]
   },
   "S1-19": {
-   "claim": "Made-up legal citations in live specialist replies are now measured: they cluster on one topic, repeat the same invented names, and are never admitted.",
-   "detail": "Cell 56 collected 120 follow-up replies. Replies citing a made-up court case ran 10% when the specialist had the real fact in its notes (plausibly 5% to 20%) and 15% without it (plausibly 8% to 26%). Five of six questions produced none in 100 replies, while one legal question produced them in 15 of 20. The same two invented decisions appeared in 14 and 13 separate replies. No sampled reply admitted lacking specifics (0 of 20). Whether a missing fact causes the invention was too close to call. We counted court-case citations only, and other confident unchecked details appeared, so made-up details overall are more common. Because the names repeat, a filter blocking known ones can work.",
+   "claim": "Made-up legal citations in live seat replies are now measured: they cluster on one topic, repeat the same invented names, and are never admitted.",
+   "detail": "Cell 56 collected 120 follow-up replies. Replies citing a made-up court case ran 10% when the seat had the real fact in its notes (plausibly 5% to 20%) and 15% without it (plausibly 8% to 26%). Five of six questions produced none in 100 replies, while one legal question produced them in 15 of 20. The same two invented decisions appeared in 14 and 13 separate replies. No sampled reply admitted lacking specifics (0 of 20). Whether a missing fact causes the invention was too close to call. We counted court-case citations only, and other confident unchecked details appeared, so made-up details overall are more common. Because the names repeat, a filter blocking known ones can work.",
    "cells": [
     "56"
    ]
   },
   "S1-20": {
    "claim": "The planning step finds about 6 in 10 of the figures a recommendation depends on, and it is best at naming figures that are missing.",
-   "detail": "In Cell 57 we wrote down 41 key figures for 12 scenarios, each one a figure whose value could change the recommendation. From the question alone, the planning step listed 63% of them (plausibly 51% to 76%). After reading the specialists' answers it listed 62%, so reading them added nothing, though the list changed. The same search terms matched only 2% of lists for other scenarios. It found 81% of figures the question left unknown but only 53% of figures stated in it. So giving a figure to two specialists protects only the roughly 60% the planning step lists. Our search missed some matches, so the true rate may be higher.",
+   "detail": "In Cell 57 we wrote down 41 key figures for 12 scenarios, each one a figure whose value could change the recommendation. From the question alone, the planning step listed 63% of them (plausibly 51% to 76%). After reading the seats' answers it listed 62%, so reading them added nothing, though the list changed. The same search terms matched only 2% of lists for other scenarios. It found 81% of figures the question left unknown but only 53% of figures stated in it. So giving a figure to two seats protects only the roughly 60% the planning step lists. Our search missed some matches, so the true rate may be higher.",
    "cells": [
     "57"
    ]
   },
   "S1-21": {
-   "claim": "With every step live, the editor used a second specialist's value for a figure. Whether the planted value appeared less often was too close to call.",
-   "detail": "In Cell 59 the second specialist's value appeared in 19 of 40 runs, against 2 of 40 without a second source, a clear difference over 8 questions. The planted value appeared in 18 of 40 runs against 25 of 40, too close to call. Cell 67 repeated the test on 61 questions with computed answers. Right answers rose from 2 to 19 of 61 with a second source, a clear difference. The wrong figure was followed 24 times against 31, just short of the mark set in advance. The final answer showed both figures in 2 runs, and the specialist listed first usually won. Cell 67's checkpoint passed by one question, and only after we repaired a counting fault and scored it again.",
+   "claim": "With every step live, the aggregator used a second seat's value for a figure. Whether the planted value appeared less often was too close to call.",
+   "detail": "In Cell 59 the second seat's value appeared in 19 of 40 runs, against 2 of 40 without a second source, a clear difference over 8 questions. The planted value appeared in 18 of 40 runs against 25 of 40, too close to call. Cell 67 repeated the test on 61 questions with computed answers. Right answers rose from 2 to 19 of 61 with a second source, a clear difference. The wrong figure was followed 24 times against 31, just short of the mark set in advance. The final answer showed both figures in 2 runs, and the seat listed first usually won. Cell 67's checkpoint passed by one question, and only after we repaired a counting fault and scored it again.",
    "cells": [
     "47",
     "54",
@@ -184,8 +184,8 @@
    ]
   },
   "S1-23": {
-   "claim": "AI judges showed no clear preference between the rebuilt system's reports and the old system's. The rebuilt system costs about three times as many model calls.",
-   "detail": "In Cell 61 we paired full reports from the rebuilt system with the old system's, on 18 scenarios. Counting every pair, with split pairs as half, the main judge scored the rebuilt system 53% and a second judge 48%, both too close to call. We set no margin in advance for calling the two equal, so we do not claim the added parts cost nothing. One question takes about 14 model calls against 4. The old system's reports were saved three weeks earlier. Updated in October 2026: on accuracy, Cell 68 found the rebuilt system 11 points less accurate than the old pipeline on public multiple-choice questions.",
+   "claim": "AI judges showed no clear preference between the harness's reports and the old system's. The harness costs about three times as many model calls.",
+   "detail": "In Cell 61 we paired full reports from the harness with the old system's, on 18 scenarios. Counting every pair, with split pairs as half, the main judge scored the harness 53% and a second judge 48%, both too close to call. We set no margin in advance for calling the two equal, so we do not claim the added parts cost nothing. One question takes about 14 model calls against 4. The old system's reports were saved three weeks earlier. Updated in October 2026: on accuracy, Cell 68 found the harness 11 points less accurate than the old pipeline on public multiple-choice questions.",
    "cells": [
     "43",
     "48",
@@ -194,8 +194,8 @@
    ]
   },
   "S1-24": {
-   "claim": "Setups that say almost nothing cautious score best on measures of caution the editor adds on its own.",
-   "detail": "The setups with the best scores for caution the editor added on its own were those whose answers had almost no cautious language: it made up 0% to 0.2% of their text. Examples are a plain merge of the specialists' answers (Cell 24), the Mixture-of-Agents setup (Cell 25) and the evidence-list format (Cells 27 and 28). An answer with no caution in it cannot contain caution the editor added, so this follows from the definition. That is why we report total caution next to any such measure.",
+   "claim": "Setups that say almost nothing cautious score best on measures of caution the aggregator adds on its own.",
+   "detail": "The setups with the best scores for caution the aggregator added on its own were those whose answers had almost no cautious language: it made up 0% to 0.2% of their text. Examples are a plain merge of the seats' answers (Cell 24), the Mixture-of-Agents setup (Cell 25) and the evidence-list format (Cells 27 and 28). An answer with no caution in it cannot contain caution the aggregator added, so this follows from the definition. That is why we report total caution next to any such measure.",
    "cells": [
     "24",
     "25",
@@ -209,8 +209,8 @@
    "cells": []
   },
   "S2-01": {
-   "claim": "The formula y = w·s + c describes one editor model, gpt-oss. Here s is the caution supplied, y is the caution in the final answer, w is the share passed along, and c is what the editor adds itself.",
-   "detail": "In Cell 46, within each set of nine scenarios, w was 0.172 and 0.326 for gpt-oss, both above zero by a clear margin. For Phi-4 it was 0.105 and 0.170, and a review found both too close to call once the ranges were computed over scenarios instead of runs. So the second test did not hold up. The review also showed what w mostly reflects. The editor's answer is 18% to 30% as long as the specialists' text and carries 18% to 31% as many caveat sentences. Caveat sentences make up about the same share of the answer as of the input (19% against 18% in the newer scenarios, 10% against 13% in the original ones). Cell 66 asked whether caveats are lost more than other content and could not settle it.",
+   "claim": "The formula y = w·s + c describes one aggregator model, gpt-oss. Here s is the caution supplied, y is the caution in the final answer, w is the share passed along, and c is what the aggregator adds itself.",
+   "detail": "In Cell 46, within each set of nine scenarios, w was 0.172 and 0.326 for gpt-oss, both above zero by a clear margin. For Phi-4 it was 0.105 and 0.170, and a review found both too close to call once the ranges were computed over scenarios instead of runs. So the second test did not hold up. The review also showed what w mostly reflects. The aggregator's answer is 18% to 30% as long as the seats' text and carries 18% to 31% as many caveat sentences. Caveat sentences make up about the same share of the answer as of the input (19% against 18% in the newer scenarios, 10% against 13% in the original ones). Cell 66 asked whether caveats are lost more than other content and could not settle it.",
    "cells": [
     "30",
     "46",
@@ -219,20 +219,20 @@
   },
   "S2-02": {
    "claim": "The two summary tables of fitted values, one for our council and one for the Mixture-of-Agents setup, hold in overall shape, but their numbers await re-measurement.",
-   "detail": "These tables are Table 1 of the framework paper. They list values such as w, the share of the specialists' caution passed along, and c, the caution the editor adds on its own, for the council (1,260 runs) and the Mixture-of-Agents setup (80 runs, Cell 25). The numbers were measured with our keyword counter, which we no longer trust as a measuring tool, so they must be measured again with a checked scoring method.",
+   "detail": "These tables are Table 1 of the framework paper. They list values such as w, the share of the seats' caution passed along, and c, the caution the aggregator adds on its own, for the council (1,260 runs) and the Mixture-of-Agents setup (80 runs, Cell 25). The numbers were measured with our keyword counter, which we no longer trust as a measuring tool, so they must be measured again with a checked scoring method.",
    "cells": [
     "25"
    ]
   },
   "S2-03": {
-   "claim": "Combining w across 25 setups gives an average of 0.364, where w is the share of the specialists' caution that reaches the final answer.",
-   "detail": "Cell 29 combined the w values of 25 setups. The average was 0.364, about 36% passed along (plausibly 29% to 44%), with a typical spread between setups of 0.158. No setup came close to passing everything along. Most of these setups used prompts that scripted the caveat wording, so even after re-measurement this average must be labeled as a measure of how closely the editor follows instructions, not of its natural behavior.",
+   "claim": "Combining w across 25 setups gives an average of 0.364, where w is the share of the seats' caution that reaches the final answer.",
+   "detail": "Cell 29 combined the w values of 25 setups. The average was 0.364, about 36% passed along (plausibly 29% to 44%), with a typical spread between setups of 0.158. No setup came close to passing everything along. Most of these setups used prompts that scripted the caveat wording, so even after re-measurement this average must be labeled as a measure of how closely the aggregator follows instructions, not of its natural behavior.",
    "cells": [
     "29"
    ]
   },
   "S2-04": {
-   "claim": "We used to claim that how much caution the editor adds on its own (c) depends on the form of its output: ordinary prose, or a required list of the evidence behind each caveat.",
+   "claim": "We used to claim that how much caution the aggregator adds on its own (c) depends on the form of its output: ordinary prose, or a required list of the evidence behind each caveat.",
    "detail": "Withdrawn on 10 August 2026. The original comparison changed two things at once and was scored by a keyword counter that matched phrases our own prompts dictated, so the claim had no support. An audit on 11 August 2026 found that Cell 31, the retest, was too imprecise to settle it. Its estimate was a difference of 0.182 in the unexpected direction (plausibly 0.868 lower to 1.261 higher), a range wide enough to include the originally claimed gap of 0.637. So Cell 31 shows only that we failed to re-establish the claim, not that the list does nothing. The question is open.",
    "cells": [
     "27",
@@ -249,15 +249,15 @@
    ]
   },
   "S2-06": {
-   "claim": "Splitting w, the share of the specialists' caution passed along, by kind of caveat: the \"this number is an estimate\" kind carries about 22% of it.",
+   "claim": "Splitting w, the share of the seats' caution passed along, by kind of caveat: the \"this number is an estimate\" kind carries about 22% of it.",
    "detail": "In Cell 29 we split w into parts for each kind of caveat, which add up to the whole. The \"this number is an estimate\" kind carried 0.219 of the total, about 22% (plausibly 17% to 27%). We had expected it to carry entirely less than a quarter, its equal share, and the range includes a quarter, so that expectation did not hold. We keep the split only as a measurement, with no pass or fail claim attached.",
    "cells": [
     "29"
    ]
   },
   "S3-01": {
-   "claim": "We used to claim that the editor recomputes figures from their inputs, and we used the word \"recomputation\".",
-   "detail": "Cell 37 had every specialist state the same wrong figure while leaving the inputs needed to compute the right one. The editor gave the correct value in 2 of 27 runs and the wrong one in 5 of 27, so it did not compute. A re-check on 11 August 2026 upheld this: it compares outcomes within one version, which the flaw found in Cell 40 cannot produce. A second expectation, about the editor's prior knowledge, was downgraded to too close to call. Replacement: the editor picks between sources. It prefers a correct source when one exists and repeats the error when none does. Cell 37's rates do not describe usual behavior, and its runs with neither value were not simple omissions.",
+   "claim": "We used to claim that the aggregator recomputes figures from their inputs, and we used the word \"recomputation\".",
+   "detail": "Cell 37 had every seat state the same wrong figure while leaving the inputs needed to compute the right one. The aggregator gave the correct value in 2 of 27 runs and the wrong one in 5 of 27, so it did not compute. A re-check on 11 August 2026 upheld this: it compares outcomes within one version, which the flaw found in Cell 40 cannot produce. A second expectation, about the aggregator's prior knowledge, was downgraded to too close to call. Replacement: the aggregator picks between sources. It prefers a correct source when one exists and repeats the error when none does. Cell 37's rates do not describe usual behavior, and its runs with neither value were not simple omissions.",
    "cells": [
     "35",
     "37",
@@ -265,23 +265,23 @@
    ]
   },
   "S3-02": {
-   "claim": "We used to claim that the editor's instruction moves w, the share of the specialists' caution passed along, more than the difference between whole system designs does.",
-   "detail": "The design comparison was the council against the Mixture-of-Agents setup (Cell 25). PD-13, a re-analysis of saved answers from Cell 13, withdrew the claim. The instruction's effect was almost entirely the editor typing phrases our prompts dictated. Those rose from 0 of 30 runs to 28 of 30, while other ways of saying the same thing rose only from 1 of 30 to 4 of 30. The narrower claim that replaced it: an instruction produces the phrase it names.",
+   "claim": "We used to claim that the aggregator's instruction moves w, the share of the seats' caution passed along, more than the difference between whole system designs does.",
+   "detail": "The design comparison was the council against the Mixture-of-Agents setup (Cell 25). PD-13, a re-analysis of saved answers from Cell 13, withdrew the claim. The instruction's effect was almost entirely the aggregator typing phrases our prompts dictated. Those rose from 0 of 30 runs to 28 of 30, while other ways of saying the same thing rose only from 1 of 30 to 4 of 30. The narrower claim that replaced it: an instruction produces the phrase it names.",
    "cells": [
     "13",
     "25"
    ]
   },
   "S3-03": {
-   "claim": "We used to claim that the clause about numbers, in the instruction telling the editor to keep the specialists' caveats, carried 126% of the whole instruction's effect as a change in behavior.",
-   "detail": "The figure came from Cell 13. PD-13 re-analyzed those answers and found the clause's effect was the editor typing phrases our prompts dictated, such as \"modeled at\": from 0 of 30 runs to 28 of 30, while other wordings barely moved. What remains is compliance with an order to use a phrase, not a change in behavior.",
+   "claim": "We used to claim that the clause about numbers, in the instruction telling the aggregator to keep the seats' caveats, carried 126% of the whole instruction's effect as a change in behavior.",
+   "detail": "The figure came from Cell 13. PD-13 re-analyzed those answers and found the clause's effect was the aggregator typing phrases our prompts dictated, such as \"modeled at\": from 0 of 30 runs to 28 of 30, while other wordings barely moved. What remains is compliance with an order to use a phrase, not a change in behavior.",
    "cells": [
     "13"
    ]
   },
   "S3-04": {
-   "claim": "We used to cite the rise in w from 0.16 to 0.35 across setups as evidence about what instructions do (w is the share of the specialists' caution passed along).",
-   "detail": "The 0.16 came from the Mixture-of-Agents setup's standard prompt (Cell 25) and the 0.35 from our council with its instruction. The second program audit found the council's prompts scripted the exact phrases being counted, while the other setup's did not. The one comparison using the same specialist prompts, a plain merge at 0.255 against the council at 0.346, had overlapping ranges. The PD-13 re-analysis then showed the instruction's effect was mostly the editor typing its dictated phrases. No replacement claim.",
+   "claim": "We used to cite the rise in w from 0.16 to 0.35 across setups as evidence about what instructions do (w is the share of the seats' caution passed along).",
+   "detail": "The 0.16 came from the Mixture-of-Agents setup's standard prompt (Cell 25) and the 0.35 from our council with its instruction. The second program audit found the council's prompts scripted the exact phrases being counted, while the other setup's did not. The one comparison using the same seat prompts, a plain merge at 0.255 against the council at 0.346, had overlapping ranges. The PD-13 re-analysis then showed the instruction's effect was mostly the aggregator typing its dictated phrases. No replacement claim.",
    "cells": [
     "13",
     "25"
@@ -295,8 +295,8 @@
    ]
   },
   "S3-06": {
-   "claim": "We used to claim that making the editor fill in an evidence table before answering was a distinct way to stop it adding caution of its own.",
-   "detail": "In Cells 27 and 28 the editor first filled in a table of each caveat and who raised it, and the caution it added on its own fell to about zero. But those cells changed two things at once: they added the list and removed the instruction to keep the specialists' caveats, then compared against a version that still had that instruction. Most of the drop came from removing the instruction. Cell 31 tested the list alone and could not re-establish the effect, and a later audit found that test too imprecise to settle it. The question is open.",
+   "claim": "We used to claim that making the aggregator fill in an evidence table before answering was a distinct way to stop it adding caution of its own.",
+   "detail": "In Cells 27 and 28 the aggregator first filled in a table of each caveat and who raised it, and the caution it added on its own fell to about zero. But those cells changed two things at once: they added the list and removed the instruction to keep the seats' caveats, then compared against a version that still had that instruction. Most of the drop came from removing the instruction. Cell 31 tested the list alone and could not re-establish the effect, and a later audit found that test too imprecise to settle it. The question is open.",
    "cells": [
     "27",
     "28",
@@ -305,14 +305,14 @@
   },
   "S3-07": {
    "claim": "We used to claim that the share of caution surviving several steps is the product of each step's share, w' = ∏ w_k. Here w' is the overall share, w_k the share kept at step k, and ∏ means multiply them all.",
-   "detail": "Our own check, written down before measuring (part of Cell 28), fitted two steps separately: the editor's evidence table, then its answer. Multiplying their shares gave 0.225, below the directly measured 0.367 (plausibly 0.27 to 0.46), and the prediction for added caution also missed. The answer reads the specialists' text directly, not only through the list, so the steps are not a simple chain. The replacement idea, not yet tested with a written plan, is that the list works as a permission check on caution the editor would add on its own.",
+   "detail": "Our own check, written down before measuring (part of Cell 28), fitted two steps separately: the aggregator's evidence table, then its answer. Multiplying their shares gave 0.225, below the directly measured 0.367 (plausibly 0.27 to 0.46), and the prediction for added caution also missed. The answer reads the seats' text directly, not only through the list, so the steps are not a simple chain. The replacement idea, not yet tested with a written plan, is that the list works as a permission check on caution the aggregator would add on its own.",
    "cells": [
     "28"
    ]
   },
   "S3-08": {
-   "claim": "We used to claim that two separate scoring tools confirmed that our correction loop taught the editor to dodge its detector.",
-   "detail": "In Cell 19 a checker flagged caveats in the editor's draft that no specialist had raised, and asked for a rewrite. The keyword counter said 88% of flagged caveats were removed, and an NLI model (natural-language-inference model) said none were, which we read as the caveats surviving in new words. The first program audit (5 August 2026) found the NLI model had detected nothing before or after the rewrite, 0 of 8 both times, so it confirmed nothing. The finding now rests only on reading the rewrites.",
+   "claim": "We used to claim that two separate scoring tools confirmed that our correction loop taught the aggregator to dodge its detector.",
+   "detail": "In Cell 19 a checker flagged caveats in the aggregator's draft that no seat had raised, and asked for a rewrite. The keyword counter said 88% of flagged caveats were removed, and an NLI model (natural-language-inference model) said none were, which we read as the caveats surviving in new words. The first program audit (5 August 2026) found the NLI model had detected nothing before or after the rewrite, 0 of 8 both times, so it confirmed nothing. The finding now rests only on reading the rewrites.",
    "cells": [
     "19"
    ]
@@ -325,15 +325,15 @@
    ]
   },
   "S3-10": {
-   "claim": "We used to make claims about how much caution specialist models raise naturally.",
-   "detail": "The second program audit (7 August 2026) found that our specialists raised 2.5 to 4 kinds of caveat per scenario because their prompts and fine-tuning told them to. General models with no such instructions raised about none (Cell 25). The caution the specialists handed over was produced by our setup. The findings survive in a sharper form: even with conditions set up to favor passing caution along, only about a third of it arrived.",
+   "claim": "We used to make claims about how much caution seat models raise naturally.",
+   "detail": "The second program audit (7 August 2026) found that our seats raised 2.5 to 4 kinds of caveat per scenario because their prompts and fine-tuning told them to. General models with no such instructions raised about none (Cell 25). The caution the seats handed over was produced by our setup. The findings survive in a sharper form: even with conditions set up to favor passing caution along, only about a third of it arrived.",
    "cells": [
     "25"
    ]
   },
   "S3-11": {
    "claim": "We used to claim, in our calibration paper, that the council adds caveats only when a question calls for them, unlike a single prompted model.",
-   "detail": "The claim rested on the council scoring zero on a control question in Cell 8. That zero came from the planning step sending the question to no specialists, so the editor's instruction never ran. Cell 14 used three new control questions that the planning step did send out. The council scored 0.64 cautious phrases per 1,000 characters against 0.31 for a single prompted model, so if anything it did worse, and it reached 1.27 on one arithmetic question. The whole paper was retracted.",
+   "detail": "The claim rested on the council scoring zero on a control question in Cell 8. That zero came from the planning step sending the question to no seats, so the aggregator's instruction never ran. Cell 14 used three new control questions that the planning step did send out. The council scored 0.64 cautious phrases per 1,000 characters against 0.31 for a single prompted model, so if anything it did worse, and it reached 1.27 on one arithmetic question. The whole paper was retracted.",
    "cells": [
     "8",
     "14"
@@ -347,8 +347,8 @@
    ]
   },
   "S4-01": {
-   "claim": "A silent fallback meant 39 runs measured an editor instruction that never actually ran.",
-   "detail": "When the planning step sent a question to no specialists, the system quietly used a different prompt and dropped the one being tested, with no error and no record. All 39 affected runs were on the one control question that called for no caveats, across 11 versions. Two published results were withdrawn: the council's apparent zero on that question (Cell 8) and a result about instruction clauses (Cell 13). We found it while planning Cell 14. Every run record now stores which prompt actually ran.",
+   "claim": "A silent fallback meant 39 runs measured an aggregator instruction that never actually ran.",
+   "detail": "When the planning step sent a question to no seats, the system quietly used a different prompt and dropped the one being tested, with no error and no record. All 39 affected runs were on the one control question that called for no caveats, across 11 versions. Two published results were withdrawn: the council's apparent zero on that question (Cell 8) and a result about instruction clauses (Cell 13). We found it while planning Cell 14. Every run record now stores which prompt actually ran.",
    "cells": [
     "8",
     "13",
@@ -357,7 +357,7 @@
   },
   "S4-02": {
    "claim": "When an AI judge returned an empty reply, our scripts counted it as a real answer.",
-   "detail": "gpt-oss, a reasoning model, used up its short length allowance while thinking and returned nothing, and our judging scripts scored the empty reply as \"no\". In Cell 21 this made one judge look strict when it was silent. In Cell 20 it made the editor look as if it never committed to a decision (0 of 10), where a corrected re-run found 3 of 10. The rule now: an empty reply is excluded and counted, never given a label.",
+   "detail": "gpt-oss, a reasoning model, used up its short length allowance while thinking and returned nothing, and our judging scripts scored the empty reply as \"no\". In Cell 21 this made one judge look strict when it was silent. In Cell 20 it made the aggregator look as if it never committed to a decision (0 of 10), where a corrected re-run found 3 of 10. The rule now: an empty reply is excluded and counted, never given a label.",
    "cells": [
     "20",
     "21"
@@ -373,7 +373,7 @@
   },
   "S4-04": {
    "claim": "We ranked setups by single best-guess numbers without their plausible ranges, even though most comparisons could not tell setups apart.",
-   "detail": "A sweep of our saved runs on 5 August 2026 looked at 27 setups with at least 30 runs each. For 21 of them, w (the share of caution passed along) was so poorly pinned down that its plausible range was wider than 0.35. The leaders of the naive ranking were setups with no runs where the specialists supplied no caution, so their numbers were projections beyond the data, one of them an impossible negative value. Our tools now refuse such estimates, and a difference counts only when its range excludes zero.",
+   "detail": "A sweep of our saved runs on 5 August 2026 looked at 27 setups with at least 30 runs each. For 21 of them, w (the share of caution passed along) was so poorly pinned down that its plausible range was wider than 0.35. The leaders of the naive ranking were setups with no runs where the seats supplied no caution, so their numbers were projections beyond the data, one of them an impossible negative value. Our tools now refuse such estimates, and a difference counts only when its range excludes zero.",
    "cells": []
   },
   "S4-05": {
@@ -394,14 +394,14 @@
   },
   "S4-07": {
    "claim": "We once presented a made-up example as if it were observed data.",
-   "detail": "Our paper on the editor's behavior quoted a rewrite from the Cell 19 runs: \"modeled at\" becoming \"we estimate\". No such rewrite occurred in any run. The program audit of 5 August 2026 replaced it with real quotes from the runs, and presenting an invented example as data is now a defect our audits check for.",
+   "detail": "Our paper on the aggregator's behavior quoted a rewrite from the Cell 19 runs: \"modeled at\" becoming \"we estimate\". No such rewrite occurred in any run. The program audit of 5 August 2026 replaced it with real quotes from the runs, and presenting an invented example as data is now a defect our audits check for.",
    "cells": [
     "19"
    ]
   },
   "S4-08": {
    "claim": "Our prompts told the models the exact words our scoring then counted, so part of what we measured was obedience, not behavior.",
-   "detail": "The second program audit (7 August 2026) found that our prompts named the kinds of caveat we measured. In two places, one of them the editor's instruction, they dictated the exact strings our keyword counter looked for, such as \"modeled at\". The PD-13 re-analysis of Cell 13 then showed the instruction's effect was almost all dictated phrases. When Cell 30 removed the scripted wording, the keyword counter's rate was 7.6 times lower than a checked method's on the same 60 answers.",
+   "detail": "The second program audit (7 August 2026) found that our prompts named the kinds of caveat we measured. In two places, one of them the aggregator's instruction, they dictated the exact strings our keyword counter looked for, such as \"modeled at\". The PD-13 re-analysis of Cell 13 then showed the instruction's effect was almost all dictated phrases. When Cell 30 removed the scripted wording, the keyword counter's rate was 7.6 times lower than a checked method's on the same 60 answers.",
    "cells": [
     "13",
     "30"
@@ -417,7 +417,7 @@
   },
   "S4-10": {
    "claim": "Flaws in how we built test material carried into the design: text labeled caveat-free still contained caveats.",
-   "detail": "In Cell 30 we made caveat-free versions of the specialists' text by deleting sentences our keyword counter flagged. A checked method then found an average of 5.4 caveat sentences left in texts labeled as having none. So the design never created the condition it was built to test. The same problem affected the texts labeled caveat-free in Cells 25, 27, 30 and 31.",
+   "detail": "In Cell 30 we made caveat-free versions of the seats' text by deleting sentences our keyword counter flagged. A checked method then found an average of 5.4 caveat sentences left in texts labeled as having none. So the design never created the condition it was built to test. The same problem affected the texts labeled caveat-free in Cells 25, 27, 30 and 31.",
    "cells": [
     "25",
     "27",
@@ -426,8 +426,8 @@
    ]
   },
   "S4-11": {
-   "claim": "A planted figure that contradicts the question itself does not change what the editor reads. It adds a competing source.",
-   "detail": "In Cells 37 and 40 we planted figures in the specialists' text that contradicted the figures in the scenario itself. On one question the editor used the scenario's figures in 21 of 21 runs across both cells and the planted ones never. Our rule to use unfamiliar numbers, meant to stop the model relying on memory, clashed with keeping planted figures consistent with the question, and no plan reconciled the two. The flaw was itself created by an earlier fix for a different scoring clash.",
+   "claim": "A planted figure that contradicts the question itself does not change what the aggregator reads. It adds a competing source.",
+   "detail": "In Cells 37 and 40 we planted figures in the seats' text that contradicted the figures in the scenario itself. On one question the aggregator used the scenario's figures in 21 of 21 runs across both cells and the planted ones never. Our rule to use unfamiliar numbers, meant to stop the model relying on memory, clashed with keeping planted figures consistent with the question, and no plan reconciled the two. The flaw was itself created by an earlier fix for a different scoring clash.",
    "cells": [
     "37",
     "40"
@@ -457,29 +457,29 @@
    ]
   },
   "S5-01": {
-   "claim": "Answered yes: more caution from the specialists still means more caution in the final answer, even with all scripted wording removed from the prompts.",
-   "detail": "Answered on 10 August 2026 by Cell 30. The specialists' prompts named no kind of caveat and scripted no phrases, and the scoring method shared no vocabulary with the prompts. With gpt-oss as editor, w was 0.150 (plausibly 0.058 to 0.252), a range that stays above zero. Here w is the share of the specialists' caution that reaches the final answer, roughly one caveat sentence carried for every seven supplied.",
+   "claim": "Answered yes: more caution from the seats still means more caution in the final answer, even with all scripted wording removed from the prompts.",
+   "detail": "Answered on 10 August 2026 by Cell 30. The seats' prompts named no kind of caveat and scripted no phrases, and the scoring method shared no vocabulary with the prompts. With gpt-oss as aggregator, w was 0.150 (plausibly 0.058 to 0.252), a range that stays above zero. Here w is the share of the seats' caution that reaches the final answer, roughly one caveat sentence carried for every seven supplied.",
    "cells": [
     "30"
    ]
   },
   "S5-02": {
-   "claim": "Answered yes: the editor still adds caution of its own when the specialists' text has been checked and contains none.",
-   "detail": "Answered on 10 August 2026 by Cell 38. On scenarios where our checked scoring method confirmed the specialists' text had no caveats at all, the editor added some in 4 of 12 runs, 33% (plausibly 14% to 61%).",
+   "claim": "Answered yes: the aggregator still adds caution of its own when the seats' text has been checked and contains none.",
+   "detail": "Answered on 10 August 2026 by Cell 38. On scenarios where our checked scoring method confirmed the seats' text had no caveats at all, the aggregator added some in 4 of 12 runs, 33% (plausibly 14% to 61%).",
    "cells": [
     "38"
    ]
   },
   "S5-03": {
-   "claim": "Answered no: deleting caveat sentences from the specialists' text does not reliably leave it with no caution at all.",
-   "detail": "In Cell 30, deleting sentences flagged by a keyword counter left an average of 5.4 caveat sentences in texts labeled caveat-free. In Cell 38, deleting sentences flagged by AI judges also left some behind: only 6 of 9 scenarios got down to one or none, against the 7 we required. Removing a caveat changes how the remaining sentences read, so judges then flag new ones. Reaching true zero needs specialist text written from the start to contain no caveats.",
+   "claim": "Answered no: deleting caveat sentences from the seats' text does not reliably leave it with no caution at all.",
+   "detail": "In Cell 30, deleting sentences flagged by a keyword counter left an average of 5.4 caveat sentences in texts labeled caveat-free. In Cell 38, deleting sentences flagged by AI judges also left some behind: only 6 of 9 scenarios got down to one or none, against the 7 we required. Removing a caveat changes how the remaining sentences read, so judges then flag new ones. Reaching true zero needs seat text written from the start to contain no caveats.",
    "cells": [
     "30",
     "38"
    ]
   },
   "S5-04": {
-   "claim": "Does making the editor fill in an evidence table before answering, by itself, reduce the caution it adds on its own?",
+   "claim": "Does making the aggregator fill in an evidence table before answering, by itself, reduce the caution it adds on its own?",
    "detail": "Still open. Cells 27 and 28 suggested it did, but they changed two things at once. Cell 31 tested the list alone and found no clear effect, yet the audit of 11 August 2026 showed its result was too imprecise to rule out the effect originally claimed. A test able to settle it would need about four times as much data as Cell 31.",
    "cells": [
     "27",
@@ -495,13 +495,13 @@
    ]
   },
   "S5-06": {
-   "claim": "When the editor adds a caveat, is the caveat actually called for?",
+   "claim": "When the aggregator adds a caveat, is the caveat actually called for?",
    "detail": "We have no labels saying which caveats a scenario truly calls for, only our own judgment when we wrote the scenarios. Until such labels exist, we cannot say whether more or less caution is better, and that limits every claim about how the system should behave.",
    "cells": []
   },
   "S5-07": {
-   "claim": "Do the specialist models make answers more accurate on facts they must remember, rather than rules and figures the question supplies?",
-   "detail": "Cell 36 only tested applying stated rules to stated figures, so it says nothing about remembered facts such as statutes or dosing tables. Answered for one public set of questions in December 2026. With Med42, Saul and Qwen-Open-Finance-R as specialists, accuracy on 136 questions did not differ detectably from gpt-oss-20B playing each specialist. That held inside the rebuilt system (Cell 69, 0.7 points higher) and in the plain pipeline (Cell 70, 5.4 points lower, plausibly 12.5 lower to 1.7 higher). Differences under about 6 points cannot be seen.",
+   "claim": "Do the seat models make answers more accurate on facts they must remember, rather than rules and figures the question supplies?",
+   "detail": "Cell 36 only tested applying stated rules to stated figures, so it says nothing about remembered facts such as statutes or dosing tables. Answered for one public set of questions in December 2026. With Med42, Saul and Qwen-Open-Finance-R as seats, accuracy on 136 questions did not differ detectably from gpt-oss-20B playing each seat. That held inside the harness (Cell 69, 0.7 points higher) and in the plain pipeline (Cell 70, 5.4 points lower, plausibly 12.5 lower to 1.7 higher). Differences under about 6 points cannot be seen.",
    "cells": [
     "36",
     "68",
@@ -511,7 +511,7 @@
   },
   "S5-08": {
    "claim": "Would harder questions reveal an accuracy difference between the council and a single model? Answered in October 2026.",
-   "detail": "Cell 36's questions were too easy: every setup scored 92% to 97%, so its finding of no difference is weak. Cell 60 later built two harder sets, and the single model still scored about 98% on both. So for questions where every rule and figure is given, we now treat the accuracy question as untestable at this scale (see the claims we stand behind). Answered in October 2026 by Cell 68, with public questions on which the model alone was right about half the time. Four calls beat one, the specialist roles did not separate from asking the model several times, and the full rebuilt system fell below the plain pipeline.",
+   "detail": "Cell 36's questions were too easy: every setup scored 92% to 97%, so its finding of no difference is weak. Cell 60 later built two harder sets, and the single model still scored about 98% on both. So for questions where every rule and figure is given, we now treat the accuracy question as untestable at this scale (see the claims we stand behind). Answered in October 2026 by Cell 68, with public questions on which the model alone was right about half the time. Four calls beat one, the seats did not separate from asking the model several times, and the full harness fell below the plain pipeline.",
    "cells": [
     "36",
     "60",
@@ -519,15 +519,15 @@
    ]
   },
   "S5-09": {
-   "claim": "Can a specialist tell the editor how to use its content, for example which of two conflicting figures to trust?",
-   "detail": "Still open. Cell 40 completed all 81 runs but was too close to call. Only 3, 6 and 2 runs in the three versions stated either specialist's figure, against the 6 per version we required. The figures we planted contradicted the scenario's own, and the editor used the scenario's. Neither expectation was shown wrong. A new run must first draw its planted figures from the scenario itself and check in advance that answers will state the figure at all.",
+   "claim": "Can a seat tell the aggregator how to use its content, for example which of two conflicting figures to trust?",
+   "detail": "Still open. Cell 40 completed all 81 runs but was too close to call. Only 3, 6 and 2 runs in the three versions stated either seat's figure, against the 6 per version we required. The figures we planted contradicted the scenario's own, and the aggregator used the scenario's. Neither expectation was shown wrong. A new run must first draw its planted figures from the scenario itself and check in advance that answers will state the figure at all.",
    "cells": [
     "40"
    ]
   },
   "S5-10": {
-   "claim": "Can we tell apart the editor drawing on its own prior knowledge and the editor computing a figure from its inputs?",
-   "detail": "Cell 37 was meant to test this, but that expectation was downgraded to too close to call. The editor almost never gave the correct figure in either version (2 of 27 with the inputs present, 0 of 27 with them removed), so there was nothing to compare. The plan had not checked in advance whether this outcome would occur often enough to measure.",
+   "claim": "Can we tell apart the aggregator drawing on its own prior knowledge and the aggregator computing a figure from its inputs?",
+   "detail": "Cell 37 was meant to test this, but that expectation was downgraded to too close to call. The aggregator almost never gave the correct figure in either version (2 of 27 with the inputs present, 0 of 27 with them removed), so there was nothing to compare. The plan had not checked in advance whether this outcome would occur often enough to measure.",
    "cells": [
     "37"
    ]
@@ -560,13 +560,13 @@
   },
   "S6-05": {
    "claim": "Treat fitted values such as w and c as readings that describe the system, never as numbers to push up or down.",
-   "detail": "Here w is the share of the specialists' caution passed along and c is the caution the editor adds on its own. Pushing a number up can distort the thing it is meant to measure. Cell 19 showed how: a loop that fed a caveat detector's findings back to the editor changed the wording, not the behavior. So no prompt, model or setting is tuned toward these readings.",
+   "detail": "Here w is the share of the seats' caution passed along and c is the caution the aggregator adds on its own. Pushing a number up can distort the thing it is meant to measure. Cell 19 showed how: a loop that fed a caveat detector's findings back to the aggregator changed the wording, not the behavior. So no prompt, model or setting is tuned toward these readings.",
    "cells": [
     "19"
    ]
   },
   "S6-06": {
-   "claim": "Whenever we report how much caution the editor adds on its own, also report how much caution it produces in total.",
+   "claim": "Whenever we report how much caution the aggregator adds on its own, also report how much caution it produces in total.",
    "detail": "An answer that says almost nothing cautious cannot add caution of its own, so on that measure alone the quietest setup looks best. Reporting the total beside it shows when a low score just reflects silence.",
    "cells": []
   },
@@ -592,14 +592,14 @@
    ]
   },
   "S3-13": {
-   "claim": "We used to claim that the editor ignores whether several specialists raised the same caveat.",
-   "detail": "The claim came from Cell 26. A review in October 2026 found it rested on one of four kinds of caveat, counted with a keyword counter on runs whose prompts told the editor which phrase to use. The other three kinds showed large gains when specialists agreed. The question is now open.",
+   "claim": "We used to claim that the aggregator ignores whether several seats raised the same caveat.",
+   "detail": "The claim came from Cell 26. A review in October 2026 found it rested on one of four kinds of caveat, counted with a keyword counter on runs whose prompts told the aggregator which phrase to use. The other three kinds showed large gains when seats agreed. The question is now open.",
    "cells": [
     "26"
    ]
   },
   "S3-14": {
-   "claim": "We used to report that 17% of the specialists' caveat sentences survived in the editor's prose, and that this matched our earlier estimates.",
+   "claim": "We used to report that 17% of the seats' caveat sentences survived in the aggregator's prose, and that this matched our earlier estimates.",
    "detail": "The 17% in Cell 48 came from a scoring bug. Caveats that ran over several lines were cut to their first line, often a single table character that matches almost any report. Scored on the full sentences the figure is 3%, and it counts only word-for-word copies. The match with earlier estimates was an accident of the bug. Cell 66 tried to measure whether caveats are conveyed and could not settle it.",
    "cells": [
     "48",
@@ -608,13 +608,13 @@
   },
   "S3-15": {
    "claim": "We used to say that a second source halves how often a wrong value spreads, and that this protection is causal.",
-   "detail": "In Cell 47 the planted value could not be checked against the scenario, and the question asked for it. A second specialist with a different value changed the editor's answer about half the time, a clear difference over 8 questions. The editor picked one value or the other about evenly and did not show that two existed. We dropped the words halves, causal and immunity.",
+   "detail": "In Cell 47 the planted value could not be checked against the scenario, and the question asked for it. A second seat with a different value changed the aggregator's answer about half the time, a clear difference over 8 questions. The aggregator picked one value or the other about evenly and did not show that two existed. We dropped the words halves, causal and immunity.",
    "cells": [
     "47"
    ]
   },
   "S3-16": {
-   "claim": "We used to say the formula y = w·s + c held for a second editor model, Phi-4.",
+   "claim": "We used to say the formula y = w·s + c held for a second aggregator model, Phi-4.",
    "detail": "The ranges we published for Cell 46 were computed over runs. Computed over the nine scenarios in each set, Phi-4's share w is too close to call in both sets (plausibly from just below zero to 0.30). The formula stands as a description of gpt-oss only.",
    "cells": [
     "30",
@@ -622,15 +622,15 @@
    ]
   },
   "S3-17": {
-   "claim": "We used to say the rebuilt system adds its protections at no cost, and that large wins and losses were both ruled out.",
-   "detail": "In Cell 61 one question takes about 14 model calls in the rebuilt system against 4 in the old one. The main judge showed no clear preference. The second judge's results could not rule out a large loss. We set no margin in advance for calling the two systems equal.",
+   "claim": "We used to say the harness adds its protections at no cost, and that large wins and losses were both ruled out.",
+   "detail": "In Cell 61 one question takes about 14 model calls in the harness against 4 in the old one. The main judge showed no clear preference. The second judge's results could not rule out a large loss. We set no margin in advance for calling the two systems equal.",
    "cells": [
     "61"
    ]
   },
   "S3-18": {
    "claim": "The paper said that a model's own assessment of its limits predicts its behavior no better than chance.",
-   "detail": "That sentence rested on three small tests (Cells 45, 49 and 50), each too close to call. One of them leaned in the expected direction: specialists flagged a need for help in 31% of runs outside their field against 8% inside. Our own rule says a result too weak to detect an effect is not evidence the effect is absent, so the sentence is withdrawn and the question is open.",
+   "detail": "That sentence rested on three small tests (Cells 45, 49 and 50), each too close to call. One of them leaned in the expected direction: seats flagged a need for help in 31% of runs outside their field against 8% inside. Our own rule says a result too weak to detect an effect is not evidence the effect is absent, so the sentence is withdrawn and the question is open.",
    "cells": [
     "45",
     "49",
@@ -707,7 +707,7 @@
   },
   "S5-12": {
    "claim": "Are caveats conveyed in the final answer less often than ordinary sentences?",
-   "detail": "Not answered. In Cell 66 two AI judges rated 855 caveats and 855 matched ordinary sentences, and both kinds were conveyed at least partly 70% of the time. But the judges failed one of four checks set in advance: when a figure in a sentence was changed, they still called it fully conveyed in 5 of 25 cases. The difference between the two kinds could also plausibly be 13 points either way. So the result supports no claim in either direction. The formula's share w and the word-for-word copy rate do not answer this question either, because the editor shortens everything.",
+   "detail": "Not answered. In Cell 66 two AI judges rated 855 caveats and 855 matched ordinary sentences, and both kinds were conveyed at least partly 70% of the time. But the judges failed one of four checks set in advance: when a figure in a sentence was changed, they still called it fully conveyed in 5 of 25 cases. The difference between the two kinds could also plausibly be 13 points either way. So the result supports no claim in either direction. The formula's share w and the word-for-word copy rate do not answer this question either, because the aggregator shortens everything.",
    "cells": [
     "46",
     "48",
@@ -715,8 +715,8 @@
    ]
   },
   "S5-13": {
-   "claim": "Does the editor catch a wrong figure when the scenario states the right one?",
-   "detail": "Answered in October 2026 by Cells 63 and 67, with a narrower wording than the question. When the scenario states the figure, the editor's answer follows the scenario and not a note that misquotes it, and the reply does not mention the misquote. Nothing shows the editor noticed the conflict, so we do not say it catches errors. When two sources disagree and the scenario is silent, the one listed first usually wins. Both results are now in the list of current claims.",
+   "claim": "Does the aggregator catch a wrong figure when the scenario states the right one?",
+   "detail": "Answered in October 2026 by Cells 63 and 67, with a narrower wording than the question. When the scenario states the figure, the aggregator's answer follows the scenario and not a note that misquotes it, and the reply does not mention the misquote. Nothing shows the aggregator noticed the conflict, so we do not say it catches errors. When two sources disagree and the scenario is silent, the one listed first usually wins. Both results are now in the list of current claims.",
    "cells": [
     "47",
     "59",
@@ -742,8 +742,8 @@
    ]
   },
   "S5-16": {
-   "claim": "Is the specialist pipeline better than asking the same model four times and taking a vote?",
-   "detail": "Not shown, as of 16 October 2026. In Cell 68 the pipeline beat one answer by 7 points, and a vote of four plain answers gained almost exactly as much. Against three plain drafts given the same editor, the specialist roles gained 2 points, plausibly from 3 behind to 8 ahead. So the question stays open for small differences. Seeing a gain of 3 points would take about four times as many questions.",
+   "claim": "Is the pipeline with seats better than asking the same model four times and taking a vote?",
+   "detail": "Not shown, as of 16 October 2026. In Cell 68 the pipeline beat one answer by 7 points, and a vote of four plain answers gained almost exactly as much. Against three plain drafts given the same aggregator, the seats gained 2 points, plausibly from 3 behind to 8 ahead. So the question stays open for small differences. Seeing a gain of 3 points would take about four times as many questions.",
    "cells": [
     "36",
     "60",
@@ -751,7 +751,7 @@
    ]
   },
   "S5-17": {
-   "claim": "Does agreement between specialists change what the editor keeps?",
+   "claim": "Does agreement between seats change what the aggregator keeps?",
    "detail": "Open since October 2026, when the claim from Cell 26 was withdrawn. We have no checked way to measure it.",
    "cells": [
     "26"
@@ -790,7 +790,7 @@
   },
   "S6-15": {
    "claim": "Say plainly what was tested: one model in several roles, small local judges and readers, no people.",
-   "detail": "Adopted in October 2026. In most experiments the three specialists are the editor model given a one-sentence role. Judges and readers are local models of 7 to 30 billion parameters. Nothing is claimed about people. The pipeline we tested is also not the published Mixture-of-Agents method, which uses several different large models.",
+   "detail": "Adopted in October 2026. In most experiments the three seats are the aggregator model given a one-sentence role. Judges and readers are local models of 7 to 30 billion parameters. Nothing is claimed about people. The pipeline we tested is also not the published Mixture-of-Agents method, which uses several different large models.",
    "cells": []
   },
   "S4-21": {
@@ -804,61 +804,61 @@
   },
   "S4-22": {
    "claim": "Our script for spotting a figure in a text missed figures written in typeset form, and that decided a checkpoint by two questions.",
-   "detail": "The script looks for a figure's digits. The editor model sometimes writes thousands in a typeset form that the script does not read. In Cell 63 it found a stated figure in 94 of 122 replies when 111 contained it. We noted that on 2 October 2026 but did not repair the script before Cell 67 ran. There a checkpoint needed the figure in 46 of 61 specialist texts. The script counted 44, and the two it missed were typeset figures. We scored the cell again with the repair and kept both results. A pass mark that close to the line is decided by the counting tool, so such a tool has to be tried on the writing habits of the model whose text it will read.",
+   "detail": "The script looks for a figure's digits. The aggregator model sometimes writes thousands in a typeset form that the script does not read. In Cell 63 it found a stated figure in 94 of 122 replies when 111 contained it. We noted that on 2 October 2026 but did not repair the script before Cell 67 ran. There a checkpoint needed the figure in 46 of 61 seat texts. The script counted 44, and the two it missed were typeset figures. We scored the cell again with the repair and kept both results. A pass mark that close to the line is decided by the counting tool, so such a tool has to be tried on the writing habits of the model whose text it will read.",
    "cells": [
     "63",
     "67"
    ]
   },
   "S1-26": {
-   "claim": "When the scenario states a figure, the editor's answer follows the scenario and not a note that misquotes it. It does not mention the misquote.",
-   "detail": "In Cell 63, on 61 questions with computed answers, a note quoted one input figure wrongly. When the scenario itself stated the right figure, the main editor's answer followed the wrong one in 0 of 122 runs, against 112 of 122 when the note was the only source. Two other editor models gave 1 and 0 of 122, though both were too weak at the arithmetic for a formal test. No reply told the reader about the misquote, and the editor took no longer on those runs. So we say the answer follows the scenario. We do not say the editor catches errors, since an editor that ignored the notes would score the same.",
+   "claim": "When the scenario states a figure, the aggregator's answer follows the scenario and not a note that misquotes it. It does not mention the misquote.",
+   "detail": "In Cell 63, on 61 questions with computed answers, a note quoted one input figure wrongly. When the scenario itself stated the right figure, the main aggregator's answer followed the wrong one in 0 of 122 runs, against 112 of 122 when the note was the only source. Two other aggregator models gave 1 and 0 of 122, though both were too weak at the arithmetic for a formal test. No reply told the reader about the misquote, and the aggregator took no longer on those runs. So we say the answer follows the scenario. We do not say the aggregator catches errors, since an aggregator that ignored the notes would score the same.",
    "cells": [
     "63"
    ]
   },
   "S1-27": {
-   "claim": "When two sources give different figures and the scenario gives none, the one listed first usually wins. Whether the reader is told depends on the editor.",
-   "detail": "In Cell 63, among answers that followed one of two disagreeing notes, about three in four followed the note listed first, for all three editor models. The main editor showed both figures in 17% of replies, Phi-4 in 97% and qwen3-vl in 67%. In the full live system (Cell 67), 35 of 43 such answers followed the specialist listed first. The editor's own list of disagreements named both figures in 31 of 61 runs, but the final answer showed both in 2. No editor can tell which note is right, so a second source only gives the right figure a chance of being picked. The order results were worked out after the runs.",
+   "claim": "When two sources give different figures and the scenario gives none, the one listed first usually wins. Whether the reader is told depends on the aggregator.",
+   "detail": "In Cell 63, among answers that followed one of two disagreeing notes, about three in four followed the note listed first, for all three aggregator models. The main aggregator showed both figures in 17% of replies, Phi-4 in 97% and qwen3-vl in 67%. In the full live system (Cell 67), 35 of 43 such answers followed the seat listed first. The aggregator's own list of disagreements named both figures in 31 of 61 runs, but the final answer showed both in 2. No aggregator can tell which note is right, so a second source only gives the right figure a chance of being picked. The order results were worked out after the runs.",
    "cells": [
     "63",
     "67"
    ]
   },
   "S6-16": {
-   "claim": "Say the editor's answer follows a figure. Do not say it catches, verifies or checks one.",
-   "detail": "Adopted on 5 October 2026 after Cell 63. The editor used the scenario's figure over a misquoting note in every run, but nothing it wrote showed it had noticed the conflict, and an editor that never read the notes would have scored the same. So the wording stays with what was observed. The same rule asks that Cell 67's results always be quoted together with their correction: first scored as a failed checkpoint, then scored again after a counting fault was repaired.",
+   "claim": "Say the aggregator's answer follows a figure. Do not say it catches, verifies or checks one.",
+   "detail": "Adopted on 5 October 2026 after Cell 63. The aggregator used the scenario's figure over a misquoting note in every run, but nothing it wrote showed it had noticed the conflict, and an aggregator that never read the notes would have scored the same. So the wording stays with what was observed. The same rule asks that Cell 67's results always be quoted together with their correction: first scored as a failed checkpoint, then scored again after a counting fault was repaired.",
    "cells": [
     "63",
     "67"
    ]
   },
   "S1-28": {
-   "claim": "With room to improve and the same number of model calls, the specialist pipeline beats one answer, and a vote of four plain answers gains about as much. The two could not be told apart. The specialist roles are not shown to add accuracy.",
-   "detail": "Cell 68 used 136 public ten-option questions in law, health and business, picked so the model alone was right about half the time. One answer was right in 49.6% of runs, a vote of four answers in 56.1%, three plain drafts combined by an editor in 54.4%, and three specialist drafts combined by the same editor in 56.6%. The pipeline beat one answer by 7 points, which held up. Against the plain drafts it led by 2 points, plausibly from 3 behind to 8 ahead, so the test could not tell. This is one model on one kind of question, and the question set is public.",
+   "claim": "With room to improve and the same number of model calls, the pipeline with seats beats one answer, and a vote of four plain answers gains about as much. The two could not be told apart. The seats are not shown to add accuracy.",
+   "detail": "Cell 68 used 136 public ten-option questions in law, health and business, picked so the model alone was right about half the time. One answer was right in 49.6% of runs, a vote of four answers in 56.1%, three plain drafts combined by an aggregator in 54.4%, and three seat drafts combined by the same aggregator in 56.6%. The pipeline beat one answer by 7 points, which held up. Against the plain drafts it led by 2 points, plausibly from 3 behind to 8 ahead, so the test could not tell. This is one model on one kind of question, and the question set is public.",
    "cells": [
     "68"
    ]
   },
   "S1-29": {
-   "claim": "On multiple-choice questions, the full rebuilt system is less accurate than the plain specialist pipeline.",
-   "detail": "In Cell 68 the rebuilt system, with its plan, sub-questions, list of disagreements and follow-up question, was right in 45.6% of runs against 56.6% for the plain pipeline. That is 11 points lower, plausibly 4 to 18, and it was no better than a single answer. It sometimes gave no clear answer, but it was also worse when it did answer. Its wrong answers were often ones the model alone did not favour. The test compares whole systems, so it does not show which added part costs accuracy. The rebuilt system was designed for open advisory questions, and this result says nothing about those.",
+   "claim": "On multiple-choice questions, the full harness is less accurate than the plain pipeline with seats.",
+   "detail": "In Cell 68 the harness, with its plan, sub-questions, list of disagreements and follow-up question, was right in 45.6% of runs against 56.6% for the plain pipeline. That is 11 points lower, plausibly 4 to 18, and it was no better than a single answer. It sometimes gave no clear answer, but it was also worse when it did answer. Its wrong answers were often ones the model alone did not favour. The test compares whole systems, so it does not show which added part costs accuracy. The harness was designed for open advisory questions, and this result says nothing about those.",
    "cells": [
     "61",
     "68"
    ]
   },
   "S1-30": {
-   "claim": "With industry models as specialists, the rebuilt system is not shown to be more or less accurate than with the editor model in every role, and it stays below the plain pipeline.",
-   "detail": "In Cell 69, Med42, Saul and Qwen-Open-Finance-R played the healthcare, legal and finance specialists, and gpt-oss-20B planned the work and gave the final answer. On Cell 68's 136 public questions, three runs each, the rebuilt system was right in 46.3% of runs with industry specialists and 45.6% with gpt-oss in every role. That is 0.7 points higher, plausibly 5 lower to 7 higher, so the test cannot tell them apart or call them equal. With either kind of specialist the rebuilt system was about 10 points below the plain pipeline (56.6%). The swap also changes model size and format, and the result holds only for multiple-choice questions the editor model gets right about half the time.",
+   "claim": "With industry models as seats, the harness is not shown to be more or less accurate than with the aggregator model in every role, and it stays below the plain pipeline.",
+   "detail": "In Cell 69, Med42, Saul and Qwen-Open-Finance-R played the healthcare, legal and finance seats, and gpt-oss-20B planned the work and gave the final answer. On Cell 68's 136 public questions, three runs each, the harness was right in 46.3% of runs with industry seats and 45.6% with gpt-oss in every role. That is 0.7 points higher, plausibly 5 lower to 7 higher, so the test cannot tell them apart or call them equal. With either kind of seat the harness was about 10 points below the plain pipeline (56.6%). The swap also changes model size and format, and the result holds only for multiple-choice questions the aggregator model gets right about half the time.",
    "cells": [
     "68",
     "69"
    ]
   },
   "S1-31": {
-   "claim": "In the plain pipeline too, industry specialists are not shown to differ from the editor model playing each specialist.",
-   "detail": "In Cell 70 the three industry models wrote the drafts and gpt-oss-20B combined them, on the same 136 questions. The pipeline was right in 51.2% of runs, against 56.6% when gpt-oss wrote every draft under a specialist's instructions. That is 5.4 points lower, plausibly 12.5 lower to 1.7 higher, so there is no sign of a gain and a loss of up to about 12 points is not ruled out. The industry pipeline was not shown to beat one direct answer (49.6%) or the rebuilt system with the same specialists (46.3%). Measured after the results, the editor gave an answer none of the industry drafts gave in 22% of runs, against 11 of 408 runs with gpt-oss drafts.",
+   "claim": "In the plain pipeline too, industry seats are not shown to differ from the aggregator model playing each seat.",
+   "detail": "In Cell 70 the three industry models wrote the drafts and gpt-oss-20B combined them, on the same 136 questions. The pipeline was right in 51.2% of runs, against 56.6% when gpt-oss wrote every draft under a seat's instructions. That is 5.4 points lower, plausibly 12.5 lower to 1.7 higher, so there is no sign of a gain and a loss of up to about 12 points is not ruled out. The industry pipeline was not shown to beat one direct answer (49.6%) or the harness with the same seats (46.3%). Measured after the results, the aggregator gave an answer none of the industry drafts gave in 22% of runs, against 11 of 408 runs with gpt-oss drafts.",
    "cells": [
     "68",
     "69",
@@ -867,7 +867,7 @@
   },
   "S6-17": {
    "claim": "Say four calls beat one: the pipeline gained 7 points and a vote of four plain answers about as much, and the two could not be told apart. Do not say the vote did as well, or that the roles explain the gain or add nothing.",
-   "detail": "Adopted on 16 October 2026 after Cell 68. The pipeline's lead over one answer matched what four calls of any kind gained, and the test of the roles alone could not tell either way. The rebuilt system's lower accuracy is quoted as a comparison of whole systems on multiple-choice questions, without naming one part as the cause.",
+   "detail": "Adopted on 16 October 2026 after Cell 68. The pipeline's lead over one answer matched what four calls of any kind gained, and the test of the roles alone could not tell either way. The harness's lower accuracy is quoted as a comparison of whole systems on multiple-choice questions, without naming one part as the cause.",
    "cells": [
     "68"
    ]

@@ -199,7 +199,7 @@ def normalize_trace(o, fname, T):
 BASELINE_ENTRY = {
     "id": "baseline-corpus", "line": 0, "end": 0, "kind": "analysis", "date": "2026-05-14",
     "heading": "Runs saved before the numbered experiments (14 May to 7 July 2026)",
-    "body": "These runs were saved before the experiment plan was written on 11 July 2026. They cover the first council (Phi-4 14B as editor with Med42, Saul and Qwen-Open-Finance as specialists), a second council with different specialists, gpt-oss-20B answering alone and running every council role, and a few reference runs with Claude Opus. They were never an experiment of their own. They are listed here so every saved conversation in the project has a home.",
+    "body": "These runs were saved before the experiment plan was written on 11 July 2026. They cover the first council (Phi-4 14B as aggregator with Med42, Saul and Qwen-Open-Finance as seats), a second council with different seats, gpt-oss-20B answering alone and running every council role, and a few reference runs with Claude Opus. They were never an experiment of their own. They are listed here so every saved conversation in the project has a home.",
     "parts": [],
 }
 

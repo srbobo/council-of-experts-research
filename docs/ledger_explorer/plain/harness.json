@@ -1,10 +1,10 @@
 {
- "eyebrow": "The rebuilt system",
+ "eyebrow": "The harness",
  "title": "The harness: a council rebuilt from the parts that held up",
  "standfirst": "After 46 cells had tested the original council piece by piece, we redesigned it using only what the evidence supported. Every part below names the cell behind it, and everything the evidence ruled out is listed as deliberately missing. We call the result the harness. A review in October 2026 found several of these results smaller or narrower than first reported, and this page gives the corrected versions. Tested as a whole on public questions, the harness made answers less accurate than the plain pipeline it was meant to improve.",
  "name_note": "In early August the notebook also used the word harness for a package of measuring and checking tools. That package is a different thing. This page is about the rebuilt council, designed on 21 August 2026 and tested part by part in Cells 47 to 61.",
  "purpose_title": "What it is for, and what it is not for",
- "purpose": "The harness is not a way to get more correct answers. On well-specified questions, one editor model answering alone already scored about 98% (Cells 36 and 60), so there was no room for a council to add accuracy. On harder public questions, where one answer is right about half the time, the harness scored about 10 points below the plain pipeline and was not shown to beat one answer (Cells 68 and 69).\n\nThe harness rests on three measured results and nothing else. Each is given below as corrected in October 2026.",
+ "purpose": "The harness is not a way to get more correct answers. On well-specified questions, one aggregator model answering alone already scored about 98% (Cells 36 and 60), so there was no room for a council to add accuracy. On harder public questions, where one answer is right about half the time, the harness scored about 10 points below the plain pipeline and was not shown to beat one answer (Cells 68 and 69).\n\nThe harness rests on three measured results and nothing else. Each is given below as corrected in October 2026.",
  "gains": [
   {
    "title": "AI judges prefer the combined answer",
@@ -15,8 +15,8 @@
    ]
   },
   {
-   "title": "A second source changes which figure the editor repeats",
-   "text": "When one specialist's text carried a planted value and a second specialist held a different one, the planted value appeared in 45% of answers, against 90% with one source. The editor picked one value or the other about evenly and did not show that two existed. An earlier count of 0 out of 27 came from runs where most answers stated neither value.",
+   "title": "A second source changes which figure the aggregator repeats",
+   "text": "When one seat's text carried a planted value and a second seat held a different one, the planted value appeared in 45% of answers, against 90% with one source. The aggregator picked one value or the other about evenly and did not show that two existed. An earlier count of 0 out of 27 came from runs where most answers stated neither value.",
    "cells": [
     "35",
     "37",
@@ -25,7 +25,7 @@
   },
   {
    "title": "A follow-up question settles a disagreement",
-   "text": "In the 7 runs where the editor named a planted disagreement and got a reply holding the deciding fact, it took the intended side every time. Over all runs the gain was small, 15 of 36 against 10 of 36, and too close to call on six questions. A live specialist passed on a privately held fact in 21 of 21 replies.",
+   "text": "In the 7 runs where the aggregator named a planted disagreement and got a reply holding the deciding fact, it took the intended side every time. Over all runs the gain was small, 15 of 36 against 10 of 36, and too close to call on six questions. A live seat passed on a privately held fact in 21 of 21 replies.",
    "cells": [
     "44",
     "54"
@@ -33,16 +33,16 @@
   }
  ],
  "flow_title": "How a question moves through it",
- "flow_intro": "The steps run in this order for every question. The first happens once, before a model is allowed to serve as a specialist.",
+ "flow_intro": "The steps run in this order for every question. The first happens once, before a model is allowed to serve as a seat.",
  "steps": [
   {
    "short": "Screen the models",
-   "name": "Screen each model before it serves as a specialist",
+   "name": "Screen each model before it serves as a seat",
    "status": "Tested and kept",
    "kind": "kept",
-   "does": "A candidate model has to pass a screening test before it can serve as a specialist. It must write real answers of at least 800 characters on every screening question, rather than garbled, repetitive or empty text. We also check that it differs measurably from the base model it was built from, and that it can produce a required format within the length limits the system will actually use.",
+   "does": "A candidate model has to pass a screening test before it can serve as a seat. It must write real answers of at least 800 characters on every screening question, rather than garbled, repetitive or empty text. We also check that it differs measurably from the base model it was built from, and that it can produce a required format within the length limits the system will actually use.",
    "why": "A fine-tune's label predicts nothing: two medical fine-tunes of the same base model disagreed, and a third moved the other way (Cell 42). One downloaded medical model produced broken output on all 12 test runs, which we only discovered after it had spoiled a comparison. The screening test was then checked on ten models, with its results locked in before any real run. Both models that failed it went on to break in real use (33% and 94% of their answers), while the eight that passed broke 0% to 6% of the time (Cell 55).",
-   "limits": "Results go stale. One model that passed an older screen failed a fresh one and then broke in real use, so every model is screened again rather than trusted from an earlier pass. The format check is a separate matter: the legal fine-tune failed it 4 times out of 4 and still worked perfectly as a specialist. The screening and the outcome both measure short answers, and in the tests of the harness itself one model plays every specialist.",
+   "limits": "Results go stale. One model that passed an older screen failed a fresh one and then broke in real use, so every model is screened again rather than trusted from an earlier pass. The format check is a separate matter: the legal fine-tune failed it 4 times out of 4 and still worked perfectly as a seat. The screening and the outcome both measure short answers, and in the tests of the harness itself one model plays every seat.",
    "cells": [
     "42",
     "55"
@@ -50,12 +50,12 @@
   },
   {
    "short": "Plan and assign",
-   "name": "The planning step finds the key numbers and gives each to two specialists",
+   "name": "The planning step finds the key numbers and gives each to two seats",
    "status": "Tested and kept, with limits",
    "kind": "limits",
-   "does": "Before any specialist answers, the planning step lists the figures the answer depends on, such as rates, deadlines and eligibility rules. It then writes each specialist a self-contained question and makes sure every key figure appears in at least two of those questions.",
-   "why": "With two sources for a figure, the editor picks one. In Cell 47 a planted value appeared in 90% of answers when it was the only source and in 45% when a second specialist held a different value, and the second value appeared in half the answers. The planted value could not be checked against the scenario, so this shows the editor choosing between sources, not catching an error. Tested live, the planning step found about 63% of the key figures, and it was best at the ones nobody had stated, finding 81% of those (Cell 57). It then put each figure into two specialists' questions in 40 of 40 plans, and the second specialist's value appeared 43 points more often (Cell 59). The drop in the planted value was too close to call there.",
-   "limits": "The effect only covers the figures the planning step finds. It was complete for some figures and absent for others, and two explanations for that pattern were tested and failed (Cells 49 and 50). Nothing in the editor's answer shows that two values were on the table. A specialist passes along a fact it was privately given only when its question is about that fact (Cell 58). Cells 63 and 67 tested a wrong figure that can be checked. The editor follows the scenario's own figure, and between two disagreeing specialists it usually follows the one listed first.",
+   "does": "Before any seat answers, the planning step lists the figures the answer depends on, such as rates, deadlines and eligibility rules. It then writes each seat a self-contained question and makes sure every key figure appears in at least two of those questions.",
+   "why": "With two sources for a figure, the aggregator picks one. In Cell 47 a planted value appeared in 90% of answers when it was the only source and in 45% when a second seat held a different value, and the second value appeared in half the answers. The planted value could not be checked against the scenario, so this shows the aggregator choosing between sources, not catching an error. Tested live, the planning step found about 63% of the key figures, and it was best at the ones nobody had stated, finding 81% of those (Cell 57). It then put each figure into two seats' questions in 40 of 40 plans, and the second seat's value appeared 43 points more often (Cell 59). The drop in the planted value was too close to call there.",
+   "limits": "The effect only covers the figures the planning step finds. It was complete for some figures and absent for others, and two explanations for that pattern were tested and failed (Cells 49 and 50). Nothing in the aggregator's answer shows that two values were on the table. A seat passes along a fact it was privately given only when its question is about that fact (Cell 58). Cells 63 and 67 tested a wrong figure that can be checked. The aggregator follows the scenario's own figure, and between two disagreeing seats it usually follows the one listed first.",
    "cells": [
     "35",
     "37",
@@ -70,13 +70,13 @@
    ]
   },
   {
-   "short": "Specialists answer alone",
-   "name": "Each specialist answers alone, knowing only who else is on the panel",
+   "short": "Seats answer alone",
+   "name": "Each seat answers alone, knowing only who else is on the panel",
    "status": "Kept, for cost reasons only",
    "kind": "cost",
-   "does": "Each specialist sees its own question and a one-line list of the other specialists. It never sees their drafts. It writes its answer and lists its caveats, assumptions and confidence as separate fields.",
-   "why": "Knowing who else is on the panel helps: specialists named the right colleague 10 times out of 11 when they did hand a point over (Cell 45). We first kept drafts private out of fear that specialists would drift outside their field. Cell 52 tested that directly and found no measurable drift.",
-   "limits": "The rule now stands on cost alone. Showing each specialist the others' drafts adds about 10,000 characters of input and 14% longer answers, and changes nothing we could measure.",
+   "does": "Each seat sees its own question and a one-line list of the other seats. It never sees their drafts. It writes its answer and lists its caveats, assumptions and confidence as separate fields.",
+   "why": "Knowing who else is on the panel helps: seats named the right colleague 10 times out of 11 when they did hand a point over (Cell 45). We first kept drafts private out of fear that seats would drift outside their field. Cell 52 tested that directly and found no measurable drift.",
+   "limits": "The rule now stands on cost alone. Showing each seat the others' drafts adds about 10,000 characters of input and 14% longer answers, and changes nothing we could measure.",
    "cells": [
     "45",
     "52"
@@ -87,8 +87,8 @@
    "name": "Caveats go straight into their own section",
    "status": "Tested and kept, with limits",
    "kind": "limits",
-   "does": "The system copies each specialist's caveats, assumptions and confidence into a separate Assumptions and caveats section attached to the end of the report. The editor never rewrites this section and gets no instructions about being careful.",
-   "why": "The editor's answer is about 30% as long as the specialists' text and repeats 3% of their caveat sentences word for word (Cell 48, corrected in October 2026). Whether it conveys caveats less often than other content could not be settled (Cell 66). Telling the editor to keep them only produces the exact phrase the instruction names (Cell 41 and PD-13). And AI judges mark answers down a little when they carry that scripted phrase (Cell 43). The separate section holds every caveat by construction. When a caveat that should change a decision was placed only in that section, an AI reader changed its decision 69 points more often than with an irrelevant caveat in the same place (Cell 51).",
+   "does": "The system copies each seat's caveats, assumptions and confidence into a separate Assumptions and caveat list attached to the end of the report. The aggregator never rewrites this section and gets no instructions about being careful.",
+   "why": "The aggregator's answer is about 30% as long as the seats' text and repeats 3% of their caveat sentences word for word (Cell 48, corrected in October 2026). Whether it conveys caveats less often than other content could not be settled (Cell 66). Telling the aggregator to keep them only produces the exact phrase the instruction names (Cell 41 and PD-13). And AI judges mark answers down a little when they carry that scripted phrase (Cell 43). The separate section holds every caveat by construction. When a caveat that should change a decision was placed only in that section, an AI reader changed its decision 69 points more often than with an irrelevant caveat in the same place (Cell 51).",
    "limits": "Whether judges mark reports down for having the section was too close to call (Cell 48). The reader in Cell 51 was a model told to use anything attached, and the section held one sentence. Cell 64 repeated this with six reader models and longer sections, and it held. The assembled harness also builds this section with a simpler method than Cell 48 tested, listing about 5 caveats per report where that method gives a median of 11.",
    "cells": [
     "30",
@@ -102,12 +102,12 @@
    ]
   },
   {
-   "short": "Editor lists disagreements",
-   "name": "The editor first lists where the specialists disagree",
+   "short": "Aggregator lists disagreements",
+   "name": "The aggregator first lists where the seats disagree",
    "status": "Kept",
    "kind": "kept",
-   "does": "The editor works in two passes. In the first it writes only a required list of the points where the specialists' answers conflict, plus an inventory of their claims. It writes the answer itself only in the second pass.",
-   "why": "In every test, models acted well once prompted but rarely noticed on their own that they needed help. The editor used a follow-up answer 7 times out of 7, yet named a planted disagreement unprompted only 34% of the time. Specialists handed a point to the right colleague 91% of the time, but only recognized that a point lay outside their field 31% of the time (Cells 44 and 45). So the system takes its cue from a list the editor is required to write, which it produced in 391 of 396 saved runs, and never from a model judging its own competence.",
+   "does": "The aggregator works in two passes. In the first it writes only a required list of the points where the seats' answers conflict, plus an inventory of their claims. It writes the answer itself only in the second pass.",
+   "why": "In every test, models acted well once prompted but rarely noticed on their own that they needed help. The aggregator used a follow-up answer 7 times out of 7, yet named a planted disagreement unprompted only 34% of the time. Seats handed a point to the right colleague 91% of the time, but only recognized that a point lay outside their field 31% of the time (Cells 44 and 45). So the system takes its cue from a list the aggregator is required to write, which it produced in 391 of 396 saved runs, and never from a model judging its own competence.",
    "limits": "On planted disagreements the list named the key one only 21% to 58% of the time, depending on the batch (Cells 44, 53 and 54). On real questions, disagreements were far more common (see the whole-system test below).",
    "cells": [
     "44",
@@ -118,12 +118,12 @@
   },
   {
    "short": "Follow-up question",
-   "name": "Software sends a follow-up question to the specialist involved",
+   "name": "Software sends a follow-up question to the seat involved",
    "status": "Tested and kept, with limits",
    "kind": "limits",
-   "does": "Software, not the editor, reads the disagreement list and sends a follow-up question to the specialist involved. The reply is added before the editor writes its answer.",
-   "why": "In the 7 runs where the editor named a planted disagreement and got a reply containing the deciding fact, it took the intended side every time. That compares with 5 of 15 with no follow-up and 3 of 15 with a reply that sounded helpful but held no new information (Cell 44). Over all runs the counts were 15, 10 and 8 of 36, too close to call on six questions. With a live specialist holding the fact only in private notes, the fact reached the editor in 21 of 21 replies and the editor took the intended side in 19 of 21 runs (Cell 54).",
-   "limits": "In 4 of those 21 live replies the specialist also invented legal authority, such as court cases that do not exist, and the editor accepted them. Cell 56 measured this at 10% to 15% of replies, all on one legal scenario, and the specialist never admitted a gap in its knowledge. The next step filters for this.",
+   "does": "Software, not the aggregator, reads the list of disagreements and sends a follow-up question to the seat involved. The reply is added before the aggregator writes its answer.",
+   "why": "In the 7 runs where the aggregator named a planted disagreement and got a reply containing the deciding fact, it took the intended side every time. That compares with 5 of 15 with no follow-up and 3 of 15 with a reply that sounded helpful but held no new information (Cell 44). Over all runs the counts were 15, 10 and 8 of 36, too close to call on six questions. With a live seat holding the fact only in private notes, the fact reached the aggregator in 21 of 21 replies and the aggregator took the intended side in 19 of 21 runs (Cell 54).",
+   "limits": "In 4 of those 21 live replies the seat also invented legal authority, such as court cases that do not exist, and the aggregator accepted them. Cell 56 measured this at 10% to 15% of replies, all on one legal scenario, and the seat never admitted a gap in its knowledge. The next step filters for this.",
    "cells": [
     "44",
     "54",
@@ -135,8 +135,8 @@
    "name": "Replies pass a citation blocklist and arrive flagged",
    "status": "Blocklist works, empty-reply filter does not",
    "kind": "mixed",
-   "does": "Each follow-up reply is checked against a list of known made-up citations before the editor sees it. The same two invented court decisions kept recurring across independent replies, which is what makes a list like this possible. Nothing is fed back to the specialist. Every reply is also delivered with a flag, because the filter meant to catch replies with no real content failed its tests.",
-   "why": "On 141 saved replies, the blocklist made 21 correct catches, with no false alarms and nothing missed. A reply that sounds helpful but adds nothing appeared to push the editor the wrong way, although that was never confirmed, so we tried twice to build a filter for such replies. The first version let half of the empty test replies through (it dropped 3 of 6). The second caught all 6 but also rejected 52% of real replies.",
+   "does": "Each follow-up reply is checked against a list of known made-up citations before the aggregator sees it. The same two invented court decisions kept recurring across independent replies, which is what makes a list like this possible. Nothing is fed back to the seat. Every reply is also delivered with a flag, because the filter meant to catch replies with no real content failed its tests.",
+   "why": "On 141 saved replies, the blocklist made 21 correct catches, with no false alarms and nothing missed. A reply that sounds helpful but adds nothing appeared to push the aggregator the wrong way, although that was never confirmed, so we tried twice to build a filter for such replies. The first version let half of the empty test replies through (it dropped 3 of 6). The second caught all 6 but also rejected 52% of real replies.",
    "limits": "The blocklist only covers made-up citations already caught, so it sets a floor on invented detail, not a ceiling. It was checked on the same saved replies its names came from. There will be no third attempt at the empty-reply filter until we have examples built for it.",
    "cells": [
     "54",
@@ -144,11 +144,11 @@
    ]
   },
   {
-   "short": "Editor writes",
-   "name": "The editor writes the answer, with no instructions about caution",
+   "short": "Aggregator writes",
+   "name": "The aggregator writes the answer, with no instructions about caution",
    "status": "Kept",
    "kind": "kept",
-   "does": "In its second pass the editor writes the report from the specialists' answers and any follow-up replies. Its instructions say nothing about hedging, caveats or carefulness.",
+   "does": "In its second pass the aggregator writes the report from the seats' answers and any follow-up replies. Its instructions say nothing about hedging, caveats or carefulness.",
    "why": "Such instructions change the wording they name and nothing else (Cell 41 and PD-13), and AI judges prefer answers without that wording (Cells 43 and 43-R). The caution the report needs arrives through the separate section instead.",
    "limits": "",
    "cells": [
@@ -162,7 +162,7 @@
    "name": "The report is assembled mechanically",
    "status": "Kept",
    "kind": "kept",
-   "does": "Software joins the editor's prose and the Assumptions and caveats section into the final report. Exact duplicate caveats are removed and nothing else is changed.",
+   "does": "Software joins the aggregator's prose and the Assumptions and caveat list into the final report. Exact duplicate caveats are removed and nothing else is changed.",
    "why": "Keeping assembly mechanical means no model can drop or soften a caveat on the way out.",
    "limits": "",
    "cells": [
@@ -187,7 +187,7 @@
   },
   {
    "title": "On public multiple-choice questions",
-   "text": "On 136 public questions in law, health and business, the harness was right in about 46% of runs. That is about 10 points below the plain specialist pipeline, and not clearly different from one direct answer (Cell 68). With the fine-tuned industry models as specialists it scored about the same, 46% (Cell 69). The harness was built for open advisory questions, and these tests do not show which added step costs accuracy.",
+   "text": "On 136 public questions in law, health and business, the harness was right in about 46% of runs. That is about 10 points below the plain pipeline with seats, and not clearly different from one direct answer (Cell 68). With the fine-tuned industry models as seats it scored about the same, 46% (Cell 69). The harness was built for open advisory questions, and these tests do not show which added step costs accuracy.",
    "cells": [
     "68",
     "69",
@@ -218,7 +218,7 @@
    ]
   },
   {
-   "what": "Letting specialists decide on their own to hand a question over",
+   "what": "Letting seats decide on their own to hand a question over",
    "why": "They flagged a need for help in 31% of runs outside their field and 8% inside it. That difference was too close to call on six questions, and the rate is too low to rely on.",
    "cells": [
     "45"
@@ -263,7 +263,7 @@
   },
   {
    "what": "How often disagreements are named, questions handed over or follow-ups sent",
-   "why": "More follow-ups without new information recreate the empty exchange that appeared to push the editor the wrong way.",
+   "why": "More follow-ups without new information recreate the empty exchange that appeared to push the aggregator the wrong way.",
    "cells": [
     "44"
    ]
@@ -306,7 +306,7 @@
    "cells": []
   },
   {
-   "title": "Follow-ups depend on the disagreement list",
+   "title": "Follow-ups depend on the list of disagreements",
    "text": "On planted problems the key disagreement was named only 21% to 58% of the time. On real questions follow-ups went out 85% of the time, so the planted rate is a floor, not a forecast.",
    "cells": [
     "53",
@@ -315,7 +315,7 @@
   },
   {
    "title": "No person has checked any of it",
-   "text": "Every judge and reader in these tests is a small AI model, and in most tests the three specialists are the editor model given three roles. Whether people prefer the reports or use the caveats section is untested.",
+   "text": "Every judge and reader in these tests is a small AI model, and in most tests the three seats are the aggregator model given three roles. Whether people prefer the reports or use the caveat list is untested.",
    "cells": [
     "43",
     "51",
@@ -338,7 +338,7 @@
   }
  ],
  "replication_title": "Running it checks the findings again",
- "replication": "The harness keeps measuring as it runs. In any new field it reports how much caution the specialists supplied and how much reached the report, which repeats the w measurement with a new editor and new questions. It can swap the wording of any proposed instruction to see whether only the phrase changes, as Cell 41 did. It records how often disagreements trigger follow-ups and whether they reach the right specialist. Wherever answers can be checked, it compares what judges prefer with what is correct. A faithful deployment therefore doubles as the outside test these findings still need.",
- "scope": "All of this was measured with open models of 7 to 20 billion parameters running on one machine, on English business-advisory questions, mostly with one editor model family. In most tests the three specialists were the editor model itself, given three roles. Groups of 6 to 18 scenarios limit every result, and no person judged, labeled or read anything. The design should not be stretched beyond that without testing it again.",
+ "replication": "The harness keeps measuring as it runs. In any new field it reports how much caution the seats supplied and how much reached the report, which repeats the w measurement with a new aggregator and new questions. It can swap the wording of any proposed instruction to see whether only the phrase changes, as Cell 41 did. It records how often disagreements trigger follow-ups and whether they reach the right seat. Wherever answers can be checked, it compares what judges prefer with what is correct. A faithful deployment therefore doubles as the outside test these findings still need.",
+ "scope": "All of this was measured with open models of 7 to 20 billion parameters running on one machine, on English business-advisory questions, mostly with one aggregator model family. In most tests the three seats were the aggregator model itself, given three roles. Groups of 6 to 18 scenarios limit every result, and no person judged, labeled or read anything. The design should not be stretched beyond that without testing it again.",
  "source": "docs/HARNESS_SEAT_ARCHITECTURE.md"
 }
